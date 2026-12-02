@@ -1,0 +1,81 @@
+{
+ "train": {
+  "trips": 34926,
+  "moves": 284706,
+  "median_len": 7.0,
+  "mean_len": 9.15,
+  "partners": {
+   "Unrecorded": 12304,
+   "Solo": 4104,
+   "Friend(s)": 13509,
+   "Family member(s)": 5009
+  },
+  "cities": 371,
+  "pois": 16170
+ },
+ "val": {
+  "trips": 3748,
+  "moves": 26001,
+  "median_len": 6.0,
+  "mean_len": 7.94,
+  "partners": {
+   "Friend(s)": 1765,
+   "Family member(s)": 755,
+   "Unrecorded": 732,
+   "Solo": 496
+  },
+  "cities": 320,
+  "pois": 7090
+ },
+ "test": {
+  "trips": 4894,
+  "moves": 29704,
+  "median_len": 5.0,
+  "mean_len": 7.07,
+  "partners": {
+   "Unrecorded": 940,
+   "Friend(s)": 2187,
+   "Family member(s)": 1105,
+   "Solo": 662
+  },
+  "cities": 336,
+  "pois": 8953
+ },
+ "n_pois_total": 23736,
+ "n_cities_total": 376,
+ "multi_city_trips_share": 0.477,
+ "top_cities": [
+  [
+   "Xiamen City",
+   2210
+  ],
+  [
+   "Sanya City",
+   1978
+  ],
+  [
+   "Beijing City",
+   1892
+  ],
+  [
+   "Lijiang City",
+   1673
+  ],
+  [
+   "Xi'an City",
+   1486
+  ],
+  [
+   "Chengdu City",
+   1468
+  ],
+  [
+   "Shanghai City",
+   1233
+  ],
+  [
+   "Kunming City",
+   1175
+  ]
+ ]
+}

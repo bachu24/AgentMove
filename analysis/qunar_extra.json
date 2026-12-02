@@ -1,0 +1,75 @@
+{
+ "mcnemar_last_acc5": {
+  "Markov (next-stop) vs City popularity": [
+   394,
+   204,
+   6.469319329416184e-15
+  ],
+  "Markov (next-stop) vs Markov + distance-weighted popularity": [
+   149,
+   85,
+   3.435623641284975e-05
+  ],
+  "Markov (next-stop) vs Markov by travel partner + backoff": [
+   273,
+   137,
+   1.7142703981793744e-11
+  ],
+  "City popularity vs Distance-weighted popularity": [
+   440,
+   265,
+   4.5047708295444905e-11
+  ]
+ },
+ "by_partner_all": {
+  "Friend(s)": {
+   "City popularity": 0.324,
+   "Markov (next-stop)": 0.384,
+   "Markov by travel partner + backoff": 0.369,
+   "n": 11848
+  },
+  "Family member(s)": {
+   "City popularity": 0.325,
+   "Markov (next-stop)": 0.383,
+   "Markov by travel partner + backoff": 0.352,
+   "n": 7106
+  },
+  "Solo": {
+   "City popularity": 0.315,
+   "Markov (next-stop)": 0.368,
+   "Markov by travel partner + backoff": 0.343,
+   "n": 4373
+  },
+  "Unrecorded": {
+   "City popularity": 0.338,
+   "Markov (next-stop)": 0.391,
+   "Markov by travel partner + backoff": 0.368,
+   "n": 6377
+  }
+ },
+ "by_transition_seen": {
+  "Markov (next-stop) | transition unseen in train": {
+   "n": 14457,
+   "acc@5": 0.106
+  },
+  "City popularity | transition unseen in train": {
+   "n": 14457,
+   "acc@5": 0.141
+  },
+  "Markov (next-stop) | transition seen in train": {
+   "n": 15247,
+   "acc@5": 0.646
+  },
+  "City popularity | transition seen in train": {
+   "n": 15247,
+   "acc@5": 0.501
+  }
+ },
+ "candidate_recall_markov_plus_gravity": {
+  "10": 0.474,
+  "20": 0.556,
+  "50": 0.632,
+  "100": 0.685
+ },
+ "next_stop_same_city_test": 0.821
+}

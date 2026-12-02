@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{best}{HTML}{E5F4E4}
+\definecolor{flag}{HTML}{FBEBEB}
+\usepackage{colortbl}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Next-Attraction Benchmark on Qunar Tourist Trips\\[4pt]
+\large First trajectory experiment for \emph{Agentic GeoAI for Dynamic Location Recommendations}}
+\author{Bachu Chewang Pelden\\ Master's student, SIIT, Thammasat University}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This report sets up the first trajectory benchmark of the thesis on a tourism dataset.
+We use the Qunar travel-diary dataset (68,531 trips, 23,736 attractions in 376 Chinese cities) and ask a simple question:
+\emph{given the attractions a tourist has visited so far on a trip, which attraction comes next?}
+Trips are split by departure date (train 2010--2017, validation 2018, test 2019--2021) so that no information from the future is used.
+Seven non-LLM baselines are compared, from global popularity to a first-order Markov model with travel-partner information.
+The plain Markov model is the strongest: it puts the true next attraction in its top~5 for \textbf{38.3\%} of 29,704 test moves
+(35.6\% for the final stop of each trip), and it beats every other method with $p<10^{-4}$ (McNemar test).
+The more useful result for the thesis is \emph{where} the baselines fail:
+\textbf{48.7\% of test moves were never seen in the training data}, and on those moves the best baseline reaches only 14.1\% Acc@5.
+This cold-start half is where an agent that can use world knowledge, a tourist profile and GIS tools has room to add value,
+and it gives the thesis a concrete, measurable target for the next step (an LLM re-ranker over a short candidate list).
+\end{abstract}
+
+\section{Why this experiment}
+\label{sec:why}
+
+The thesis is now focused on tourism. The literature review (Section~2.9) lists three forms of evaluation for the planned agent:
+(1) a trajectory benchmark against the classical and LLM baselines of Sections~2.3--2.4,
+(2) a profile-constraint pass rate, and (3) a user study.
+This report starts form~(1). Before any LLM agent is tested, we need to know how far simple, cheap methods go on real tourist data.
+Otherwise we cannot say whether an agent is better, or only more expensive.
+
+The AgentMove reproduction (Shanghai check-ins, November 2026) gave a clear lesson that shapes this design:
+79\% of AgentMove's misses were places the user had never visited before.
+AgentMove is built to \emph{predict} returns to known places, not to \emph{recommend} new ones.
+Tourist trips are almost entirely new places, so a tourism benchmark measures exactly the part AgentMove is weak at.
+
+\section{Data}
+\label{sec:data}
+
+\textbf{Source.} Qunar travel diaries, published in \emph{Scientific Data} (2026) under CC~BY~4.0.
+Two raw files are used:
+\texttt{POIs\_V2.csv} (one row per attraction: encrypted ID, city, latitude/longitude in the GCJ-02 datum) and
+\texttt{Visit\_Sequences\_V2.csv} (one row per trip: ordered list of attraction IDs, departure date, travel partner).
+
+\textbf{Cleaning}, in this order:
+\begin{enumerate}
+  \item Keep only attraction IDs that exist in the POI file.
+  \item Remove immediate repeats (A, A, B $\rightarrow$ A, B): a repeat is a diary artefact, not a move.
+  \item Keep trips with a valid departure year between 2010 and 2021 and with 3--60 stops.
+\end{enumerate}
+This keeps 43,568 of 68,531 trips (63.6\%). Almost all removed trips (24,753) have fewer than 3 stops;
+only 131 have a year outside 2010--2021 and 79 have more than 60 stops.
+
+\begin{table}[h]
+\centering
+\caption{Data after cleaning. A \emph{move} is one transition from a stop to the next stop.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+ & Train (2010--2017) & Validation (2018) & Test (2019--2021) \\
+\midrule
+Trips & 34,926 & 3,748 & 4,894 \\
+Moves (prediction targets) & 284,706 & 26,001 & 29,704 \\
+Median stops per trip & 7 & 6 & 5 \\
+Mean stops per trip & 9.15 & 7.94 & 7.07 \\
+Distinct attractions used & 16,170 & 7,090 & 8,953 \\
+Cities touched & 371 & 320 & 336 \\
+\midrule
+Travel partner: friend(s) & 13,509 & 1,765 & 2,187 \\
+Travel partner: family & 5,009 & 755 & 1,105 \\
+Travel partner: solo & 4,104 & 496 & 662 \\
+Travel partner: unrecorded & 12,304 & 732 & 940 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Other facts used later: 82.1\% of test moves stay in the same city, and 47.7\% of all trips visit more than one city.
+The most common starting cities are Xiamen, Sanya, Beijing, Lijiang, Xi'an, Chengdu, Shanghai and Kunming.
+
+\section{Task and protocol}
+\label{sec:task}
+
+\subsection{Task}
+For a trip $s = (p_1, p_2, \dots, p_L)$ and a step $t$ with $1 \le t < L$,
+the input is the visited prefix $(p_1,\dots,p_t)$ and the travel partner; the output is a ranked list of attractions;
+the target is $p_{t+1}$.
+Every method ranks \emph{all} 23,736 attractions, except that attractions already visited in the same trip are removed from the list
+(tourists rarely go back to an attraction in the same trip, and keeping them would reward a trivial mistake).
+
+Two target sets are reported:
+\begin{itemize}
+  \item \textbf{All steps}: every move of every test trip ($n = 29{,}704$).
+  \item \textbf{Last stop}: only the final move of each test trip ($n = 4{,}894$, one per trip). This gives independent cases, which the McNemar test needs.
+\end{itemize}
+
+\subsection{Split}
+The split is by departure date, not at random. A random split would let a method learn from trips taken \emph{after} the test trip,
+which is impossible in deployment. All statistics (popularity counts, transition counts) are computed from the training trips only.
+The validation year (2018) is used for one thing: choosing the distance exponent $\beta$ (Section~\ref{sec:beta}).
+
+\subsection{Metrics}
+Let $r$ be the rank of the true next attraction in a method's list (rank 1 = top).
+\begin{itemize}
+  \item \textbf{Acc@$k$} (also called hit rate @$k$): the share of targets with $r \le k$. For one target it is 1 if $r\le k$, else 0; we average over targets. Reported for $k = 1, 5, 10$.
+  \item \textbf{NDCG@5}: for one target it is $1/\log_2(r+1)$ if $r \le 5$, else 0. So rank~1 scores $1/\log_2 2 = 1$, rank~2 scores $1/\log_2 3 = 0.631$, rank~5 scores $1/\log_2 6 = 0.387$. It rewards putting the right answer higher, not just inside the top~5.
+  \item \textbf{MRR@10}: for one target it is $1/r$ if $r \le 10$, else 0. Rank~1 gives 1, rank~2 gives 0.5, rank~4 gives 0.25.
+\end{itemize}
+Acc@5 is the headline number because a recommender usually shows about five suggestions.
+
+\section{Methods}
+\label{sec:methods}
+
+Let $c$ be the current attraction (the last visited stop), $\text{pop}(j)$ the number of training trips that visit $j$,
+$d(c,j)$ the great-circle distance in km, and $T(c\to j)$ the number of times the move $c \to j$ appears in training trips.
+Each method gives every attraction $j$ a score; the list is sorted by score.
+
+\begin{enumerate}
+  \item \textbf{Global popularity}: $\text{score}(j) = \text{pop}(j)$. The same list for everyone, everywhere in China.
+  \item \textbf{City popularity}: $\text{pop}(j)$ if $j$ is in the same city as $c$, otherwise (almost) zero. Ties are broken by global popularity.
+  \item \textbf{Nearest attraction}: $\text{score}(j) = -d(c,j)$. Pure geography, no data.
+  \item \textbf{Distance-weighted popularity} (a gravity model): $\displaystyle \text{score}(j) = \frac{\text{pop}(j)+1}{\big(d(c,j)+1\big)^{\beta}}$.
+        The $+1$ in the numerator lets unseen attractions get a small score; the $+1$ in the denominator avoids division by zero when $d = 0$.
+        Larger $\beta$ means distance matters more.
+  \item \textbf{Markov (next stop)}: $\text{score}(j) = T(c\to j)$. ``Where did other tourists go next from here?''
+        When $c$ has no recorded moves to $j$, the tie is broken by city popularity.
+  \item \textbf{Markov + distance-weighted popularity}: same as Markov, but ties are broken by the gravity score of method~4 instead of city popularity.
+  \item \textbf{Markov by travel partner + backoff}: first use $T_{\text{partner}}(c\to j)$, counted only on training trips with the same travel partner;
+        then the plain Markov counts; then the gravity score. Each level only breaks ties of the level above (implemented by multiplying the levels by $10^{12}$, $10^{6}$ and $1$).
+\end{enumerate}
+None of these methods uses an LLM. They are the ``Section~2.3'' style baselines any agent must beat.
+
+\subsection{Choosing $\beta$ on the validation year}
+\label{sec:beta}
+$\beta$ was tuned on 1,000 randomly sampled validation trips (all steps, Acc@5 of method~4):
+
+\begin{table}[h]
+\centering
+\caption{Validation Acc@5 of distance-weighted popularity for each $\beta$.}
+\label{tab:beta}
+\begin{tabular}{lccccc}
+\toprule
+$\beta$ & 0.5 & \cellcolor{best}1.0 & 1.5 & 2.0 & 3.0 \\
+\midrule
+Acc@5 & 0.269 & \cellcolor{best}\textbf{0.361} & 0.350 & 0.340 & 0.299 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\beta = 1$ was chosen and fixed before looking at the test set. In words: an attraction 9~km away needs about 10 times the popularity of one next door to get the same score.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Main results}
+
+\begin{table}[h]
+\centering
+\caption{Test results (2019--2021 trips). Best value in each column in bold.}
+\label{tab:main}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Method & Acc@1 & Acc@5 & Acc@10 & NDCG@5 & MRR@10 \\
+\midrule
+\multicolumn{6}{l}{\emph{All steps} ($n = 29{,}704$)} \\
+Global popularity & 0.008 & 0.022 & 0.047 & 0.015 & 0.016 \\
+Nearest attraction & 0.040 & 0.148 & 0.228 & 0.094 & 0.087 \\
+Distance-weighted popularity & 0.125 & 0.319 & 0.422 & 0.225 & 0.208 \\
+City popularity & 0.123 & 0.326 & 0.421 & 0.228 & 0.208 \\
+Markov by travel partner + backoff & 0.145 & 0.361 & 0.459 & 0.257 & 0.236 \\
+Markov + distance-weighted popularity & 0.154 & 0.376 & 0.474 & 0.270 & 0.248 \\
+\rowcolor{best} Markov (next stop) & \textbf{0.155} & \textbf{0.383} & \textbf{0.486} & \textbf{0.274} & \textbf{0.252} \\
+\midrule
+\multicolumn{6}{l}{\emph{Last stop of each trip} ($n = 4{,}894$)} \\
+Global popularity & 0.009 & 0.028 & 0.062 & 0.018 & 0.020 \\
+Nearest attraction & 0.041 & 0.128 & 0.193 & 0.086 & 0.080 \\
+Distance-weighted popularity & 0.116 & 0.282 & 0.374 & 0.202 & 0.188 \\
+City popularity & \textbf{0.144} & 0.318 & 0.397 & 0.235 & 0.218 \\
+Markov by travel partner + backoff & 0.125 & 0.329 & 0.413 & 0.232 & 0.211 \\
+Markov + distance-weighted popularity & 0.136 & 0.343 & 0.429 & 0.244 & 0.223 \\
+\rowcolor{best} Markov (next stop) & 0.141 & \textbf{0.356} & \textbf{0.451} & \textbf{0.254} & \textbf{0.233} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/acc5_by_method.pdf}
+\caption{Acc@5 on all 29,704 test moves.}
+\label{fig:acc5}
+\end{figure}
+
+How to read Table~\ref{tab:main}:
+\begin{itemize}
+  \item \textbf{Knowing the city is most of the work.} Global popularity is useless (2.2\%), but restricting the same counts to the current city lifts Acc@5 to 32.6\%. This matches the 82\% same-city share of moves.
+  \item \textbf{Sequence helps on top of the city.} The Markov model adds 5.7 points of Acc@5 over city popularity (0.383 vs 0.326): tourists follow common routes.
+  \item \textbf{Pure distance is weak.} The nearest attraction is the next stop only 4\% of the time; tourists skip nearby minor sites to reach well-known ones.
+  \item \textbf{For the last stop, Acc@1 of city popularity is slightly higher} (0.144 vs 0.141): the final stop of a trip is often the city's most famous site. The Markov model still wins from rank~2 onward.
+\end{itemize}
+
+\subsection{Is the difference real? McNemar tests}
+For each pair of methods we look at the 4,894 last-stop cases and count
+$b$ = cases where only method~A has the target in its top~5, and $c$ = cases where only method~B does.
+Cases where both hit or both miss say nothing about which is better, so they are ignored.
+If the two methods were equally good, $b$ and $c$ would be like coin flips, $b \sim \text{Binomial}(b+c, 0.5)$.
+The exact two-sided $p$-value is
+\[
+p = \min\Big(1,\; 2 \sum_{i=0}^{\min(b,c)} \binom{b+c}{i} \, 0.5^{\,b+c}\Big).
+\]
+
+\begin{table}[h]
+\centering
+\caption{McNemar tests on last-stop hit@5 ($n = 4{,}894$).}
+\label{tab:mcnemar}
+\small
+\begin{tabular}{llrrl}
+\toprule
+Method A & Method B & $b$ (only A) & $c$ (only B) & $p$ \\
+\midrule
+Markov (next stop) & City popularity & 394 & 204 & $6.5\times10^{-15}$ \\
+Markov (next stop) & Markov + dist.-weighted pop. & 149 & 85 & $3.4\times10^{-5}$ \\
+Markov (next stop) & Markov by travel partner & 273 & 137 & $1.7\times10^{-11}$ \\
+City popularity & Distance-weighted popularity & 440 & 265 & $4.5\times10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Worked example (first row): the two methods disagree on $394 + 204 = 598$ trips. If they were equally good we would expect about 299 each.
+Getting 394 or more by chance has probability $3.2\times10^{-15}$; doubling for a two-sided test gives $6.5\times10^{-15}$.
+So the Markov model is better than city popularity, and the gap is not luck. All four differences are significant at $p < 10^{-4}$.
+
+\subsection{Travel partner}
+\begin{table}[h]
+\centering
+\caption{Acc@5 on all test moves, by travel partner.}
+\label{tab:partner}
+\begin{tabular}{lrccc}
+\toprule
+Travel partner & Moves & City popularity & Markov & Markov by partner \\
+\midrule
+Friend(s) & 11,848 & 0.324 & \textbf{0.384} & 0.369 \\
+Family member(s) & 7,106 & 0.325 & \textbf{0.383} & 0.352 \\
+Solo & 4,373 & 0.315 & \textbf{0.368} & 0.343 \\
+Unrecorded & 6,377 & 0.338 & \textbf{0.391} & 0.368 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Splitting the transition counts by travel partner makes every group \emph{worse} (Table~\ref{tab:partner}).
+The reason is data sparsity: dividing 285k training moves into four groups leaves many (partner, attraction) pairs with one or two moves,
+and a single family that went from $c$ to some unusual place outranks the route that hundreds of other tourists took.
+The partner signal is not useless, but a hard split is the wrong way to use it. A soft preference (``families prefer X-type places'')
+is better suited to a profile-aware agent than to a count table. This is evidence for the profile module in the thesis framework (Figure~2.1).
+
+\subsection{Where the baselines fail: unseen moves}
+\label{sec:unseen}
+
+Two cold-start numbers were measured on the test set:
+\begin{itemize}
+  \item \textbf{16.4\%} of test target attractions never appear in any training trip.
+  \item \textbf{48.7\%} of test moves ($c \to j$) never appear in training, even if both $c$ and $j$ do.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/seen_vs_unseen.pdf}
+\caption{Acc@5 split by whether the move $c\to j$ occurs in the training trips.}
+\label{fig:unseen}
+\end{figure}
+
+Figure~\ref{fig:unseen} shows the key result of this report. On moves seen in training, the Markov model is strong (64.6\% Acc@5).
+On the 14,457 unseen moves it drops to 10.6\%, below even city popularity (14.1\%).
+So the overall 38.3\% is the average of one half that is mostly solved and one half that is almost unsolved.
+\textbf{The unseen half is the target for the thesis agent.} An agent that reasons about what the tourist has already done, the time, the partner,
+and the type and location of attractions (through GIS tools) can produce a sensible ranking where no count table exists.
+This is the same weakness found in AgentMove, now measured on tourism data.
+
+\subsection{Candidate recall: how short can the list for an LLM be?}
+An LLM cannot rank 23,736 attractions in one prompt. The practical design is two stages: a cheap baseline produces a short candidate list,
+and the LLM agent re-ranks it. The ceiling of such a system is the share of targets that are inside the candidate list at all.
+
+\begin{table}[h]
+\centering
+\caption{Share of test moves whose true next attraction is in the top-$K$ list of Markov + distance-weighted popularity.}
+\label{tab:recall}
+\begin{tabular}{lcccc}
+\toprule
+$K$ & 10 & 20 & 50 & 100 \\
+\midrule
+Recall@$K$ & 0.474 & 0.556 & 0.632 & 0.685 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With 20 candidates, a perfect re-ranker would reach Acc@5 of at most 0.556; with 50 candidates, at most 0.632.
+The current best is 0.383, so there is a gap of 17--25 points that a re-ranker could, in principle, close.
+These numbers fix the design of the next experiment.
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+  \item \textbf{The test years include COVID-19 (2020--2021).} Trips are shorter (median 5 stops vs 7 in training) and travel patterns changed. Some of the drop on unseen moves may be distribution shift, not method weakness. A check with test = 2019 only is planned.
+  \item \textbf{Diaries are self-reported.} Order of stops is the order written by the traveller, not GPS. Minor stops may be missing.
+  \item \textbf{Coordinates are GCJ-02.} Distances were computed directly on GCJ-02 coordinates. The offset from WGS-84 is a few hundred metres and almost constant within a city, so distances between attractions are barely affected, but any join with WGS-84 data (OSM, GPS) needs conversion.
+  \item \textbf{No time of day or visit duration.} The dataset has the departure date only, so time-aware methods cannot be tested here. The Nanjing phone data and GeoLife have timestamps and will cover this.
+  \item \textbf{Popularity bias is not yet measured.} The literature review asks us to report the share of small or local venues recommended. This is a next step (Section~\ref{sec:next}).
+  \item \textbf{China only.} The thesis case is Bangkok. Qunar is a benchmark for the method, not the target city.
+\end{itemize}
+
+\section{Next steps}
+\label{sec:next}
+\begin{enumerate}
+  \item \textbf{LLM re-ranker on Qunar (the first agent test).} Take 200 test trips (last stop), build top-20 candidates with Markov + distance-weighted popularity,
+        give gpt-4o-mini the visited prefix, partner, candidate names, categories and distances, and ask for a top-5.
+        Compare with the Markov baseline using the same McNemar test, and report results separately for seen and unseen moves.
+        Estimated cost is well under US\$1 on the current OpenRouter key.
+  \item \textbf{Run AgentMove itself on Qunar} with the same split, for a direct comparison with the Shanghai reproduction.
+  \item \textbf{Robustness:} test = 2019 only (pre-COVID); a random-split version for comparison with the literature.
+  \item \textbf{Popularity bias:} share of recommendations outside each city's top-20 attractions, for every method.
+  \item \textbf{Bangkok:} repeat the protocol on Bangkok tourist trips (Krataithong taxi data) once the IEEE DataPort download works.
+\end{enumerate}
+
+\section*{Reproducibility}
+Code: \texttt{analysis/qunar\_benchmark.py} in the thesis fork of AgentMove (\texttt{bachu24/AgentMove}, branch \texttt{thesis}).
+It needs Python~3 and NumPy only, and ran in under 2 minutes on a 2-core machine.
+\begin{lstlisting}
+python3 analysis/qunar_benchmark.py ~/Desktop/Gard/Data/Qunar/00_Raw_Data \
+        analysis/qunar_benchmark.json
+\end{lstlisting}
+The output JSON holds the split sizes, the chosen $\beta$, the cold-start rates, every metric per method, scope and partner,
+and the per-trip hit@5 lists used for the McNemar tests. The script \texttt{qunar\_extra.py} computes Tables~\ref{tab:mcnemar}--\ref{tab:recall}
+and Figure~\ref{fig:unseen}; \texttt{qunar\_charts.py} draws the figures.
+
+\end{document}
