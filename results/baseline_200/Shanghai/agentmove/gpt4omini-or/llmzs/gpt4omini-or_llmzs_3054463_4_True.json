@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 2660], ['8 AM', 'Thursday', 2660], ['8 AM', 'Friday', 2660]]\n                    <context_stays>: [['8 AM', 'Sunday', 2877], ['10 AM', 'Sunday', 1476], ['12 PM', 'Sunday', 1218]]\n                    <target_stay>: ['2 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            2877,
+            1476,
+            1218,
+            2660,
+            0
+        ],
+        "reason": "The user has a strong historical trend of staying at location 2660 during weekday mornings. However, the context stays indicate activity on Sundays at locations 2877, 1476, and 1218. Given that the target stay is also on a Sunday at 2 PM, it is likely that the user will continue at one of the locations they visited earlier on the same day, making 2877 the most probable choice."
+    },
+    "prediction": [
+        2877,
+        1476,
+        1218,
+        2660,
+        0
+    ],
+    "reason": "The user has a strong historical trend of staying at location 2660 during weekday mornings. However, the context stays indicate activity on Sundays at locations 2877, 1476, and 1218. Given that the target stay is also on a Sunday at 2 PM, it is likely that the user will continue at one of the locations they visited earlier on the same day, making 2877 the most probable choice.",
+    "true": 2660
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 2855], ['12 PM', 'Wednesday', 2991], ['2 PM', 'Wednesday', 3359], ['4 PM', 'Wednesday', 2855], ['8 PM', 'Wednesday', 3360], ['8 AM', 'Thursday', 2855], ['8 PM', 'Thursday', 3360]]\n                    <context_stays>: [['8 AM', 'Friday', 2855], ['2 PM', 'Friday', 2991], ['6 PM', 'Friday', 2855]]\n                    <target_stay>: ['8 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2855,
+            3360,
+            2991,
+            3359,
+            2855
+        ],
+        "reason": "The user has a strong trend of visiting location 2855 at 8 AM and 8 PM on both Wednesday and Thursday. Given that the target stay is at 8 PM on Friday, location 2855 is likely to be revisited. Location 3360 is also visited at 8 PM on Wednesday and Thursday, making it a probable choice as well. Location 2991 has been visited at 12 PM and 2 PM on Wednesday and Friday, indicating potential interest. The historical patterns suggest a preference for these locations during evening hours."
+    },
+    "prediction": [
+        2855,
+        3360,
+        2991,
+        3359,
+        2855
+    ],
+    "reason": "The user has a strong trend of visiting location 2855 at 8 AM and 8 PM on both Wednesday and Thursday. Given that the target stay is at 8 PM on Friday, location 2855 is likely to be revisited. Location 3360 is also visited at 8 PM on Wednesday and Thursday, making it a probable choice as well. Location 2991 has been visited at 12 PM and 2 PM on Wednesday and Friday, indicating potential interest. The historical patterns suggest a preference for these locations during evening hours.",
+    "true": 3361
+}

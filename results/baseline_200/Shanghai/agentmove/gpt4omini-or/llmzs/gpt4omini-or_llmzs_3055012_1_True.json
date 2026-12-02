@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Sunday', 938], ['4 PM', 'Sunday', 4195]]\n                    <context_stays>: [['8 AM', 'Monday', 1129], ['2 PM', 'Monday', 4827], ['4 PM', 'Monday', 1129], ['6 PM', 'Monday', 129]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            1129,
+            4827,
+            129,
+            938,
+            4195
+        ],
+        "reason": "The user has a pattern of visiting location 1129 during the morning and afternoon on Mondays, which suggests a strong preference for this place. Additionally, location 4827 was visited earlier in the day, indicating it may also be a candidate for the evening. The other locations from historical stays are less likely due to the time of day and day of the week."
+    },
+    "prediction": [
+        1129,
+        4827,
+        129,
+        938,
+        4195
+    ],
+    "reason": "The user has a pattern of visiting location 1129 during the morning and afternoon on Mondays, which suggests a strong preference for this place. Additionally, location 4827 was visited earlier in the day, indicating it may also be a candidate for the evening. The other locations from historical stays are less likely due to the time of day and day of the week.",
+    "true": 3672
+}

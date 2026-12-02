@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 4858], ['8 AM', 'Wednesday', 4858], ['2 PM', 'Wednesday', 3093], ['4 PM', 'Wednesday', 4858], ['6 PM', 'Wednesday', 3218], ['8 PM', 'Wednesday', 2975], ['8 AM', 'Thursday', 4858], ['8 AM', 'Friday', 4858], ['6 PM', 'Friday', 3093], ['8 PM', 'Friday', 4858]]\n                    <context_stays>: [['8 AM', 'Saturday', 3093], ['10 AM', 'Saturday', 4858], ['4 PM', 'Saturday', 3093]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            4858,
+            3093,
+            3218,
+            2975,
+            3093
+        ],
+        "reason": "The user has a strong historical preference for location 4858, especially during weekday mornings and afternoons. On Saturdays, they have visited locations 3093 and 4858 in the morning and afternoon. Given that the target stay is at 6 PM on Saturday, it is likely they will continue to frequent location 4858, which has been a consistent choice. Location 3093 is also a possibility due to recent visits on Saturday."
+    },
+    "prediction": [
+        4858,
+        3093,
+        3218,
+        2975,
+        3093
+    ],
+    "reason": "The user has a strong historical preference for location 4858, especially during weekday mornings and afternoons. On Saturdays, they have visited locations 3093 and 4858 in the morning and afternoon. Given that the target stay is at 6 PM on Saturday, it is likely they will continue to frequent location 4858, which has been a consistent choice. Location 3093 is also a possibility due to recent visits on Saturday.",
+    "true": 4858
+}

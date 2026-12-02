@@ -1,0 +1,226 @@
+{
+ "users": 38723,
+ "users_with_stays": 38723,
+ "stays_per_user": {
+  "median": 10,
+  "p90": 16
+ },
+ "places_per_user": {
+  "median": 6,
+  "p90": 9
+ },
+ "radius_of_gyration_km": {
+  "median": 2.8419889313114925,
+  "p75": 5.278700865469962,
+  "p90": 8.34712992139571
+ },
+ "entropy_bits": {
+  "shannon_median": 1.7239868912542569,
+  "random_median": 2.584962500721156
+ },
+ "share_of_time_at_top_place_median": 0.5631385249521567,
+ "home_detected_share": 0.9581385739741239,
+ "trips": {
+  "total": 305958,
+  "per_user_median": 7,
+  "km_median": 0.8359938423868449,
+  "km_p90": 12.196135659003284,
+  "km_bins": {
+   "<1": 166371,
+   "5-10": 29013,
+   "10-20": 28406,
+   "1-2": 37558,
+   ">20": 11236,
+   "2-5": 33374
+  }
+ },
+ "od_pairs_1km": {
+  "distinct": 56397,
+  "top10": [
+   [
+    [
+     3540,
+     11218
+    ],
+    [
+     3540,
+     11218
+    ],
+    6877
+   ],
+   [
+    [
+     3541,
+     11218
+    ],
+    [
+     3541,
+     11218
+    ],
+    4334
+   ],
+   [
+    [
+     3540,
+     11217
+    ],
+    [
+     3540,
+     11217
+    ],
+    4037
+   ],
+   [
+    [
+     3541,
+     11217
+    ],
+    [
+     3541,
+     11217
+    ],
+    3496
+   ],
+   [
+    [
+     3540,
+     11218
+    ],
+    [
+     3540,
+     11217
+    ],
+    3127
+   ],
+   [
+    [
+     3540,
+     11217
+    ],
+    [
+     3540,
+     11218
+    ],
+    2412
+   ],
+   [
+    [
+     3541,
+     11218
+    ],
+    [
+     3540,
+     11218
+    ],
+    2235
+   ],
+   [
+    [
+     3541,
+     11217
+    ],
+    [
+     3540,
+     11218
+    ],
+    2096
+   ],
+   [
+    [
+     3540,
+     11218
+    ],
+    [
+     3541,
+     11218
+    ],
+    2024
+   ],
+   [
+    [
+     3539,
+     11218
+    ],
+    [
+     3539,
+     11218
+    ],
+    2014
+   ]
+  ]
+ },
+ "params": {
+  "stay_m": 200,
+  "stay_min": 20,
+  "place_cell_m": 250,
+  "od_cell_m": 1000
+ },
+ "tourist_stops": {
+  "attractions_in_register": 293,
+  "users_with_attraction_stop": 30573,
+  "share_of_users": 0.789530769826718,
+  "top_attractions": [
+   [
+    "Qinhuai River",
+    13578
+   ],
+   [
+    "Qinhuai Renjia",
+    6237
+   ],
+   [
+    "Shuiyoucheng Food Plaza",
+    5856
+   ],
+   [
+    "China Imperial Examination Museum (Jiangnan Gongyuan)",
+    4892
+   ],
+   [
+    "Laomen East Historical District",
+    4882
+   ],
+   [
+    "Changle Park",
+    3131
+   ],
+   [
+    "Taoyedu",
+    2908
+   ],
+   [
+    "Taiping Heavenly Kingdom History Museum",
+    2490
+   ],
+   [
+    "Jinling Art Museum",
+    2482
+   ],
+   [
+    "Former Residence of Li Xiangjun",
+    2167
+   ],
+   [
+    "Fuzimiao Snack Plaza",
+    1933
+   ],
+   [
+    "Zhanyuan",
+    1741
+   ],
+   [
+    "Oriental Art Academy",
+    1735
+   ],
+   [
+    "Yuhuamen",
+    1626
+   ],
+   [
+    "Bailuzhou Park",
+    1314
+   ]
+  ]
+ },
+ "rows_missing_fields": 5215
+}

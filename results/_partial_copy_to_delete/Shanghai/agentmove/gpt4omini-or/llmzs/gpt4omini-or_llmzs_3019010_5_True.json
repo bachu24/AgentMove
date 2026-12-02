@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['6 PM', 'Tuesday', 804], ['8 PM', 'Tuesday', 790], ['8 AM', 'Wednesday', 790], ['2 PM', 'Wednesday', 791], ['4 PM', 'Wednesday', 790], ['6 PM', 'Wednesday', 791], ['8 PM', 'Wednesday', 4837], ['8 AM', 'Thursday', 790], ['2 PM', 'Thursday', 1806], ['4 PM', 'Thursday', 790], ['8 AM', 'Friday', 790], ['1 PM', 'Friday', 804], ['4 PM', 'Friday', 803], ['6 PM', 'Friday', 2920], ['8 PM', 'Friday', 5225]]\n                    <context_stays>: [['3 PM', 'Sunday', 5226], ['4 PM', 'Sunday', 1806], ['6 PM', 'Sunday', 804]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            804,
+            790,
+            1806,
+            5226,
+            5225
+        ],
+        "reason": "The user has a strong historical tendency to visit location 804 at 6 PM on Sundays, and this time slot is close to the target stay of 8 PM. Additionally, location 790 has been visited frequently on weekdays and is a common choice for evening visits. Location 1806 was visited at 4 PM on Sunday, indicating potential interest in this location during the same day. Locations 5226 and 5225 were also visited recently, suggesting they could be considered for the evening stay."
+    },
+    "prediction": [
+        804,
+        790,
+        1806,
+        5226,
+        5225
+    ],
+    "reason": "The user has a strong historical tendency to visit location 804 at 6 PM on Sundays, and this time slot is close to the target stay of 8 PM. Additionally, location 790 has been visited frequently on weekdays and is a common choice for evening visits. Location 1806 was visited at 4 PM on Sunday, indicating potential interest in this location during the same day. Locations 5226 and 5225 were also visited recently, suggesting they could be considered for the evening stay.",
+    "true": 1804
+}

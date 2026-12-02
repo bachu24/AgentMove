@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Thursday', 2634], ['4 PM', 'Thursday', 688], ['6 PM', 'Thursday', 725], ['8 PM', 'Thursday', 4340], ['8 AM', 'Friday', 688], ['12 PM', 'Friday', 2310], ['2 PM', 'Friday', 1859], ['4 PM', 'Friday', 1773], ['6 PM', 'Friday', 1769]]\n                    <context_stays>: [['3 PM', 'Saturday', 4341], ['4 PM', 'Saturday', 2547], ['6 PM', 'Saturday', 259]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            4340,
+            688,
+            2310,
+            1859,
+            1773
+        ],
+        "reason": "The user has a strong pattern of visiting certain places on Thursdays and Fridays, particularly at 8 PM on Thursdays (place ID 4340). Given that the target stay is on a Saturday at 8 PM, it is likely that the user will choose a place they frequent on Saturdays, with the highest probability being the last known stay at 8 PM on Thursday (ID 4340). Other places are ranked based on their historical relevance and proximity to the user's activity trends."
+    },
+    "prediction": [
+        4340,
+        688,
+        2310,
+        1859,
+        1773
+    ],
+    "reason": "The user has a strong pattern of visiting certain places on Thursdays and Fridays, particularly at 8 PM on Thursdays (place ID 4340). Given that the target stay is on a Saturday at 8 PM, it is likely that the user will choose a place they frequent on Saturdays, with the highest probability being the last known stay at 8 PM on Thursday (ID 4340). Other places are ranked based on their historical relevance and proximity to the user's activity trends.",
+    "true": 1048
+}

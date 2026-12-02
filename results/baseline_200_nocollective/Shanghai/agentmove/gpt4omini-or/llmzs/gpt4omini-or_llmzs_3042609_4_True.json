@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 5199], ['3 PM', 'Tuesday', 4274], ['4 PM', 'Tuesday', 5201], ['8 AM', 'Wednesday', 5627], ['10 AM', 'Wednesday', 5628], ['12 PM', 'Wednesday', 4275], ['2 PM', 'Wednesday', 4274], ['4 PM', 'Wednesday', 2252], ['8 AM', 'Thursday', 2252], ['12 PM', 'Thursday', 5627], ['4 PM', 'Thursday', 5201], ['7 PM', 'Thursday', 2188], ['8 AM', 'Friday', 3591], ['12 PM', 'Friday', 5199]]\n                    <context_stays>: [['9 AM', 'Saturday', 2188], ['11 AM', 'Saturday', 2015], ['12 PM', 'Saturday', 2188], ['2 PM', 'Saturday', 2177]]\n                    <target_stay>: ['4 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2188,
+            2015,
+            2177,
+            5199,
+            4274
+        ],
+        "reason": "The target stay is on a Saturday at 4 PM. Historical data shows that the user frequently visits location 2188 on Saturdays around noon and has also visited it at 9 AM. Additionally, location 2015 was visited at 11 AM on Saturday, indicating potential interest. The other locations (2177, 5199, and 4274) have been visited during weekdays, but their relevance decreases compared to the top two predictions based on the user's recent Saturday activities."
+    },
+    "prediction": [
+        2188,
+        2015,
+        2177,
+        5199,
+        4274
+    ],
+    "reason": "The target stay is on a Saturday at 4 PM. Historical data shows that the user frequently visits location 2188 on Saturdays around noon and has also visited it at 9 AM. Additionally, location 2015 was visited at 11 AM on Saturday, indicating potential interest. The other locations (2177, 5199, and 4274) have been visited during weekdays, but their relevance decreases compared to the top two predictions based on the user's recent Saturday activities.",
+    "true": 2186
+}

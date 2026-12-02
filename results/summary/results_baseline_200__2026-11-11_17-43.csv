@@ -1,0 +1,5 @@
+,City,LLM,Prompt_Version,acc@1,acc@5,MRR,NDCG,percent,samples
+0,Shanghai,gpt4omini-or,llmmove,0.145,0.42,0.2653095238095239,0.3125173344940197,0.0,200
+1,Shanghai,gpt4omini-or,llmzs,0.145,0.415,0.23875,0.2823135288771949,100.0,200
+2,Shanghai,gpt4omini-or,llmmob,0.1,0.355,0.1865,0.22806870132781729,0.0,200
+3,Shanghai,gpt4omini-or,agent_move_v6,0.2,0.455,0.2935000000000001,0.3337323874778516,99.5,200

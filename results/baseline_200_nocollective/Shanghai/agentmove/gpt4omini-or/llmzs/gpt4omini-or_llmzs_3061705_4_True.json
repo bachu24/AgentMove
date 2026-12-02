@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 4061], ['5 PM', 'Tuesday', 2748], ['7 PM', 'Tuesday', 133], ['8 PM', 'Tuesday', 1122], ['8 AM', 'Wednesday', 4680], ['6 PM', 'Wednesday', 4681], ['8 PM', 'Wednesday', 1932], ['8 AM', 'Thursday', 1680], ['10 AM', 'Thursday', 4043], ['12 PM', 'Thursday', 4680], ['6 PM', 'Thursday', 1932]]\n                    <context_stays>: [['8 AM', 'Monday', 4680], ['12 PM', 'Monday', 2896], ['2 PM', 'Monday', 3855], ['5 PM', 'Monday', 4537], ['6 PM', 'Monday', 4681]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            4680,
+            4537,
+            2896,
+            3855,
+            4681
+        ],
+        "reason": "The target stay is on a Monday evening (8 PM), and historical data shows that the user frequently visits location 4680 on Wednesdays at 8 AM and Thursdays at 12 PM, indicating a strong preference for this location. Additionally, context stays reveal that the user visited 4680 at 8 AM on Monday, suggesting a continued interest in this location. Other probable places include 4537, which was visited at 5 PM on Monday, and 2896 and 3855, which were also visited earlier on Monday."
+    },
+    "prediction": [
+        4680,
+        4537,
+        2896,
+        3855,
+        4681
+    ],
+    "reason": "The target stay is on a Monday evening (8 PM), and historical data shows that the user frequently visits location 4680 on Wednesdays at 8 AM and Thursdays at 12 PM, indicating a strong preference for this location. Additionally, context stays reveal that the user visited 4680 at 8 AM on Monday, suggesting a continued interest in this location. Other probable places include 4537, which was visited at 5 PM on Monday, and 2896 and 3855, which were also visited earlier on Monday.",
+    "true": 1932
+}

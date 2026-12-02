@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 1390], ['10 AM', 'Wednesday', 157], ['4 PM', 'Wednesday', 1874], ['6 PM', 'Wednesday', 475], ['8 PM', 'Wednesday', 2411], ['8 AM', 'Thursday', 475], ['10 AM', 'Thursday', 459], ['12 PM', 'Thursday', 1611], ['2 PM', 'Thursday', 157], ['6 PM', 'Thursday', 42], ['8 PM', 'Thursday', 2411], ['8 AM', 'Friday', 1569], ['10 AM', 'Friday', 157], ['6 PM', 'Friday', 772], ['8 PM', 'Friday', 2411]]\n                    <context_stays>: [['8 AM', 'Sunday', 2411], ['12 PM', 'Sunday', 1870], ['2 PM', 'Sunday', 2411], ['6 PM', 'Sunday', 106]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            2411,
+            1870,
+            106,
+            1390,
+            475
+        ],
+        "reason": "The user has a strong trend of visiting location 2411 during evening hours on Sundays, as seen in both historical and context stays. Additionally, location 1870 was visited at noon on Sunday, indicating potential interest. The other locations have historical relevance but are less likely based on the current context."
+    },
+    "prediction": [
+        2411,
+        1870,
+        106,
+        1390,
+        475
+    ],
+    "reason": "The user has a strong trend of visiting location 2411 during evening hours on Sundays, as seen in both historical and context stays. Additionally, location 1870 was visited at noon on Sunday, indicating potential interest. The other locations have historical relevance but are less likely based on the current context.",
+    "true": 2411
+}

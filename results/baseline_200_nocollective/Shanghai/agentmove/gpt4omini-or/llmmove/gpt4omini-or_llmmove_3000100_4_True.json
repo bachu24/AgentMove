@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(3800, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (593, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (3800, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3801, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3802, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3801, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3802, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3801, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3803, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (3800, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3804, '\u8d2d\u7269:\u5bb6\u5177\u5bb6\u5c45\u5efa\u6750'), (3800, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(3803, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (3800, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3805, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(3800, 1.042280663210257, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3802, 4.0832664582139335, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3803, 1.0687659251628623, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (3804, 1.1122994219549969, '\u8d2d\u7269:\u5bb6\u5177\u5bb6\u5c45\u5efa\u6750'), (3805, 0.0, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4648, 2.460039257472064, '\u8d2d\u7269:\u5bb6\u5177\u5bb6\u5c45\u5efa\u6750'), (3033, 4.108582745744929, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3034, 3.742509778191694, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3035, 3.9960714481118402, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3040, 3.6463768829482595, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (5278, 1.901736443246771, '\u6c7d\u8f66:\u6c7d\u8f66\u9500\u552e'), (5279, 3.1610428221818956, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (5280, 2.346624826452652, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (5282, 2.9567598586233435, '\u65c5\u6e38\u666f\u70b9:\u5bfa\u5e99\u9053\u89c2')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            3805,
+            3800,
+            3803,
+            3802,
+            3804,
+            4648,
+            5278,
+            5279,
+            5280,
+            5282
+        ],
+        "reason": "The user has a strong long-term preference for company-related POIs, as indicated by multiple check-ins at POI 3800 and other company-related locations. Recent check-ins also show a preference for company-related places, particularly POI 3805. The nearby POIs (3803 and 3804) are also relevant, with 3803 being a residential area that aligns with the user's recent check-in. The recommendation prioritizes proximity and aligns with the user's established preferences."
+    },
+    "prediction": [
+        3805,
+        3800,
+        3803,
+        3802,
+        3804,
+        4648,
+        5278,
+        5279,
+        5280,
+        5282
+    ],
+    "reason": "The user has a strong long-term preference for company-related POIs, as indicated by multiple check-ins at POI 3800 and other company-related locations. Recent check-ins also show a preference for company-related places, particularly POI 3805. The nearby POIs (3803 and 3804) are also relevant, with 3803 being a residential area that aligns with the user's recent check-in. The recommendation prioritizes proximity and aligns with the user's established preferences.",
+    "true": 3800
+}

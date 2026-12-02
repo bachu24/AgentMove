@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Wednesday', 1685], ['4 PM', 'Wednesday', 1141], ['7 PM', 'Wednesday', 2357], ['8 AM', 'Saturday', 2357], ['10 AM', 'Saturday', 542], ['12 PM', 'Saturday', 259], ['2 PM', 'Saturday', 207], ['4 PM', 'Saturday', 3188], ['6 PM', 'Saturday', 1141], ['8 PM', 'Saturday', 2357]]\n                    <context_stays>: [['8 AM', 'Sunday', 2357], ['10 AM', 'Sunday', 1714], ['12 PM', 'Sunday', 4238], ['4 PM', 'Sunday', 1714], ['6 PM', 'Sunday', 1410]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            2357,
+            1714,
+            4238,
+            1410,
+            3188
+        ],
+        "reason": "The user has a strong trend of visiting location 2357 during evening hours on weekends, particularly on Sundays. The context stays show a recent visit to 2357 at 8 AM on Sunday, indicating a preference for this location. Additionally, location 1714 has been visited at 10 AM and 4 PM on Sunday, suggesting it may also be a candidate for evening visits. The other locations have less frequent historical visits during the target time."
+    },
+    "prediction": [
+        2357,
+        1714,
+        4238,
+        1410,
+        3188
+    ],
+    "reason": "The user has a strong trend of visiting location 2357 during evening hours on weekends, particularly on Sundays. The context stays show a recent visit to 2357 at 8 AM on Sunday, indicating a preference for this location. Additionally, location 1714 has been visited at 10 AM and 4 PM on Sunday, suggesting it may also be a candidate for evening visits. The other locations have less frequent historical visits during the target time.",
+    "true": 2357
+}

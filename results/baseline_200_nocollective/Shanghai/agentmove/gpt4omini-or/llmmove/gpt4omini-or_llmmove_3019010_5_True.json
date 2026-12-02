@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(804, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (791, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (791, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4837, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5bbf\u820d'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (1806, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (804, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (803, '\u6559\u80b2\u5b66\u6821:\u57f9\u8bad'), (2920, '\u7f8e\u98df:\u4e2d\u9910\u5385:\u5176\u5b83\u4e2d\u9910\u5385'), (5225, '\u7f8e\u98df:\u5176\u5b83\u7f8e\u98df')]\n<recent check-ins> [Format: (POIID, Category)]: [(5226, '\u623f\u4ea7\u5c0f\u533a:\u5176\u5b83\u623f\u4ea7\u5c0f\u533a'), (1806, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (804, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(803, 0.8762702759290266, '\u6559\u80b2\u5b66\u6821:\u57f9\u8bad'), (802, 2.1884440955599076, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (792, 0.9331463604882304, '\u6559\u80b2\u5b66\u6821:\u6559\u80b2\u5b66\u6821\u9644\u5c5e'), (1804, 1.6692529403609562, '\u533b\u7597\u4fdd\u5065:\u8bca\u6240'), (791, 1.028453100116498, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4837, 0.725737020620272, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5bbf\u820d'), (2899, 1.9723780616364541, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (790, 0.31523146004247576, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (1344, 0.7316461624752187, '\u8fd0\u52a8\u5065\u8eab:\u5176\u5b83\u8fd0\u52a8\u5065\u8eab'), (1509, 2.222548816642122, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (804, 0.0, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (1802, 1.5788591986493807, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (1806, 2.1626543435813024, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1628, 4.51506842297143, '\u5a31\u4e50\u4f11\u95f2:\u6237\u5916\u6d3b\u52a8:\u91c7\u6458\u56ed'), (5100, 0.6783302663955043, None), (801, 4.447057175030587, None), (1345, 0.7191445048839924, None), (1347, 1.4197497093766007, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1343, 0.8828314071152311, '\u673a\u6784\u56e2\u4f53:\u79d1\u7814\u673a\u6784'), (1352, 0.9364069006645446, None), (793, 2.4284103900932807, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1885, 1.9835640973161925, '\u6559\u80b2\u5b66\u6821:\u6559\u80b2\u5b66\u6821\u9644\u5c5e'), (1346, 1.1205053786118084, '\u673a\u6784\u56e2\u4f53:\u653f\u5e9c\u673a\u5173'), (794, 3.9587229865896267, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (5126, 3.1313404355745518, '\u9152\u5e97\u5bbe\u9986:\u7ecf\u6d4e\u578b\u9152\u5e97'), (5129, 2.7761327549552206, '\u673a\u6784\u56e2\u4f53:\u653f\u5e9c\u673a\u5173'), (1807, 1.6379673647632733, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5bbf\u820d'), (1632, 1.1303832057110659, '\u6559\u80b2\u5b66\u6821:\u5927\u5b66'), (1620, 2.9596448786171097, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            804,
+            790,
+            803,
+            791,
+            5225,
+            5226,
+            1806,
+            1802,
+            1344,
+            1343
+        ],
+        "reason": "The user has a strong preference for food (especially fast food and other cuisines) and sports facilities based on long-term check-ins. Recent check-ins also show a preference for fast food. The nearby POIs include a training school (803) and a bus station (791), which align with the user's interests in education and transportation. The recommendation prioritizes POIs based on distance and the user's established preferences."
+    },
+    "prediction": [
+        804,
+        790,
+        803,
+        791,
+        5225,
+        5226,
+        1806,
+        1802,
+        1344,
+        1343
+    ],
+    "reason": "The user has a strong preference for food (especially fast food and other cuisines) and sports facilities based on long-term check-ins. Recent check-ins also show a preference for fast food. The nearby POIs include a training school (803) and a bus station (791), which align with the user's interests in education and transportation. The recommendation prioritizes POIs based on distance and the user's established preferences.",
+    "true": 1804
+}

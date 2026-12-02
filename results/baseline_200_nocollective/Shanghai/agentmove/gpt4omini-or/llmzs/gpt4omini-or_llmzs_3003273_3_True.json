@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 510], ['11 AM', 'Wednesday', 846], ['12 PM', 'Wednesday', 2831], ['2 PM', 'Wednesday', 400], ['4 PM', 'Wednesday', 846], ['6 PM', 'Wednesday', 906], ['9 AM', 'Thursday', 906], ['11 AM', 'Thursday', 1024], ['12 PM', 'Thursday', 1205], ['2 PM', 'Thursday', 2280]]\n                    <context_stays>: [['8 AM', 'Tuesday', 368], ['10 AM', 'Tuesday', 846], ['12 PM', 'Tuesday', 1926], ['2 PM', 'Tuesday', 846]]\n                    <target_stay>: ['6 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            846,
+            368,
+            1926,
+            2831,
+            906
+        ],
+        "reason": "The user has a strong historical trend of visiting location 846 at 11 AM and 4 PM on Wednesdays, and also at 10 AM on Tuesdays. The target stay is at 6 PM on Tuesday, which suggests a potential visit to a location frequented earlier in the day. Location 368 was visited at 8 AM on Tuesday, indicating it might be a common choice for the user. Additionally, location 1926 was visited at 12 PM on Tuesday, making it another likely candidate. The historical data shows a consistent pattern of visiting location 906 at 6 PM on Wednesdays, which could influence the choice for a similar time on Tuesday."
+    },
+    "prediction": [
+        846,
+        368,
+        1926,
+        2831,
+        906
+    ],
+    "reason": "The user has a strong historical trend of visiting location 846 at 11 AM and 4 PM on Wednesdays, and also at 10 AM on Tuesdays. The target stay is at 6 PM on Tuesday, which suggests a potential visit to a location frequented earlier in the day. Location 368 was visited at 8 AM on Tuesday, indicating it might be a common choice for the user. Additionally, location 1926 was visited at 12 PM on Tuesday, making it another likely candidate. The historical data shows a consistent pattern of visiting location 906 at 6 PM on Wednesdays, which could influence the choice for a similar time on Tuesday.",
+    "true": 910
+}

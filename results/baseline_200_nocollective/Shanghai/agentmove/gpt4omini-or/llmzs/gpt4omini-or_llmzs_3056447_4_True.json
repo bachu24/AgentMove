@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Tuesday', 1732], ['12 PM', 'Wednesday', 5527], ['5 PM', 'Wednesday', 1732], ['6 PM', 'Wednesday', 1728], ['8 PM', 'Wednesday', 1732], ['10 AM', 'Thursday', 1732], ['12 PM', 'Thursday', 4862], ['2 PM', 'Thursday', 2436], ['4 PM', 'Thursday', 1732], ['12 PM', 'Friday', 1728], ['4 PM', 'Friday', 1726]]\n                    <context_stays>: [['8 AM', 'Saturday', 5566], ['10 AM', 'Saturday', 2892], ['12 PM', 'Saturday', 4862]]\n                    <target_stay>: ['3 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            4862,
+            5566,
+            2892,
+            1732,
+            1728
+        ],
+        "reason": "The target stay is on a Saturday at 3 PM. Based on historical stays, the user has shown a preference for visiting location 4862 around midday on Thursdays and Saturdays. Additionally, context stays indicate recent visits to locations 5566 and 2892 in the morning, suggesting they are also likely candidates. Location 1732 has been frequently visited on Wednesdays and Thursdays, making it a potential option as well."
+    },
+    "prediction": [
+        4862,
+        5566,
+        2892,
+        1732,
+        1728
+    ],
+    "reason": "The target stay is on a Saturday at 3 PM. Based on historical stays, the user has shown a preference for visiting location 4862 around midday on Thursdays and Saturdays. Additionally, context stays indicate recent visits to locations 5566 and 2892 in the morning, suggesting they are also likely candidates. Location 1732 has been frequently visited on Wednesdays and Thursdays, making it a potential option as well.",
+    "true": 1726
+}

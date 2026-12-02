@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Tuesday', 1279], ['2 PM', 'Tuesday', 2315], ['12 PM', 'Thursday', 2472], ['2 PM', 'Thursday', 171], ['8 AM', 'Friday', 171], ['6 PM', 'Friday', 4989]]\n                    <context_stays>: [['8 AM', 'Monday', 171], ['12 PM', 'Monday', 2472], ['2 PM', 'Monday', 171]]\n                    <target_stay>: ['6 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            171,
+            2472,
+            4989,
+            1279,
+            2315
+        ],
+        "reason": "The user has a pattern of visiting location 171 frequently on Mondays, particularly in the morning and early afternoon. The historical data shows that they also visited location 2472 on a Monday at noon. Given that the target stay is at 6 PM on a Monday, it is likely they will continue to visit familiar places, with 171 being the most probable due to its consistent presence in their recent activities."
+    },
+    "prediction": [
+        171,
+        2472,
+        4989,
+        1279,
+        2315
+    ],
+    "reason": "The user has a pattern of visiting location 171 frequently on Mondays, particularly in the morning and early afternoon. The historical data shows that they also visited location 2472 on a Monday at noon. Given that the target stay is at 6 PM on a Monday, it is likely they will continue to visit familiar places, with 171 being the most probable due to its consistent presence in their recent activities.",
+    "true": 4313
+}

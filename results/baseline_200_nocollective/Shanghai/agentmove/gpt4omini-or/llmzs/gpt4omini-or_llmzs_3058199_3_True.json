@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 227], ['4 PM', 'Tuesday', 875], ['6 PM', 'Tuesday', 226], ['8 AM', 'Wednesday', 227], ['2 PM', 'Wednesday', 226], ['4 PM', 'Wednesday', 875], ['6 PM', 'Wednesday', 928], ['8 PM', 'Wednesday', 227], ['8 AM', 'Thursday', 227], ['12 PM', 'Thursday', 226], ['4 PM', 'Thursday', 875], ['8 PM', 'Thursday', 226]]\n                    <context_stays>: [['10 AM', 'Friday', 877], ['12 PM', 'Friday', 227], ['3 PM', 'Friday', 875], ['4 PM', 'Friday', 929]]\n                    <target_stay>: ['6 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            227,
+            875,
+            929,
+            226,
+            877
+        ],
+        "reason": "The prediction is based on the user's historical activity patterns, which show a strong preference for locations 227 and 875 on Tuesdays and Wednesdays around similar times. The target stay is on a Friday at 6 PM, a time when the user has previously visited locations 875 and 929. Additionally, location 227 has been frequently visited on Fridays at noon, indicating a potential for evening visits as well."
+    },
+    "prediction": [
+        227,
+        875,
+        929,
+        226,
+        877
+    ],
+    "reason": "The prediction is based on the user's historical activity patterns, which show a strong preference for locations 227 and 875 on Tuesdays and Wednesdays around similar times. The target stay is on a Friday at 6 PM, a time when the user has previously visited locations 875 and 929. Additionally, location 227 has been frequently visited on Fridays at noon, indicating a potential for evening visits as well.",
+    "true": 402
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 2097], ['10 AM', 'Wednesday', 2099], ['2 PM', 'Wednesday', 1072], ['8 AM', 'Thursday', 2097], ['2 PM', 'Thursday', 2099], ['4 PM', 'Thursday', 1072], ['8 AM', 'Friday', 1072], ['10 AM', 'Friday', 2099], ['4 PM', 'Friday', 1072], ['6 PM', 'Friday', 2101], ['8 PM', 'Friday', 1072]]\n                    <context_stays>: [['8 AM', 'Saturday', 2099], ['10 AM', 'Saturday', 2101], ['2 PM', 'Saturday', 2099]]\n                    <target_stay>: ['4 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2099,
+            2101,
+            1072,
+            2097,
+            2101
+        ],
+        "reason": "The user has a pattern of visiting places 2099 and 1072 during the afternoon on weekdays, and 2099 is also visited in the morning on Saturday. Given that the target stay is on Saturday at 4 PM, 2099 is likely to be a preferred choice. Additionally, 2101 was visited at 10 AM on Saturday, making it a potential option as well. The historical data suggests a strong preference for these locations during similar times."
+    },
+    "prediction": [
+        2099,
+        2101,
+        1072,
+        2097,
+        2101
+    ],
+    "reason": "The user has a pattern of visiting places 2099 and 1072 during the afternoon on weekdays, and 2099 is also visited in the morning on Saturday. Given that the target stay is on Saturday at 4 PM, 2099 is likely to be a preferred choice. Additionally, 2101 was visited at 10 AM on Saturday, making it a potential option as well. The historical data suggests a strong preference for these locations during similar times.",
+    "true": 1072
+}

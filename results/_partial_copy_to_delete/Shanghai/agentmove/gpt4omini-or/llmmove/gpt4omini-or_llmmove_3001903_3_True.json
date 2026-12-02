@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(2356, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (804, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (1344, '\u8fd0\u52a8\u5065\u8eab:\u5176\u5b83\u8fd0\u52a8\u5065\u8eab'), (793, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(790, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (1343, '\u673a\u6784\u56e2\u4f53:\u79d1\u7814\u673a\u6784'), (1346, '\u673a\u6784\u56e2\u4f53:\u653f\u5e9c\u673a\u5173'), (1344, '\u8fd0\u52a8\u5065\u8eab:\u5176\u5b83\u8fd0\u52a8\u5065\u8eab')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(803, 0.3701357082107956, '\u6559\u80b2\u5b66\u6821:\u57f9\u8bad'), (802, 2.655078197321871, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (792, 1.4496130202517223, '\u6559\u80b2\u5b66\u6821:\u6559\u80b2\u5b66\u6821\u9644\u5c5e'), (1804, 1.652866750910341, '\u533b\u7597\u4fdd\u5065:\u8bca\u6240'), (791, 1.26490532962091, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4837, 0.9516297291855604, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5bbf\u820d'), (2899, 2.6887126768296015, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (790, 0.9083951149215418, '\u8fd0\u52a8\u5065\u8eab:\u7efc\u5408\u4f53\u80b2\u573a\u9986'), (1344, 0.0, '\u8fd0\u52a8\u5065\u8eab:\u5176\u5b83\u8fd0\u52a8\u5065\u8eab'), (1509, 2.4258032553203823, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (804, 0.7316461624752187, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (1802, 1.341657274914066, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (1806, 1.921055209209214, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (5100, 0.1516382248045034, None), (1345, 0.03505754565237108, None), (1347, 0.7693095742281574, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1343, 0.9585876662258342, '\u673a\u6784\u56e2\u4f53:\u79d1\u7814\u673a\u6784'), (1352, 0.4704902609294268, None), (793, 2.0304793511646753, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1885, 2.1534850203287075, '\u6559\u80b2\u5b66\u6821:\u6559\u80b2\u5b66\u6821\u9644\u5c5e'), (1346, 0.48286136610488883, '\u673a\u6784\u56e2\u4f53:\u653f\u5e9c\u673a\u5173'), (794, 4.6008404958070495, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (5126, 3.781771649841091, '\u9152\u5e97\u5bbe\u9986:\u7ecf\u6d4e\u578b\u9152\u5e97'), (5129, 3.4172844594328446, '\u673a\u6784\u56e2\u4f53:\u653f\u5e9c\u673a\u5173'), (1807, 1.7443034314658166, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5bbf\u820d'), (1632, 0.7240402907796147, '\u6559\u80b2\u5b66\u6821:\u5927\u5b66'), (1620, 3.2889417010810247, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            1344,
+            790,
+            804,
+            803,
+            1343,
+            1346,
+            1345,
+            1806,
+            1804,
+            791
+        ],
+        "reason": "The user has a strong long-term preference for sports venues (POI 790, 1344) and food (POI 804). Recent check-ins also indicate a focus on sports and research institutions (POI 1343, 1346). Nearby options like training centers (POI 803) and clinics (POI 1804) are also relevant. The distances of these POIs are favorable, making them likely next visits."
+    },
+    "prediction": [
+        1344,
+        790,
+        804,
+        803,
+        1343,
+        1346,
+        1345,
+        1806,
+        1804,
+        791
+    ],
+    "reason": "The user has a strong long-term preference for sports venues (POI 790, 1344) and food (POI 804). Recent check-ins also indicate a focus on sports and research institutions (POI 1343, 1346). Nearby options like training centers (POI 803) and clinics (POI 1804) are also relevant. The distances of these POIs are favorable, making them likely next visits.",
+    "true": 803
+}

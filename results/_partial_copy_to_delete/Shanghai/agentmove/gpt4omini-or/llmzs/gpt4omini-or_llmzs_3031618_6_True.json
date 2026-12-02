@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 286], ['3 PM', 'Tuesday', 287], ['6 PM', 'Tuesday', 4953], ['8 AM', 'Wednesday', 287], ['5 PM', 'Wednesday', 4953], ['8 PM', 'Wednesday', 5660], ['8 AM', 'Thursday', 3187], ['10 AM', 'Thursday', 286], ['12 PM', 'Thursday', 287], ['5 PM', 'Thursday', 4953], ['8 AM', 'Friday', 4953]]\n                    <context_stays>: [['8 AM', 'Monday', 3187], ['10 AM', 'Monday', 1006], ['12 PM', 'Monday', 287], ['2 PM', 'Monday', 1006]]\n                    <target_stay>: ['6 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            287,
+            4953,
+            3187,
+            1006,
+            5660
+        ],
+        "reason": "The target stay is on a Monday at 6 PM. Historical data shows that the user frequently visits places 287 and 4953 on Tuesdays and Wednesdays around similar times. Context stays indicate that the user visited 287 and 1006 earlier on Monday, suggesting a preference for these locations. The prediction prioritizes places based on their relevance to the user's past behavior and the current day's activities."
+    },
+    "prediction": [
+        287,
+        4953,
+        3187,
+        1006,
+        5660
+    ],
+    "reason": "The target stay is on a Monday at 6 PM. Historical data shows that the user frequently visits places 287 and 4953 on Tuesdays and Wednesdays around similar times. Context stays indicate that the user visited 287 and 1006 earlier on Monday, suggesting a preference for these locations. The prediction prioritizes places based on their relevance to the user's past behavior and the current day's activities.",
+    "true": 4953
+}

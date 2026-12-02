@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['6 PM', 'Tuesday', 2607], ['11 AM', 'Wednesday', 2320], ['4 PM', 'Wednesday', 2608], ['6 PM', 'Wednesday', 2320], ['8 AM', 'Thursday', 109], ['10 AM', 'Thursday', 2609], ['12 PM', 'Thursday', 2607]]\n                    <context_stays>: [['8 AM', 'Friday', 2320], ['10 AM', 'Friday', 2607], ['12 PM', 'Friday', 839], ['2 PM', 'Friday', 2610], ['4 PM', 'Friday', 1777], ['6 PM', 'Friday', 288]]\n                    <target_stay>: ['8 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2320,
+            2607,
+            839,
+            2610,
+            1777
+        ],
+        "reason": "The user has a strong trend of visiting location 2320 on Fridays, particularly at 8 AM and 6 PM. Additionally, location 2607 has been visited at 10 AM and 12 PM on the same day, indicating a preference for this place as well. The other locations (839, 2610, and 1777) were also visited on Friday, making them plausible options for the evening stay."
+    },
+    "prediction": [
+        2320,
+        2607,
+        839,
+        2610,
+        1777
+    ],
+    "reason": "The user has a strong trend of visiting location 2320 on Fridays, particularly at 8 AM and 6 PM. Additionally, location 2607 has been visited at 10 AM and 12 PM on the same day, indicating a preference for this place as well. The other locations (839, 2610, and 1777) were also visited on Friday, making them plausible options for the evening stay.",
+    "true": 2518
+}

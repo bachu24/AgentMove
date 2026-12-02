@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['1 PM', 'Thursday', 3131], ['4 PM', 'Thursday', 1607], ['6 PM', 'Thursday', 248], ['8 AM', 'Friday', 2956], ['10 AM', 'Friday', 308], ['12 PM', 'Friday', 3131], ['4 PM', 'Friday', 241], ['6 PM', 'Friday', 531]]\n                    <context_stays>: [['12 PM', 'Saturday', 742], ['2 PM', 'Saturday', 1475], ['4 PM', 'Saturday', 900], ['7 PM', 'Saturday', 248]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            742,
+            1475,
+            900,
+            248,
+            3131
+        ],
+        "reason": "The target stay is on a Saturday evening at 8 PM. Historical data shows that the user has been active on Thursdays and Fridays, with a notable pattern of visiting places around 12 PM and 4 PM on Saturdays. The context stays indicate recent visits to places at 12 PM, 2 PM, 4 PM, and 7 PM on Saturday, suggesting that the user is likely to continue visiting popular locations during the evening. The predicted places are ranked based on their proximity to the user's recent activities and the time of day."
+    },
+    "prediction": [
+        742,
+        1475,
+        900,
+        248,
+        3131
+    ],
+    "reason": "The target stay is on a Saturday evening at 8 PM. Historical data shows that the user has been active on Thursdays and Fridays, with a notable pattern of visiting places around 12 PM and 4 PM on Saturdays. The context stays indicate recent visits to places at 12 PM, 2 PM, 4 PM, and 7 PM on Saturday, suggesting that the user is likely to continue visiting popular locations during the evening. The predicted places are ranked based on their proximity to the user's recent activities and the time of day.",
+    "true": 243
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 1643], ['4 PM', 'Tuesday', 1644], ['6 PM', 'Tuesday', 1645], ['8 PM', 'Tuesday', 1646], ['8 AM', 'Wednesday', 1647], ['5 PM', 'Wednesday', 1641], ['6 PM', 'Wednesday', 1647], ['8 PM', 'Wednesday', 1402]]\n                    <context_stays>: [['8 AM', 'Thursday', 1390], ['10 AM', 'Thursday', 460], ['12 PM', 'Thursday', 1643], ['2 PM', 'Thursday', 1644], ['4 PM', 'Thursday', 1643]]\n                    <target_stay>: ['8 PM', 'Thursday']\n                   ",
+    "output": {
+        "prediction": [
+            1643,
+            1644,
+            1646,
+            1402,
+            1647
+        ],
+        "reason": "The user has a pattern of visiting places at similar times on Thursdays, particularly at 8 PM. Historical stays show a preference for locations 1643 and 1644 during the evening hours on Tuesdays and Wednesdays, which suggests they may continue this trend on Thursday. Additionally, context stays indicate that 1643 and 1644 are already frequented on Thursday, making them strong candidates for the next location."
+    },
+    "prediction": [
+        1643,
+        1644,
+        1646,
+        1402,
+        1647
+    ],
+    "reason": "The user has a pattern of visiting places at similar times on Thursdays, particularly at 8 PM. Historical stays show a preference for locations 1643 and 1644 during the evening hours on Tuesdays and Wednesdays, which suggests they may continue this trend on Thursday. Additionally, context stays indicate that 1643 and 1644 are already frequented on Thursday, making them strong candidates for the next location.",
+    "true": 1648
+}

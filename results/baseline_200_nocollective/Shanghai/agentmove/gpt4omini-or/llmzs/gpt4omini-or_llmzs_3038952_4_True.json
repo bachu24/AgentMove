@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 515], ['6 PM', 'Tuesday', 4045], ['8 AM', 'Wednesday', 3278], ['10 AM', 'Wednesday', 515], ['12 PM', 'Wednesday', 285], ['2 PM', 'Wednesday', 515], ['6 PM', 'Wednesday', 4045], ['8 AM', 'Thursday', 2449], ['10 AM', 'Thursday', 5323], ['4 PM', 'Thursday', 515], ['6 PM', 'Thursday', 4045]]\n                    <context_stays>: [['11 AM', 'Sunday', 2449], ['12 PM', 'Sunday', 954], ['2 PM', 'Sunday', 521], ['6 PM', 'Sunday', 534]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            2449,
+            954,
+            521,
+            534,
+            515
+        ],
+        "reason": "The user has a pattern of visiting location 2449 on Sundays, particularly at 11 AM. The context stays indicate activity at 2449 and other locations during the day, suggesting a preference for these places. The target stay at 8 PM on Sunday aligns with the user's trend of visiting popular locations in the evening."
+    },
+    "prediction": [
+        2449,
+        954,
+        521,
+        534,
+        515
+    ],
+    "reason": "The user has a pattern of visiting location 2449 on Sundays, particularly at 11 AM. The context stays indicate activity at 2449 and other locations during the day, suggesting a preference for these places. The target stay at 8 PM on Sunday aligns with the user's trend of visiting popular locations in the evening.",
+    "true": 630
+}

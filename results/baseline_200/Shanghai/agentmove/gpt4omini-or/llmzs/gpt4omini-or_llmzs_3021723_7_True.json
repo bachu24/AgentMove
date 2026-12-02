@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 1130], ['3 PM', 'Tuesday', 1131], ['10 AM', 'Wednesday', 1132], ['5 PM', 'Wednesday', 4193], ['8 AM', 'Thursday', 1131], ['4 PM', 'Thursday', 1130], ['6 PM', 'Thursday', 1131], ['8 AM', 'Friday', 1131], ['4 PM', 'Friday', 3453], ['6 PM', 'Friday', 4193]]\n                    <context_stays>: [['12 PM', 'Tuesday', 4212], ['2 PM', 'Tuesday', 1131], ['5 PM', 'Tuesday', 1130], ['6 PM', 'Tuesday', 870]]\n                    <target_stay>: ['8 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            1131,
+            1130,
+            4212,
+            870,
+            4193
+        ],
+        "reason": "The user has a strong trend of visiting locations 1131 and 1130 on Tuesdays, particularly in the afternoon and evening. The context stays also indicate recent visits to 1131 and 1130, suggesting they are likely candidates for the evening stay. Additionally, location 4212 was visited earlier on Tuesday, making it a potential choice as well. The user has also visited 870 and 4193 recently, which keeps them in consideration."
+    },
+    "prediction": [
+        1131,
+        1130,
+        4212,
+        870,
+        4193
+    ],
+    "reason": "The user has a strong trend of visiting locations 1131 and 1130 on Tuesdays, particularly in the afternoon and evening. The context stays also indicate recent visits to 1131 and 1130, suggesting they are likely candidates for the evening stay. Additionally, location 4212 was visited earlier on Tuesday, making it a potential choice as well. The user has also visited 870 and 4193 recently, which keeps them in consideration.",
+    "true": 1131
+}

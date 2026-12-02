@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['9 AM', 'Wednesday', 5126], ['7 PM', 'Wednesday', 5127], ['9 AM', 'Thursday', 5126], ['6 PM', 'Thursday', 5128], ['8 PM', 'Thursday', 5127], ['9 AM', 'Friday', 5126]]\n                    <context_stays>: [['9 AM', 'Monday', 5126], ['10 AM', 'Monday', 5129], ['12 PM', 'Monday', 5126], ['6 PM', 'Monday', 5128]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            5126,
+            5128,
+            5129,
+            5127,
+            5125
+        ],
+        "reason": "The user has a strong trend of visiting location 5126 in the mornings and evenings on weekdays, particularly on Mondays. The context stays show a preference for 5126 and 5128 during the day, suggesting a likelihood of returning to 5126 or exploring nearby locations like 5128 and 5129 in the evening. The historical data indicates that 5127 is also a frequent choice, especially in the evenings on weekdays."
+    },
+    "prediction": [
+        5126,
+        5128,
+        5129,
+        5127,
+        5125
+    ],
+    "reason": "The user has a strong trend of visiting location 5126 in the mornings and evenings on weekdays, particularly on Mondays. The context stays show a preference for 5126 and 5128 during the day, suggesting a likelihood of returning to 5126 or exploring nearby locations like 5128 and 5129 in the evening. The historical data indicates that 5127 is also a frequent choice, especially in the evenings on weekdays.",
+    "true": 5127
+}

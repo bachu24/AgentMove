@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['1 PM', 'Wednesday', 791], ['2 PM', 'Wednesday', 792], ['8 AM', 'Thursday', 791], ['10 AM', 'Thursday', 802], ['6 PM', 'Thursday', 791], ['8 PM', 'Thursday', 2937], ['8 AM', 'Saturday', 1473], ['12 PM', 'Saturday', 272], ['2 PM', 'Saturday', 1838], ['4 PM', 'Saturday', 709], ['6 PM', 'Saturday', 1473]]\n                    <context_stays>: [['8 AM', 'Sunday', 1600], ['10 AM', 'Sunday', 2219], ['2 PM', 'Sunday', 4492]]\n                    <target_stay>: ['4 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            1600,
+            2219,
+            4492,
+            791,
+            1473
+        ],
+        "reason": "The user has a pattern of visiting certain places on Sundays, as seen in the context stays. The target stay is also on a Sunday at 4 PM, suggesting a continuation of weekend activities. The historical stays indicate a preference for locations 791 and 1473 on Saturdays, which may influence choices on Sundays as well."
+    },
+    "prediction": [
+        1600,
+        2219,
+        4492,
+        791,
+        1473
+    ],
+    "reason": "The user has a pattern of visiting certain places on Sundays, as seen in the context stays. The target stay is also on a Sunday at 4 PM, suggesting a continuation of weekend activities. The historical stays indicate a preference for locations 791 and 1473 on Saturdays, which may influence choices on Sundays as well.",
+    "true": 1180
+}

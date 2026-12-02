@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['6 PM', 'Wednesday', 1990], ['8 AM', 'Thursday', 2148], ['10 AM', 'Thursday', 2768], ['12 PM', 'Thursday', 2769], ['2 PM', 'Thursday', 2768], ['4 PM', 'Thursday', 4494], ['6 PM', 'Thursday', 1991], ['8 PM', 'Thursday', 1990], ['8 AM', 'Friday', 2768], ['10 AM', 'Friday', 2146], ['12 PM', 'Friday', 2148], ['2 PM', 'Friday', 1990], ['4 PM', 'Friday', 4495], ['6 PM', 'Friday', 2617], ['8 PM', 'Friday', 770]]\n                    <context_stays>: [['10 AM', 'Tuesday', 3508], ['12 PM', 'Tuesday', 695], ['2 PM', 'Tuesday', 2490], ['6 PM', 'Tuesday', 1758]]\n                    <target_stay>: ['8 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            2490,
+            1758,
+            695,
+            3508,
+            1990
+        ],
+        "reason": "The target stay is on a Tuesday evening, which aligns with the user's recent context stays. The user has visited places at 10 AM, 12 PM, and 2 PM on Tuesday, indicating a pattern of activity on this day. The most probable places are those visited recently on Tuesday and those that fit the evening time slot."
+    },
+    "prediction": [
+        2490,
+        1758,
+        695,
+        3508,
+        1990
+    ],
+    "reason": "The target stay is on a Tuesday evening, which aligns with the user's recent context stays. The user has visited places at 10 AM, 12 PM, and 2 PM on Tuesday, indicating a pattern of activity on this day. The most probable places are those visited recently on Tuesday and those that fit the evening time slot.",
+    "true": 1990
+}

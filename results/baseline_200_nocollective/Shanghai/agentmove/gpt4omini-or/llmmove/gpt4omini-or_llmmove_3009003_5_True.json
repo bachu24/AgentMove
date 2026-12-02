@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(390, '\u6559\u80b2\u5b66\u6821:\u6559\u80b2\u5b66\u6821\u9644\u5c5e'), (1338, '\u8fd0\u52a8\u5065\u8eab:\u5065\u8eab\u4e2d\u5fc3'), (1338, '\u8fd0\u52a8\u5065\u8eab:\u5065\u8eab\u4e2d\u5fc3'), (390, '\u6559\u80b2\u5b66\u6821:\u6559\u80b2\u5b66\u6821\u9644\u5c5e'), (1338, '\u8fd0\u52a8\u5065\u8eab:\u5065\u8eab\u4e2d\u5fc3'), (2454, '\u6559\u80b2\u5b66\u6821:\u5176\u5b83\u6559\u80b2\u5b66\u6821'), (1338, '\u8fd0\u52a8\u5065\u8eab:\u5065\u8eab\u4e2d\u5fc3'), (1866, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (374, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (729, '\u8d2d\u7269:\u4fbf\u5229\u5e97'), (1652, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2583, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (374, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (342, '\u8d2d\u7269:\u4fbf\u5229\u5e97'), (374, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e')]\n<recent check-ins> [Format: (POIID, Category)]: [(2584, '\u6559\u80b2\u5b66\u6821:\u57f9\u8bad'), (761, '\u65c5\u6e38\u666f\u70b9:\u98ce\u666f\u540d\u80dc'), (2585, '\u6587\u5316\u573a\u9986:\u6587\u5316\u5bab')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(3893, 4.630238757759639, None), (2430, 4.926335339781099, '\u65c5\u6e38\u666f\u70b9:\u516c\u56ed'), (4791, 2.5868968513234556, None), (2071, 3.6145889291852096, None), (5205, 1.4694330081007736, None), (5206, 2.4672911431111126, None), (2585, 0.0, '\u6587\u5316\u573a\u9986:\u6587\u5316\u5bab'), (4790, 3.723855343849495, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4864, 3.705700533083922, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5440, 0.8864898206157525, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            2585,
+            5205,
+            5440,
+            2430,
+            4791,
+            4790,
+            4864,
+            3893,
+            2071,
+            761
+        ],
+        "reason": "The user has a strong long-term preference for educational institutions and fitness centers, as indicated by multiple check-ins to these categories. Recent check-ins show interest in cultural venues, suggesting a current preference for cultural experiences. The recommended POIs include the cultural venue (2585) they recently visited, a nearby residential area (5440), and a park (2430) that aligns with their recent interest in scenic spots. The distances of these POIs are also favorable, ensuring they are within a reasonable range."
+    },
+    "prediction": [
+        2585,
+        5205,
+        5440,
+        2430,
+        4791,
+        4790,
+        4864,
+        3893,
+        2071,
+        761
+    ],
+    "reason": "The user has a strong long-term preference for educational institutions and fitness centers, as indicated by multiple check-ins to these categories. Recent check-ins show interest in cultural venues, suggesting a current preference for cultural experiences. The recommended POIs include the cultural venue (2585) they recently visited, a nearby residential area (5440), and a park (2430) that aligns with their recent interest in scenic spots. The distances of these POIs are also favorable, ensuring they are within a reasonable range.",
+    "true": 1338
+}

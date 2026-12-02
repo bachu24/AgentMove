@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Wednesday', 2089], ['5 PM', 'Wednesday', 3367], ['6 PM', 'Wednesday', 120], ['8 PM', 'Wednesday', 1645], ['9 AM', 'Thursday', 2089], ['12 PM', 'Thursday', 120], ['4 PM', 'Thursday', 1646], ['7 PM', 'Thursday', 120]]\n                    <context_stays>: [['8 AM', 'Tuesday', 120], ['12 PM', 'Tuesday', 2845], ['2 PM', 'Tuesday', 120], ['6 PM', 'Tuesday', 2089]]\n                    <target_stay>: ['8 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            120,
+            2089,
+            2845,
+            1645,
+            1646
+        ],
+        "reason": "The user has a strong trend of visiting location 120 during the morning and afternoon on Tuesdays, and has also visited it at 8 AM and 2 PM on the same day. Additionally, location 2089 has been visited multiple times on Wednesdays and once on Tuesday at 6 PM, indicating a preference for this location as well. Location 2845 was visited at 12 PM on Tuesday, suggesting it could also be a candidate for the evening. The other locations (1645 and 1646) have less frequent visits but are included due to their historical presence on Wednesdays."
+    },
+    "prediction": [
+        120,
+        2089,
+        2845,
+        1645,
+        1646
+    ],
+    "reason": "The user has a strong trend of visiting location 120 during the morning and afternoon on Tuesdays, and has also visited it at 8 AM and 2 PM on the same day. Additionally, location 2089 has been visited multiple times on Wednesdays and once on Tuesday at 6 PM, indicating a preference for this location as well. Location 2845 was visited at 12 PM on Tuesday, suggesting it could also be a candidate for the evening. The other locations (1645 and 1646) have less frequent visits but are included due to their historical presence on Wednesdays.",
+    "true": 1645
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 2146], ['1 PM', 'Wednesday', 2147], ['4 PM', 'Wednesday', 700], ['6 PM', 'Wednesday', 2146], ['8 AM', 'Thursday', 2146], ['7 PM', 'Thursday', 2148], ['8 AM', 'Friday', 2146], ['10 AM', 'Friday', 2149], ['12 PM', 'Friday', 2146], ['2 PM', 'Friday', 2149], ['4 PM', 'Friday', 2150], ['6 PM', 'Friday', 1329]]\n                    <context_stays>: [['8 AM', 'Monday', 2146], ['10 AM', 'Monday', 2148], ['12 PM', 'Monday', 2152], ['2 PM', 'Monday', 2146], ['5 PM', 'Monday', 2148]]\n                    <target_stay>: ['6 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            2146,
+            2148,
+            2152,
+            2147,
+            2150
+        ],
+        "reason": "The user has a strong trend of visiting location 2146 at 6 PM on Wednesdays and Thursdays, and also at 8 AM on Mondays. Additionally, location 2148 has been visited at 10 AM and 5 PM on Mondays, indicating a likelihood of visiting again later in the day. The historical data shows a preference for these locations during similar times, making them the most probable choices."
+    },
+    "prediction": [
+        2146,
+        2148,
+        2152,
+        2147,
+        2150
+    ],
+    "reason": "The user has a strong trend of visiting location 2146 at 6 PM on Wednesdays and Thursdays, and also at 8 AM on Mondays. Additionally, location 2148 has been visited at 10 AM and 5 PM on Mondays, indicating a likelihood of visiting again later in the day. The historical data shows a preference for these locations during similar times, making them the most probable choices.",
+    "true": 2146
+}

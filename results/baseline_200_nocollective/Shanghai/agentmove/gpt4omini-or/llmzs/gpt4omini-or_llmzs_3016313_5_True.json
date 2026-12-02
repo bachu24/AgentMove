@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 1322], ['9 AM', 'Wednesday', 199], ['10 AM', 'Wednesday', 2154], ['8 AM', 'Thursday', 2154], ['4 PM', 'Thursday', 927], ['6 PM', 'Thursday', 199], ['8 AM', 'Friday', 2154], ['10 AM', 'Friday', 1322], ['12 PM', 'Friday', 2154], ['4 PM', 'Friday', 1322], ['6 PM', 'Friday', 199]]\n                    <context_stays>: [['8 AM', 'Sunday', 199], ['12 PM', 'Sunday', 926], ['2 PM', 'Sunday', 2153], ['6 PM', 'Sunday', 395]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            2154,
+            199,
+            926,
+            2153,
+            395
+        ],
+        "reason": "The user has a pattern of visiting places at specific times during the week. On Sundays, they have visited locations like 199, 926, and 2153 earlier in the day. Given that the target stay is at 8 PM on a Sunday, it is likely they will choose a place they have frequented before, with 2154 being a strong candidate as it has been visited multiple times on Fridays and is a popular choice. The other locations are also considered based on their previous Sunday visits."
+    },
+    "prediction": [
+        2154,
+        199,
+        926,
+        2153,
+        395
+    ],
+    "reason": "The user has a pattern of visiting places at specific times during the week. On Sundays, they have visited locations like 199, 926, and 2153 earlier in the day. Given that the target stay is at 8 PM on a Sunday, it is likely they will choose a place they have frequented before, with 2154 being a strong candidate as it has been visited multiple times on Fridays and is a popular choice. The other locations are also considered based on their previous Sunday visits.",
+    "true": 199
+}

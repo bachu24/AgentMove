@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 1765], ['6 PM', 'Tuesday', 2465], ['8 AM', 'Wednesday', 1765], ['2 PM', 'Wednesday', 2466], ['4 PM', 'Wednesday', 1765], ['6 PM', 'Wednesday', 2467], ['8 AM', 'Thursday', 1116], ['10 AM', 'Thursday', 1765], ['2 PM', 'Thursday', 245], ['4 PM', 'Thursday', 1116], ['6 PM', 'Thursday', 2467], ['8 AM', 'Friday', 1765], ['10 AM', 'Friday', 2466], ['12 PM', 'Friday', 1765], ['6 PM', 'Friday', 2467]]\n                    <context_stays>: [['8 AM', 'Sunday', 2469], ['10 AM', 'Sunday', 2470], ['12 PM', 'Sunday', 2467], ['2 PM', 'Sunday', 2465]]\n                    <target_stay>: ['4 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            2465,
+            2467,
+            2469,
+            2470,
+            1765
+        ],
+        "reason": "The target stay is on a Sunday at 4 PM. Historical data shows that the user has visited places 2465 and 2467 frequently on Tuesdays and Fridays, which suggests a preference for these locations. Context stays indicate recent visits to places 2469 and 2470 on Sunday mornings, indicating potential interest in these locations as well. Place 1765 is a consistent choice across multiple days, making it a strong candidate as well."
+    },
+    "prediction": [
+        2465,
+        2467,
+        2469,
+        2470,
+        1765
+    ],
+    "reason": "The target stay is on a Sunday at 4 PM. Historical data shows that the user has visited places 2465 and 2467 frequently on Tuesdays and Fridays, which suggests a preference for these locations. Context stays indicate recent visits to places 2469 and 2470 on Sunday mornings, indicating potential interest in these locations as well. Place 1765 is a consistent choice across multiple days, making it a strong candidate as well.",
+    "true": 1312
+}

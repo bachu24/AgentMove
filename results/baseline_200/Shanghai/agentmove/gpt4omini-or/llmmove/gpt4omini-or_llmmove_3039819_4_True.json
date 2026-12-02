@@ -1,0 +1,28 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(4828, '\u9152\u5e97\u5bbe\u9986:\u65c5\u9986\u62db\u5f85\u6240'), (4829, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4829, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (91, '\u751f\u6d3b\u670d\u52a1:\u90ae\u5c40\u901f\u9012:\u7269\u6d41\u516c\u53f8'), (4790, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4830, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(4829, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4790, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4829, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(3893, 4.560375660601783, None), (5653, 4.369846332056991, None), (5326, 4.4701037003769555, None), (93, 3.152285988609057, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2143, 3.5119458635427927, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (4829, 0.0, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4790, 1.693752711710547, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4830, 1.3043676120880558, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            4829,
+            4790,
+            4830,
+            93,
+            2143,
+            3893,
+            5653,
+            5326
+        ],
+        "reason": "The user has a strong preference for company-related locations, as indicated by their long-term and recent check-ins to POI 4829 and 4790. The closest POI in the candidate set that matches this preference is also POI 4829, which they have checked in recently. POI 4830 is also a company-related location and is nearby. POI 93 is another company-related option that is relatively close. POI 2143 is an administrative location, which may be relevant given the user's context. The remaining POIs (3893, 5653, 5326) are further away but included for variety in potential interests."
+    },
+    "prediction": [
+        4829,
+        4790,
+        4830,
+        93,
+        2143,
+        3893,
+        5653,
+        5326
+    ],
+    "reason": "The user has a strong preference for company-related locations, as indicated by their long-term and recent check-ins to POI 4829 and 4790. The closest POI in the candidate set that matches this preference is also POI 4829, which they have checked in recently. POI 4830 is also a company-related location and is nearby. POI 93 is another company-related option that is relatively close. POI 2143 is an administrative location, which may be relevant given the user's context. The remaining POIs (3893, 5653, 5326) are further away but included for variety in potential interests.",
+    "true": 4828
+}

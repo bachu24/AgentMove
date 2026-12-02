@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 790], ['10 AM', 'Wednesday', 1802], ['12 PM', 'Wednesday', 803], ['2 PM', 'Wednesday', 2899], ['4 PM', 'Wednesday', 803], ['6 PM', 'Wednesday', 793], ['8 AM', 'Thursday', 790], ['12 PM', 'Thursday', 793], ['2 PM', 'Thursday', 374], ['4 PM', 'Thursday', 3208], ['3 PM', 'Friday', 296], ['5 PM', 'Friday', 3518], ['6 PM', 'Friday', 4368], ['8 PM', 'Friday', 3208]]\n                    <context_stays>: [['8 AM', 'Saturday', 3208], ['12 PM', 'Saturday', 937], ['2 PM', 'Saturday', 204], ['4 PM', 'Saturday', 1599]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3208,
+            793,
+            1802,
+            803,
+            2899
+        ],
+        "reason": "The user has a strong historical tendency to visit location 3208 on Fridays at 8 PM and Thursdays at 4 PM, suggesting a preference for this place during evening hours. Additionally, location 793 has been visited frequently on Thursdays and Fridays around similar times, indicating it may also be a candidate for Saturday evenings. The context stays show a recent visit to 3208 at 8 AM on Saturday, reinforcing its likelihood for the evening stay."
+    },
+    "prediction": [
+        3208,
+        793,
+        1802,
+        803,
+        2899
+    ],
+    "reason": "The user has a strong historical tendency to visit location 3208 on Fridays at 8 PM and Thursdays at 4 PM, suggesting a preference for this place during evening hours. Additionally, location 793 has been visited frequently on Thursdays and Fridays around similar times, indicating it may also be a candidate for Saturday evenings. The context stays show a recent visit to 3208 at 8 AM on Saturday, reinforcing its likelihood for the evening stay.",
+    "true": 4190
+}

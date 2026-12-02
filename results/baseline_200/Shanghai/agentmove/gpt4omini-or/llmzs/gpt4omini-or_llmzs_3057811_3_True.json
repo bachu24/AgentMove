@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 274], ['4 PM', 'Tuesday', 200], ['6 PM', 'Tuesday', 2583], ['8 AM', 'Thursday', 2818], ['5 PM', 'Thursday', 4], ['6 PM', 'Thursday', 2583], ['5 PM', 'Friday', 2818], ['6 PM', 'Friday', 942], ['8 PM', 'Friday', 2583]]\n                    <context_stays>: [['8 AM', 'Saturday', 942], ['10 AM', 'Saturday', 753], ['12 PM', 'Saturday', 342], ['3 PM', 'Saturday', 253]]\n                    <target_stay>: ['4 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2583,
+            942,
+            2818,
+            200,
+            342
+        ],
+        "reason": "The prediction is based on the user's historical activity patterns, which show a preference for visiting certain places at specific times. The target stay is on a Saturday at 4 PM, a time when the user has not previously visited any locations. However, the context stays indicate that the user has been active at 942, 753, and 342 earlier in the day. The historical data shows that 2583 is a popular location for the user on weekdays, particularly at 6 PM on Tuesday and Thursday, suggesting it may also be a preferred choice on Saturday. The other IDs (942, 2818, and 200) are included based on their relevance to the user's past activities and the current context."
+    },
+    "prediction": [
+        2583,
+        942,
+        2818,
+        200,
+        342
+    ],
+    "reason": "The prediction is based on the user's historical activity patterns, which show a preference for visiting certain places at specific times. The target stay is on a Saturday at 4 PM, a time when the user has not previously visited any locations. However, the context stays indicate that the user has been active at 942, 753, and 342 earlier in the day. The historical data shows that 2583 is a popular location for the user on weekdays, particularly at 6 PM on Tuesday and Thursday, suggesting it may also be a preferred choice on Saturday. The other IDs (942, 2818, and 200) are included based on their relevance to the user's past activities and the current context.",
+    "true": 942
+}

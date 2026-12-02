@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Wednesday', 685], ['4 PM', 'Wednesday', 681], ['7 PM', 'Wednesday', 5056], ['8 PM', 'Wednesday', 3537], ['8 AM', 'Thursday', 3911], ['10 AM', 'Thursday', 3328], ['12 PM', 'Thursday', 681], ['6 PM', 'Thursday', 941], ['8 PM', 'Thursday', 3911], ['8 AM', 'Friday', 753], ['10 AM', 'Friday', 1773], ['2 PM', 'Friday', 681], ['4 PM', 'Friday', 1773], ['6 PM', 'Friday', 3117], ['8 PM', 'Friday', 3911]]\n                    <context_stays>: [['8 AM', 'Saturday', 3911], ['12 PM', 'Saturday', 1734], ['5 PM', 'Saturday', 4654]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3911,
+            681,
+            1773,
+            4654,
+            5056
+        ],
+        "reason": "The prediction is based on the user's historical activity trends, which show a strong preference for location 3911 during evening hours on weekdays and weekends. The context stays indicate recent visits to 3911 and other locations, but 3911 remains the most probable choice for 6 PM on Saturday due to its consistent popularity. Other locations like 681 and 1773 are also considered due to their historical relevance during similar times."
+    },
+    "prediction": [
+        3911,
+        681,
+        1773,
+        4654,
+        5056
+    ],
+    "reason": "The prediction is based on the user's historical activity trends, which show a strong preference for location 3911 during evening hours on weekdays and weekends. The context stays indicate recent visits to 3911 and other locations, but 3911 remains the most probable choice for 6 PM on Saturday due to its consistent popularity. Other locations like 681 and 1773 are also considered due to their historical relevance during similar times.",
+    "true": 5459
+}

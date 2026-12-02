@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Tuesday', 4487], ['6 PM', 'Tuesday', 381], ['10 AM', 'Wednesday', 210], ['3 PM', 'Wednesday', 197], ['4 PM', 'Wednesday', 381], ['6 PM', 'Wednesday', 384], ['8 PM', 'Wednesday', 394], ['10 AM', 'Thursday', 210], ['4 PM', 'Thursday', 4569], ['6 PM', 'Thursday', 394], ['8 PM', 'Thursday', 381]]\n                    <context_stays>: [['8 AM', 'Saturday', 381], ['10 AM', 'Saturday', 394], ['12 PM', 'Saturday', 387], ['2 PM', 'Saturday', 3970], ['4 PM', 'Saturday', 2154]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            381,
+            394,
+            387,
+            3970,
+            2154
+        ],
+        "reason": "The user has a pattern of visiting places at similar times on Saturdays, with notable stays at 381 and 394 during the morning hours. The target time of 6 PM on Saturday suggests a continuation of this trend, making these locations the most probable choices."
+    },
+    "prediction": [
+        381,
+        394,
+        387,
+        3970,
+        2154
+    ],
+    "reason": "The user has a pattern of visiting places at similar times on Saturdays, with notable stays at 381 and 394 during the morning hours. The target time of 6 PM on Saturday suggests a continuation of this trend, making these locations the most probable choices.",
+    "true": 381
+}

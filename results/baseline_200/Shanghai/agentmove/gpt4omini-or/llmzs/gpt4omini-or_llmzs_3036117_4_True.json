@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 3565], ['6 PM', 'Tuesday', 1831], ['8 AM', 'Wednesday', 3565], ['6 PM', 'Wednesday', 1492], ['8 PM', 'Wednesday', 1831], ['8 AM', 'Thursday', 5589], ['10 AM', 'Thursday', 1414], ['4 PM', 'Thursday', 1831], ['8 AM', 'Friday', 3565]]\n                    <context_stays>: [['8 AM', 'Saturday', 3565], ['10 AM', 'Saturday', 288], ['12 PM', 'Saturday', 365], ['2 PM', 'Saturday', 454], ['4 PM', 'Saturday', 938], ['6 PM', 'Saturday', 134]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3565,
+            288,
+            365,
+            454,
+            938
+        ],
+        "reason": "The user has a strong trend of visiting location 3565 at various times, including mornings on weekdays and Saturdays. The target stay is on a Saturday evening, which aligns with the user's previous visits to other locations on Saturdays, particularly around 8 PM. Locations 288, 365, 454, and 938 are also visited during the day on Saturday, indicating potential interest in these places during the evening."
+    },
+    "prediction": [
+        3565,
+        288,
+        365,
+        454,
+        938
+    ],
+    "reason": "The user has a strong trend of visiting location 3565 at various times, including mornings on weekdays and Saturdays. The target stay is on a Saturday evening, which aligns with the user's previous visits to other locations on Saturdays, particularly around 8 PM. Locations 288, 365, 454, and 938 are also visited during the day on Saturday, indicating potential interest in these places during the evening.",
+    "true": 1831
+}

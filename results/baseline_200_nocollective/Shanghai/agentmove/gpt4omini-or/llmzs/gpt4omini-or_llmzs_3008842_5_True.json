@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Tuesday', 217], ['6 PM', 'Tuesday', 218], ['8 AM', 'Wednesday', 219], ['10 AM', 'Wednesday', 217], ['4 PM', 'Wednesday', 218], ['6 PM', 'Wednesday', 217], ['8 AM', 'Thursday', 220], ['10 AM', 'Thursday', 217], ['5 PM', 'Thursday', 218], ['8 PM', 'Thursday', 217], ['8 AM', 'Friday', 221], ['10 AM', 'Friday', 218], ['6 PM', 'Friday', 217], ['8 PM', 'Friday', 218]]\n                    <context_stays>: [['8 AM', 'Sunday', 169], ['10 AM', 'Sunday', 218], ['2 PM', 'Sunday', 217]]\n                    <target_stay>: ['4 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            218,
+            217,
+            169,
+            220,
+            221
+        ],
+        "reason": "The user has a pattern of visiting places 218 and 217 frequently on Sundays, particularly around morning and early afternoon. Given the target stay is at 4 PM on a Sunday, it is likely they will continue this trend. Place 169 was visited earlier in the day, suggesting it could also be a candidate. Places 220 and 221 have been visited on weekdays, but their inclusion is based on potential variability in user behavior."
+    },
+    "prediction": [
+        218,
+        217,
+        169,
+        220,
+        221
+    ],
+    "reason": "The user has a pattern of visiting places 218 and 217 frequently on Sundays, particularly around morning and early afternoon. Given the target stay is at 4 PM on a Sunday, it is likely they will continue this trend. Place 169 was visited earlier in the day, suggesting it could also be a candidate. Places 220 and 221 have been visited on weekdays, but their inclusion is based on potential variability in user behavior.",
+    "true": 218
+}

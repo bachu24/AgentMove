@@ -1,0 +1,22 @@
+{
+    "input": "\n    Your task is to predict a user's next location based on his/her activity pattern.\n    You will be provided with <history> which is a list containing this user's historical stays, then <context> which provide contextual information \n    about where and when this user has been to recently. Stays in both <history> and <context> are in chronological order.\n    Each stay takes on such form as (start_time, day_of_week, duration, place_id). The detailed explanation of each element is as follows:\n    start_time: the start time of the stay in 12h clock format.\n    day_of_week: indicating the day of the week.\n    duration: an integer indicating the duration (in minute) of each stay. Note that this will be None in the <target_stay> introduced later.\n    place_id: an integer representing the unique place ID, which indicates where the stay is.\n\n    Then you need to do next location prediction on <target_stay> which is the prediction target with unknown place ID denoted as <next_place_id> and \n    unknown duration denoted as None, while temporal information is provided.      \n\n    Please infer what the <next_place_id> might be (please output the 10 most likely places which are ranked in descending order in terms of probability), considering the following aspects:\n    1. the activity pattern of this user that you learned from <history>, e.g., repeated visits to certain places during certain times;\n    2. the context stays in <context>, which provide more recent activities of this user; \n    3. the temporal information (i.e., start_time and day_of_week) of target stay, which is important because people's activity varies during different time (e.g., nighttime versus daytime)\n    and on different days (e.g., weekday versus weekend).\n\n    Please organize your answer in a JSON object containing following keys:\n    \"prediction\" (the ID of the five most probable places in descending order of probability) and \"reason\" (a concise explanation that supports your prediction). Do not include line breaks in your output.\n\n    The data are as follows:\n    <historical>: [['6 PM', 'Wednesday', 178], ['8 PM', 'Wednesday', 1816], ['8 AM', 'Thursday', 2333], ['10 AM', 'Thursday', 2330], ['12 PM', 'Thursday', 5447], ['2 PM', 'Thursday', 2332], ['6 PM', 'Thursday', 2333], ['8 PM', 'Thursday', 1816], ['8 AM', 'Friday', 1419], ['10 AM', 'Friday', 2837], ['12 PM', 'Friday', 5447], ['2 PM', 'Friday', 2330], ['4 PM', 'Friday', 2332], ['6 PM', 'Friday', 847], ['8 PM', 'Friday', 1816]]\n    <context>: [['8 AM', 'Saturday', 2698], ['10 AM', 'Saturday', 1847], ['7 PM', 'Saturday', 1816]]\n    <target_stay>: ['8 PM', 'Saturday']\n    ",
+    "output": {
+        "prediction": [
+            1816,
+            2332,
+            2330,
+            5447,
+            2698
+        ],
+        "reason": "The user has a strong pattern of visiting place ID 1816 during the evening on Saturdays, as evidenced by their recent context stay at 7 PM on Saturday. Additionally, they have visited place IDs 2332 and 2330 frequently on Fridays, which may also be relevant for Saturday evening activities. Place ID 5447 has been visited multiple times during the day on weekdays, indicating it could be a potential choice for evening visits as well. Place ID 2698 was visited recently in the morning on Saturday, suggesting it might also be a candidate for evening activities."
+    },
+    "prediction": [
+        1816,
+        2332,
+        2330,
+        5447,
+        2698
+    ],
+    "reason": "The user has a strong pattern of visiting place ID 1816 during the evening on Saturdays, as evidenced by their recent context stay at 7 PM on Saturday. Additionally, they have visited place IDs 2332 and 2330 frequently on Fridays, which may also be relevant for Saturday evening activities. Place ID 5447 has been visited multiple times during the day on weekdays, indicating it could be a potential choice for evening visits as well. Place ID 2698 was visited recently in the morning on Saturday, suggesting it might also be a candidate for evening activities.",
+    "true": 1847
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 3011], ['6 PM', 'Tuesday', 2316], ['8 AM', 'Wednesday', 3013], ['11 AM', 'Wednesday', 1507], ['12 PM', 'Wednesday', 1920], ['9 AM', 'Thursday', 2316], ['2 PM', 'Thursday', 3012], ['4 PM', 'Thursday', 2316]]\n                    <context_stays>: [['10 AM', 'Monday', 3011], ['12 PM', 'Monday', 2316], ['2 PM', 'Monday', 3013]]\n                    <target_stay>: ['4 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            2316,
+            3011,
+            3013,
+            3012,
+            1507
+        ],
+        "reason": "The target stay is on a Monday at 4 PM. Historical data shows that the user frequently visits location 2316 on Tuesdays at 6 PM and Thursdays at 9 AM and 4 PM, indicating a strong preference for this location. Additionally, location 3011 was visited at 11 AM on Tuesday and 10 AM on Monday, suggesting it is a favored spot for morning visits. Location 3013 was visited at 2 PM on Monday, indicating potential interest during the afternoon. The other locations (3012 and 1507) have less frequent visits but are still relevant based on the user's overall activity trends."
+    },
+    "prediction": [
+        2316,
+        3011,
+        3013,
+        3012,
+        1507
+    ],
+    "reason": "The target stay is on a Monday at 4 PM. Historical data shows that the user frequently visits location 2316 on Tuesdays at 6 PM and Thursdays at 9 AM and 4 PM, indicating a strong preference for this location. Additionally, location 3011 was visited at 11 AM on Tuesday and 10 AM on Monday, suggesting it is a favored spot for morning visits. Location 3013 was visited at 2 PM on Monday, indicating potential interest during the afternoon. The other locations (3012 and 1507) have less frequent visits but are still relevant based on the user's overall activity trends.",
+    "true": 2316
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 2771], ['1 PM', 'Wednesday', 2771], ['11 AM', 'Thursday', 2771], ['4 PM', 'Thursday', 3031], ['8 PM', 'Thursday', 2771], ['10 AM', 'Friday', 2771]]\n                    <context_stays>: [['9 AM', 'Saturday', 2424], ['10 AM', 'Saturday', 3931], ['12 PM', 'Saturday', 2167]]\n                    <target_stay>: ['4 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2771,
+            2424,
+            3931,
+            2167,
+            3031
+        ],
+        "reason": "The user has a strong historical preference for location 2771, visiting it multiple times on Thursdays and Wednesdays. The target stay is on a Saturday at 4 PM, which aligns with the user's recent context stays at 9 AM and 10 AM on Saturday, suggesting a likelihood of returning to one of those locations. Locations 2424, 3931, and 2167 are also considered due to their recent context stays, while 3031 is included as it was visited previously on a Thursday."
+    },
+    "prediction": [
+        2771,
+        2424,
+        3931,
+        2167,
+        3031
+    ],
+    "reason": "The user has a strong historical preference for location 2771, visiting it multiple times on Thursdays and Wednesdays. The target stay is on a Saturday at 4 PM, which aligns with the user's recent context stays at 9 AM and 10 AM on Saturday, suggesting a likelihood of returning to one of those locations. Locations 2424, 3931, and 2167 are also considered due to their recent context stays, while 3031 is included as it was visited previously on a Thursday.",
+    "true": 2424
+}

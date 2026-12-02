@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 1645], ['4 PM', 'Tuesday', 400], ['6 PM', 'Tuesday', 156], ['8 AM', 'Thursday', 3353], ['10 AM', 'Thursday', 1320], ['8 PM', 'Thursday', 156], ['5 PM', 'Friday', 13], ['6 PM', 'Friday', 2972]]\n                    <context_stays>: [['8 AM', 'Tuesday', 1258], ['10 AM', 'Tuesday', 1320], ['12 PM', 'Tuesday', 1176], ['2 PM', 'Tuesday', 1320]]\n                    <target_stay>: ['6 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            1320,
+            156,
+            1645,
+            400,
+            1258
+        ],
+        "reason": "The target stay is at 6 PM on a Tuesday, which aligns with the user's historical activity patterns. The user has previously stayed at 1645 and 156 at similar times on Tuesdays. Additionally, context stays show a strong presence at 1320, which is also a popular location during the day. The prediction prioritizes locations with historical relevance and current activity trends."
+    },
+    "prediction": [
+        1320,
+        156,
+        1645,
+        400,
+        1258
+    ],
+    "reason": "The target stay is at 6 PM on a Tuesday, which aligns with the user's historical activity patterns. The user has previously stayed at 1645 and 156 at similar times on Tuesdays. Additionally, context stays show a strong presence at 1320, which is also a popular location during the day. The prediction prioritizes locations with historical relevance and current activity trends.",
+    "true": 1645
+}

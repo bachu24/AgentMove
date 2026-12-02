@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Wednesday', 1343], ['12 PM', 'Wednesday', 803], ['2 PM', 'Wednesday', 1344], ['4 PM', 'Wednesday', 1348], ['8 AM', 'Thursday', 1344], ['12 PM', 'Thursday', 1348], ['2 PM', 'Thursday', 1632], ['4 PM', 'Thursday', 1343], ['6 PM', 'Thursday', 5126], ['8 PM', 'Thursday', 803], ['8 AM', 'Friday', 1344], ['10 AM', 'Friday', 130], ['12 PM', 'Friday', 526], ['6 PM', 'Friday', 5430], ['8 PM', 'Friday', 971]]\n                    <context_stays>: [['8 AM', 'Monday', 1343], ['12 PM', 'Monday', 1348], ['2 PM', 'Monday', 1343], ['4 PM', 'Monday', 1344], ['6 PM', 'Monday', 804]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            1343,
+            1344,
+            1348,
+            803,
+            804
+        ],
+        "reason": "The user has a strong historical trend of visiting locations 1343 and 1344 during the evening hours on weekdays, particularly on Mondays. The context stays also indicate a preference for these locations earlier in the day, suggesting they are likely to return to one of them at 8 PM."
+    },
+    "prediction": [
+        1343,
+        1344,
+        1348,
+        803,
+        804
+    ],
+    "reason": "The user has a strong historical trend of visiting locations 1343 and 1344 during the evening hours on weekdays, particularly on Mondays. The context stays also indicate a preference for these locations earlier in the day, suggesting they are likely to return to one of them at 8 PM.",
+    "true": 790
+}

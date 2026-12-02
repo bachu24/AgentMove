@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['12 PM', 'Wednesday', 735], ['6 PM', 'Wednesday', 736], ['8 PM', 'Wednesday', 737], ['8 AM', 'Thursday', 736], ['10 AM', 'Thursday', 738], ['12 PM', 'Thursday', 735], ['2 PM', 'Thursday', 298], ['6 PM', 'Thursday', 735], ['8 PM', 'Thursday', 739], ['8 AM', 'Friday', 740], ['10 AM', 'Friday', 298], ['12 PM', 'Friday', 735], ['2 PM', 'Friday', 298], ['4 PM', 'Friday', 735], ['8 PM', 'Friday', 554]]\n                    <context_stays>: [['1 PM', 'Saturday', 741], ['2 PM', 'Saturday', 742], ['4 PM', 'Saturday', 743], ['6 PM', 'Saturday', 272]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            741,
+            742,
+            743,
+            272,
+            735
+        ],
+        "reason": "The user has a pattern of visiting places during the evening on weekdays, particularly at 8 PM. The context stays indicate recent visits on Saturday, suggesting a preference for similar times and activities. The predicted places are based on the most recent context stays and historical trends, with a focus on evening activities."
+    },
+    "prediction": [
+        741,
+        742,
+        743,
+        272,
+        735
+    ],
+    "reason": "The user has a pattern of visiting places during the evening on weekdays, particularly at 8 PM. The context stays indicate recent visits on Saturday, suggesting a preference for similar times and activities. The predicted places are based on the most recent context stays and historical trends, with a focus on evening activities.",
+    "true": 744
+}

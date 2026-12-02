@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Wednesday', 771], ['4 PM', 'Wednesday', 768], ['6 PM', 'Wednesday', 771], ['8 PM', 'Wednesday', 1022], ['8 AM', 'Thursday', 885], ['10 AM', 'Thursday', 737], ['2 PM', 'Thursday', 883], ['6 PM', 'Thursday', 885], ['8 AM', 'Friday', 885], ['12 PM', 'Friday', 3317], ['2 PM', 'Friday', 885]]\n                    <context_stays>: [['8 AM', 'Saturday', 885], ['12 PM', 'Saturday', 737], ['2 PM', 'Saturday', 3318], ['4 PM', 'Saturday', 885]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            885,
+            737,
+            3318,
+            3317,
+            768
+        ],
+        "reason": "The user has a strong trend of visiting location 885 during morning and afternoon hours on Saturdays, as seen in the context stays. Additionally, location 737 was visited at noon on Saturday, and location 3318 was visited at 2 PM on the same day. The historical data shows that location 885 is frequently visited on Thursdays and Fridays at similar times, indicating a preference for this location. Therefore, it is likely that the user will continue this trend at 6 PM on Saturday."
+    },
+    "prediction": [
+        885,
+        737,
+        3318,
+        3317,
+        768
+    ],
+    "reason": "The user has a strong trend of visiting location 885 during morning and afternoon hours on Saturdays, as seen in the context stays. Additionally, location 737 was visited at noon on Saturday, and location 3318 was visited at 2 PM on the same day. The historical data shows that location 885 is frequently visited on Thursdays and Fridays at similar times, indicating a preference for this location. Therefore, it is likely that the user will continue this trend at 6 PM on Saturday.",
+    "true": 3319
+}

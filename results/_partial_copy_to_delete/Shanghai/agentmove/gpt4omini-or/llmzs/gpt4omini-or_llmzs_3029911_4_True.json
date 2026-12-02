@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 689], ['6 PM', 'Tuesday', 690], ['8 AM', 'Wednesday', 151], ['4 PM', 'Wednesday', 690], ['8 AM', 'Thursday', 691], ['10 AM', 'Thursday', 151], ['4 PM', 'Thursday', 689], ['6 PM', 'Thursday', 690], ['8 AM', 'Friday', 690], ['6 PM', 'Friday', 692]]\n                    <context_stays>: [['8 AM', 'Saturday', 693], ['10 AM', 'Saturday', 694], ['12 PM', 'Saturday', 695]]\n                    <target_stay>: ['2 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            693,
+            694,
+            695,
+            689,
+            690
+        ],
+        "reason": "The target stay is on a Saturday at 2 PM. The context stays show activities at 8 AM, 10 AM, and 12 PM on the same day, indicating a trend of visiting places 693, 694, and 695 earlier in the day. Historical stays suggest a preference for locations 689 and 690 on weekdays, but they are less relevant for Saturday afternoon. Therefore, the most probable places for the target stay are those visited earlier on Saturday."
+    },
+    "prediction": [
+        693,
+        694,
+        695,
+        689,
+        690
+    ],
+    "reason": "The target stay is on a Saturday at 2 PM. The context stays show activities at 8 AM, 10 AM, and 12 PM on the same day, indicating a trend of visiting places 693, 694, and 695 earlier in the day. Historical stays suggest a preference for locations 689 and 690 on weekdays, but they are less relevant for Saturday afternoon. Therefore, the most probable places for the target stay are those visited earlier on Saturday.",
+    "true": 692
+}

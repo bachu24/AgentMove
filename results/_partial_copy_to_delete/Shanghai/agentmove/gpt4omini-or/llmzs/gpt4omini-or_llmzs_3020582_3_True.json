@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Tuesday', 2674], ['8 AM', 'Wednesday', 2674], ['10 AM', 'Wednesday', 2002], ['12 PM', 'Wednesday', 2674], ['2 PM', 'Wednesday', 4210], ['8 AM', 'Thursday', 2676], ['10 AM', 'Thursday', 2674]]\n                    <context_stays>: [['8 AM', 'Friday', 2674], ['10 AM', 'Friday', 4210], ['12 PM', 'Friday', 2002]]\n                    <target_stay>: ['2 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2674,
+            4210,
+            2002,
+            2676,
+            2674
+        ],
+        "reason": "The user has a strong trend of visiting location 2674, especially on Fridays at various times. The historical data shows multiple visits to 2674 on Wednesdays and Thursdays, indicating a preference for this location. Additionally, location 4210 was visited at 10 AM on the same day, suggesting it could also be a candidate for the afternoon visit. The other locations have less frequent visits, making them less likely choices."
+    },
+    "prediction": [
+        2674,
+        4210,
+        2002,
+        2676,
+        2674
+    ],
+    "reason": "The user has a strong trend of visiting location 2674, especially on Fridays at various times. The historical data shows multiple visits to 2674 on Wednesdays and Thursdays, indicating a preference for this location. Additionally, location 4210 was visited at 10 AM on the same day, suggesting it could also be a candidate for the afternoon visit. The other locations have less frequent visits, making them less likely choices.",
+    "true": 2674
+}

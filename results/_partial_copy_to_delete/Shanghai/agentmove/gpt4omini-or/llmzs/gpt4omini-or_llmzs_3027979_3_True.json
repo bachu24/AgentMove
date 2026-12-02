@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 3361], ['7 PM', 'Wednesday', 2899], ['8 AM', 'Thursday', 2899], ['2 PM', 'Thursday', 3361], ['8 PM', 'Thursday', 4078], ['1 PM', 'Friday', 3361], ['5 PM', 'Friday', 3405], ['6 PM', 'Friday', 1603], ['8 PM', 'Friday', 794]]\n                    <context_stays>: [['10 AM', 'Saturday', 794], ['4 PM', 'Saturday', 3361], ['6 PM', 'Saturday', 454]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3361,
+            794,
+            454,
+            2899,
+            4078
+        ],
+        "reason": "The user has a strong trend of visiting location 3361 on Fridays and Thursdays, and it was also visited at 4 PM on Saturday. Location 794 was visited at 10 AM on Saturday, indicating a potential preference for this location on weekends. The time of the target stay (8 PM) suggests a preference for locations that are open late, which aligns with the historical visits to 3361 and 794. Location 454 was visited at 6 PM on Saturday, making it a possible choice as well."
+    },
+    "prediction": [
+        3361,
+        794,
+        454,
+        2899,
+        4078
+    ],
+    "reason": "The user has a strong trend of visiting location 3361 on Fridays and Thursdays, and it was also visited at 4 PM on Saturday. Location 794 was visited at 10 AM on Saturday, indicating a potential preference for this location on weekends. The time of the target stay (8 PM) suggests a preference for locations that are open late, which aligns with the historical visits to 3361 and 794. Location 454 was visited at 6 PM on Saturday, making it a possible choice as well.",
+    "true": 1317
+}

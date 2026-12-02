@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(66, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (3682, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (66, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (3682, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (66, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (3682, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (66, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (3682, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (66, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (701, '\u6559\u80b2\u5b66\u6821:\u5927\u5b66'), (602, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1283, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a')]\n<recent check-ins> [Format: (POIID, Category)]: [(3683, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (3684, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (3685, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(2648, 3.8562805021519893, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (5188, 1.1337378360022947, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4231, 3.9702056316262317, None), (5435, 0.6901938890244746, None), (219, 4.291658671660037, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1902, 2.7755430598499924, None), (1900, 2.577510281452398, None), (1899, 3.122045444410657, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (1247, 4.439697127749566, None), (1248, 4.594017901249069, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (1434, 3.656917225412694, None), (2950, 4.061322025506514, None), (2008, 0.7241587848967049, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2949, 4.862648434255948, None), (1419, 2.136474784403296, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (1428, 3.47985300980784, '\u9152\u5e97\u5bbe\u9986:\u5176\u5b83\u9152\u5e97\u5bbe\u9986'), (3051, 4.875080996093811, None), (4643, 4.435328713993711, None), (4641, 4.200647280135432, None), (1491, 4.911671681189883, None), (816, 3.2647817450127814, '\u65c5\u6e38\u666f\u70b9:\u98ce\u666f\u540d\u80dc'), (1812, 4.021420034469827, None), (4579, 0.19487456926675192, None), (1429, 0.8655540981794233, None), (3685, 0.0, '\u623f\u4ea7\u5c0f\u533a:\u623f\u4ea7\u5c0f\u533a\u9644\u5c5e'), (222, 4.292946429130943, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4137, 3.985141777577815, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4138, 3.5502396154017357, '\u623f\u4ea7\u5c0f\u533a:\u4ea7\u4e1a\u56ed\u533a'), (4139, 1.8286206555729925, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2650, 3.4887617202340566, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (813, 3.408414629197484, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1908, 0.823758011042016, '\u8d2d\u7269:\u519c\u8d38\u5e02\u573a'), (1825, 4.350491834608132, '\u6559\u80b2\u5b66\u6821:\u5c0f\u5b66')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            3685,
+            2008,
+            3683,
+            3684,
+            5188,
+            1419,
+            1899,
+            1248,
+            1902,
+            816
+        ],
+        "reason": "The user has a strong long-term preference for residential areas and properties, as indicated by multiple check-ins to similar categories. Recent check-ins also show a focus on residential neighborhoods. The closest POI, 3685, is a property-related location that aligns with both long-term and recent preferences. Other recommendations include nearby residential areas (2008, 3683, 3684) and a company (5188) that may be relevant based on the user's trajectory."
+    },
+    "prediction": [
+        3685,
+        2008,
+        3683,
+        3684,
+        5188,
+        1419,
+        1899,
+        1248,
+        1902,
+        816
+    ],
+    "reason": "The user has a strong long-term preference for residential areas and properties, as indicated by multiple check-ins to similar categories. Recent check-ins also show a focus on residential neighborhoods. The closest POI, 3685, is a property-related location that aligns with both long-term and recent preferences. Other recommendations include nearby residential areas (2008, 3683, 3684) and a company (5188) that may be relevant based on the user's trajectory.",
+    "true": 3686
+}

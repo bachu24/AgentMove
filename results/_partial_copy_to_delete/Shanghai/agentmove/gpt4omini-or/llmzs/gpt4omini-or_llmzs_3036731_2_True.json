@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['12 PM', 'Wednesday', 1807], ['3 PM', 'Wednesday', 1885], ['8 AM', 'Thursday', 1885], ['12 PM', 'Thursday', 1509]]\n                    <context_stays>: [['8 AM', 'Friday', 1885], ['11 AM', 'Friday', 124], ['12 PM', 'Friday', 3442]]\n                    <target_stay>: ['2 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            1885,
+            124,
+            3442,
+            1509,
+            1807
+        ],
+        "reason": "The user has a strong trend of visiting location 1885, especially on Fridays, as seen in the context stays. The time of the target stay (2 PM) is close to the user's previous visits around noon, suggesting a likelihood of returning to familiar places. Additionally, location 124 and 3442 are also recent context stays, making them probable options. Historical data indicates a preference for location 1509 on Thursdays, which could influence choices on Fridays."
+    },
+    "prediction": [
+        1885,
+        124,
+        3442,
+        1509,
+        1807
+    ],
+    "reason": "The user has a strong trend of visiting location 1885, especially on Fridays, as seen in the context stays. The time of the target stay (2 PM) is close to the user's previous visits around noon, suggesting a likelihood of returning to familiar places. Additionally, location 124 and 3442 are also recent context stays, making them probable options. Historical data indicates a preference for location 1509 on Thursdays, which could influence choices on Fridays.",
+    "true": 2786
+}

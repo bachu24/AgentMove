@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 1501], ['6 PM', 'Tuesday', 2300], ['8 PM', 'Tuesday', 1501], ['9 AM', 'Wednesday', 11], ['10 AM', 'Wednesday', 1501], ['8 PM', 'Wednesday', 11], ['8 AM', 'Thursday', 1501], ['10 AM', 'Thursday', 11], ['1 PM', 'Thursday', 1501], ['4 PM', 'Thursday', 11], ['8 PM', 'Thursday', 1501]]\n                    <context_stays>: [['8 AM', 'Friday', 1501], ['12 PM', 'Friday', 11], ['7 PM', 'Friday', 4056]]\n                    <target_stay>: ['8 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            1501,
+            11,
+            4056,
+            2300,
+            1502
+        ],
+        "reason": "The user has a strong trend of visiting location 1501 during the evening on Fridays, as seen in both historical and context stays. Additionally, location 11 is frequently visited during the day on Fridays, and location 4056 was visited in the evening on the same day. The prediction considers the time of 8 PM on Friday, aligning with the user's past behavior."
+    },
+    "prediction": [
+        1501,
+        11,
+        4056,
+        2300,
+        1502
+    ],
+    "reason": "The user has a strong trend of visiting location 1501 during the evening on Fridays, as seen in both historical and context stays. Additionally, location 11 is frequently visited during the day on Fridays, and location 4056 was visited in the evening on the same day. The prediction considers the time of 8 PM on Friday, aligning with the user's past behavior.",
+    "true": 5472
+}

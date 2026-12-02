@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 2347], ['11 AM', 'Wednesday', 2348], ['12 PM', 'Wednesday', 1391], ['6 PM', 'Wednesday', 2348], ['8 PM', 'Wednesday', 2349], ['8 AM', 'Thursday', 2350], ['11 AM', 'Thursday', 1923], ['12 PM', 'Thursday', 2114], ['6 PM', 'Thursday', 2116], ['8 PM', 'Thursday', 2349], ['8 AM', 'Friday', 2350], ['10 AM', 'Friday', 1391], ['12 PM', 'Friday', 2348], ['2 PM', 'Friday', 1969], ['6 PM', 'Friday', 2351]]\n                    <context_stays>: [['12 PM', 'Saturday', 2352], ['2 PM', 'Saturday', 211], ['4 PM', 'Saturday', 2347]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2347,
+            2352,
+            211,
+            2348,
+            2351
+        ],
+        "reason": "The user has a pattern of visiting certain places at specific times on Wednesdays and Thursdays, with a notable preference for 6 PM visits. The current context shows a 6 PM stay on Saturday, which aligns with their historical preference for evening visits. The places visited at similar times (2347, 2352, and 2348) are likely candidates, along with other places visited around the same time on Saturdays."
+    },
+    "prediction": [
+        2347,
+        2352,
+        211,
+        2348,
+        2351
+    ],
+    "reason": "The user has a pattern of visiting certain places at specific times on Wednesdays and Thursdays, with a notable preference for 6 PM visits. The current context shows a 6 PM stay on Saturday, which aligns with their historical preference for evening visits. The places visited at similar times (2347, 2352, and 2348) are likely candidates, along with other places visited around the same time on Saturdays.",
+    "true": 2349
+}

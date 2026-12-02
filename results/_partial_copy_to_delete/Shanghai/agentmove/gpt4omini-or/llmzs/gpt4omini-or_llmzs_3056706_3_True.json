@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Wednesday', 2], ['3 PM', 'Thursday', 3621], ['4 PM', 'Thursday', 306], ['6 PM', 'Thursday', 3267], ['10 AM', 'Friday', 2833], ['6 PM', 'Friday', 3622]]\n                    <context_stays>: [['8 AM', 'Saturday', 3622], ['10 AM', 'Saturday', 1169], ['12 PM', 'Saturday', 2833], ['2 PM', 'Saturday', 1523]]\n                    <target_stay>: ['4 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3622,
+            2833,
+            1169,
+            1523,
+            306
+        ],
+        "reason": "The target stay is on a Saturday at 4 PM. The user has a history of visiting places at similar times on weekdays, particularly at 6 PM on Fridays and 3 PM on Thursdays. The context stays show that the user has already visited 3622 and 2833 earlier on Saturday, indicating a preference for these locations. The other IDs are included based on their historical relevance and proximity to the user's activity patterns."
+    },
+    "prediction": [
+        3622,
+        2833,
+        1169,
+        1523,
+        306
+    ],
+    "reason": "The target stay is on a Saturday at 4 PM. The user has a history of visiting places at similar times on weekdays, particularly at 6 PM on Fridays and 3 PM on Thursdays. The context stays show that the user has already visited 3622 and 2833 earlier on Saturday, indicating a preference for these locations. The other IDs are included based on their historical relevance and proximity to the user's activity patterns.",
+    "true": 3623
+}

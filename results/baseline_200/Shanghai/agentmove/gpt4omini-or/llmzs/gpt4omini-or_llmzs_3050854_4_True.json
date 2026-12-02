@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['4 PM', 'Tuesday', 4226], ['11 AM', 'Wednesday', 757], ['12 PM', 'Wednesday', 1294], ['5 PM', 'Wednesday', 2945], ['6 PM', 'Wednesday', 4226], ['10 AM', 'Thursday', 757], ['1 PM', 'Thursday', 4226], ['12 PM', 'Friday', 1657], ['3 PM', 'Friday', 757], ['4 PM', 'Friday', 4226]]\n                    <context_stays>: [['8 AM', 'Saturday', 4226], ['10 AM', 'Saturday', 1657], ['12 PM', 'Saturday', 1462], ['4 PM', 'Saturday', 2595]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            4226,
+            1657,
+            2595,
+            1462,
+            757
+        ],
+        "reason": "The user has a strong trend of visiting location 4226, especially on Wednesdays and Fridays, and has also visited it on Saturday mornings. The target stay is on Saturday at 6 PM, a time when the user has not previously visited but has shown interest in other locations like 1657 and 2595 during the day. Given the temporal context and historical preferences, 4226 remains the most probable choice."
+    },
+    "prediction": [
+        4226,
+        1657,
+        2595,
+        1462,
+        757
+    ],
+    "reason": "The user has a strong trend of visiting location 4226, especially on Wednesdays and Fridays, and has also visited it on Saturday mornings. The target stay is on Saturday at 6 PM, a time when the user has not previously visited but has shown interest in other locations like 1657 and 2595 during the day. Given the temporal context and historical preferences, 4226 remains the most probable choice.",
+    "true": 4226
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['6 PM', 'Tuesday', 2519], ['8 PM', 'Tuesday', 2520], ['6 PM', 'Wednesday', 1654], ['8 PM', 'Wednesday', 2521], ['5 PM', 'Thursday', 2522], ['6 PM', 'Thursday', 1654], ['8 PM', 'Thursday', 2523]]\n                    <context_stays>: [['9 AM', 'Friday', 2524], ['10 AM', 'Friday', 2525], ['5 PM', 'Friday', 761], ['6 PM', 'Friday', 207]]\n                    <target_stay>: ['8 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2525,
+            761,
+            207,
+            2524,
+            2523
+        ],
+        "reason": "The target stay is on a Friday evening at 8 PM. Historical data shows that the user has a pattern of visiting places at 8 PM on Tuesdays and Wednesdays, with a preference for later evening activities. The context stays indicate that the user has been active earlier on Friday, suggesting a likelihood of continuing their activities later in the evening. The most probable places are those visited earlier on Friday and those frequented on similar days and times in the past."
+    },
+    "prediction": [
+        2525,
+        761,
+        207,
+        2524,
+        2523
+    ],
+    "reason": "The target stay is on a Friday evening at 8 PM. Historical data shows that the user has a pattern of visiting places at 8 PM on Tuesdays and Wednesdays, with a preference for later evening activities. The context stays indicate that the user has been active earlier on Friday, suggesting a likelihood of continuing their activities later in the evening. The most probable places are those visited earlier on Friday and those frequented on similar days and times in the past.",
+    "true": 2521
+}

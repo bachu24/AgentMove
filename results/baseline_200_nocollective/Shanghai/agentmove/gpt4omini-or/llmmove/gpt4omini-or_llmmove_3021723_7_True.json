@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(1130, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1131, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885'), (1132, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (4193, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1131, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885'), (1130, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1131, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885'), (1131, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885'), (3453, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4193, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(4212, '\u6587\u5316\u573a\u9986:\u56fe\u4e66\u9986'), (1131, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885'), (1130, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (870, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(1131, 0.315700110558392, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885'), (5386, 3.3131234970401424, None), (1133, 1.1506800159129054, None), (866, 2.1138740592913616, None), (1130, 0.5592014217150375, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1132, 1.3554382581335138, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (4587, 3.953936021673846, None), (872, 4.540469303812146, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (4212, 0.8620614500913782, '\u6587\u5316\u573a\u9986:\u56fe\u4e66\u9986'), (870, 0.0, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u522b\u5885')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            870,
+            1131,
+            1130,
+            1132,
+            4212,
+            1133,
+            5386,
+            866,
+            4587,
+            872
+        ],
+        "reason": "The user has a strong long-term preference for residential areas, particularly villas (POI 1131) and residential communities (POI 1130, 1132). Recent check-ins also reflect a preference for villas (POI 870, 1131). The nearby POIs are prioritized, with POI 870 being the closest and matching the user's recent interests. POI 4212 (library) is also considered due to recent check-ins, indicating a current interest in cultural venues."
+    },
+    "prediction": [
+        870,
+        1131,
+        1130,
+        1132,
+        4212,
+        1133,
+        5386,
+        866,
+        4587,
+        872
+    ],
+    "reason": "The user has a strong long-term preference for residential areas, particularly villas (POI 1131) and residential communities (POI 1130, 1132). Recent check-ins also reflect a preference for villas (POI 870, 1131). The nearby POIs are prioritized, with POI 870 being the closest and matching the user's recent interests. POI 4212 (library) is also considered due to recent check-ins, indicating a current interest in cultural venues.",
+    "true": 1131
+}

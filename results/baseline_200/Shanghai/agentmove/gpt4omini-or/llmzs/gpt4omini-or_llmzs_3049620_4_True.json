@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Tuesday', 3738], ['6 PM', 'Tuesday', 3739], ['8 AM', 'Wednesday', 3738], ['6 PM', 'Wednesday', 960], ['8 PM', 'Wednesday', 1304], ['8 AM', 'Thursday', 3738], ['6 PM', 'Thursday', 3740]]\n                    <context_stays>: [['8 AM', 'Monday', 713], ['12 PM', 'Monday', 2307], ['5 PM', 'Monday', 713], ['6 PM', 'Monday', 3742]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            713,
+            2307,
+            3742,
+            3738,
+            960
+        ],
+        "reason": "The user has a pattern of visiting location 713 at 8 AM and 5 PM on Mondays, indicating a strong preference for this place. Additionally, location 2307 was visited at 12 PM on the same day, suggesting it may also be relevant. Location 3742 was visited at 6 PM on Monday, making it a potential choice as well. Historical data shows a consistent preference for location 3738 on weekdays, which could influence the decision. Lastly, location 960 was visited at 6 PM on Wednesday, indicating it might be a fallback option."
+    },
+    "prediction": [
+        713,
+        2307,
+        3742,
+        3738,
+        960
+    ],
+    "reason": "The user has a pattern of visiting location 713 at 8 AM and 5 PM on Mondays, indicating a strong preference for this place. Additionally, location 2307 was visited at 12 PM on the same day, suggesting it may also be relevant. Location 3742 was visited at 6 PM on Monday, making it a potential choice as well. Historical data shows a consistent preference for location 3738 on weekdays, which could influence the decision. Lastly, location 960 was visited at 6 PM on Wednesday, indicating it might be a fallback option.",
+    "true": 1304
+}

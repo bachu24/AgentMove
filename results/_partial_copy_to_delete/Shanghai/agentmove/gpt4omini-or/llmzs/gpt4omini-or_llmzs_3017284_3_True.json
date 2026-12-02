@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Tuesday', 824], ['8 AM', 'Wednesday', 2330], ['10 AM', 'Wednesday', 2331], ['12 PM', 'Wednesday', 2332], ['2 PM', 'Wednesday', 2331], ['6 PM', 'Wednesday', 824], ['8 PM', 'Wednesday', 1174], ['8 AM', 'Thursday', 2330], ['10 AM', 'Thursday', 2331], ['12 PM', 'Thursday', 2333], ['2 PM', 'Thursday', 2331]]\n                    <context_stays>: [['8 AM', 'Friday', 2330], ['10 AM', 'Friday', 2331], ['12 PM', 'Friday', 2330], ['2 PM', 'Friday', 2331]]\n                    <target_stay>: ['6 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2331,
+            2330,
+            824,
+            1174,
+            2333
+        ],
+        "reason": "The user has a strong pattern of visiting places 2331 and 2330 during the morning and early afternoon on Fridays, as seen in the context stays. Additionally, historical stays show a preference for location 824 in the evening on Tuesdays and Wednesdays, which may indicate a similar behavior on Fridays. The prediction prioritizes locations based on their frequency of visits during similar times."
+    },
+    "prediction": [
+        2331,
+        2330,
+        824,
+        1174,
+        2333
+    ],
+    "reason": "The user has a strong pattern of visiting places 2331 and 2330 during the morning and early afternoon on Fridays, as seen in the context stays. Additionally, historical stays show a preference for location 824 in the evening on Tuesdays and Wednesdays, which may indicate a similar behavior on Fridays. The prediction prioritizes locations based on their frequency of visits during similar times.",
+    "true": 2334
+}

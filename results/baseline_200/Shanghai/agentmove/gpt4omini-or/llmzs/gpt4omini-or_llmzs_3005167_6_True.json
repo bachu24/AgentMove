@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 3182], ['4 PM', 'Tuesday', 972], ['7 PM', 'Tuesday', 3183], ['8 AM', 'Wednesday', 3183], ['8 AM', 'Thursday', 3183], ['10 AM', 'Thursday', 3184], ['6 PM', 'Thursday', 3183], ['8 AM', 'Friday', 3183], ['10 AM', 'Friday', 971], ['12 PM', 'Friday', 972], ['4 PM', 'Friday', 971], ['6 PM', 'Friday', 3183]]\n                    <context_stays>: [['8 AM', 'Monday', 3183], ['10 AM', 'Monday', 972], ['12 PM', 'Monday', 3185], ['2 PM', 'Monday', 971]]\n                    <target_stay>: ['4 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            3183,
+            971,
+            972,
+            3185,
+            3184
+        ],
+        "reason": "The user has a strong trend of visiting location 3183 at various times on weekdays, particularly on Mondays and Tuesdays. The target stay is on a Monday at 4 PM, which aligns with their historical pattern of visiting 3183 at similar times. Additionally, locations 971 and 972 have been visited recently on Mondays, making them likely candidates as well."
+    },
+    "prediction": [
+        3183,
+        971,
+        972,
+        3185,
+        3184
+    ],
+    "reason": "The user has a strong trend of visiting location 3183 at various times on weekdays, particularly on Mondays and Tuesdays. The target stay is on a Monday at 4 PM, which aligns with their historical pattern of visiting 3183 at similar times. Additionally, locations 971 and 972 have been visited recently on Mondays, making them likely candidates as well.",
+    "true": 972
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 2437], ['4 PM', 'Tuesday', 1097], ['6 PM', 'Tuesday', 2438], ['8 PM', 'Tuesday', 1560], ['8 AM', 'Wednesday', 2437], ['10 AM', 'Wednesday', 2439], ['12 PM', 'Wednesday', 2437], ['6 PM', 'Wednesday', 2440], ['8 PM', 'Wednesday', 2266], ['8 AM', 'Thursday', 2437], ['6 PM', 'Thursday', 2382], ['8 AM', 'Friday', 2437], ['2 PM', 'Friday', 13], ['4 PM', 'Friday', 2437], ['6 PM', 'Friday', 2266]]\n                    <context_stays>: [['8 AM', 'Saturday', 2438], ['10 AM', 'Saturday', 2441], ['2 PM', 'Saturday', 1763], ['4 PM', 'Saturday', 2438], ['6 PM', 'Saturday', 1565]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2438,
+            1763,
+            1565,
+            2441,
+            2437
+        ],
+        "reason": "The target stay is on a Saturday evening at 8 PM. Historical data shows that the user frequently visits places like 2438 and 2437 on Tuesday and Wednesday evenings. Context stays indicate that 2438 is visited at both 8 AM and 4 PM on Saturday, suggesting it is a popular choice for the user. The other IDs (1763 and 1565) are also visited on Saturday, indicating potential interest. Therefore, these places are predicted as the most probable next locations."
+    },
+    "prediction": [
+        2438,
+        1763,
+        1565,
+        2441,
+        2437
+    ],
+    "reason": "The target stay is on a Saturday evening at 8 PM. Historical data shows that the user frequently visits places like 2438 and 2437 on Tuesday and Wednesday evenings. Context stays indicate that 2438 is visited at both 8 AM and 4 PM on Saturday, suggesting it is a popular choice for the user. The other IDs (1763 and 1565) are also visited on Saturday, indicating potential interest. Therefore, these places are predicted as the most probable next locations.",
+    "true": 157
+}

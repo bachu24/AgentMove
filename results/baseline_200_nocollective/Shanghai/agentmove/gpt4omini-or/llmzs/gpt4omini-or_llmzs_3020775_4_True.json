@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 1601], ['8 PM', 'Tuesday', 2694], ['8 AM', 'Wednesday', 1601], ['8 PM', 'Wednesday', 2694], ['8 AM', 'Thursday', 1601], ['8 PM', 'Thursday', 3403], ['8 AM', 'Friday', 1601], ['8 PM', 'Friday', 3403]]\n                    <context_stays>: [['8 AM', 'Saturday', 2694], ['10 AM', 'Saturday', 3403], ['12 PM', 'Saturday', 2694], ['5 PM', 'Saturday', 4124]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2694,
+            3403,
+            4124,
+            1601,
+            3403
+        ],
+        "reason": "The user has a strong pattern of visiting locations 2694 and 3403 on Saturdays, particularly in the morning and early afternoon. The target stay at 6 PM on Saturday suggests a continuation of weekend activities, likely at a place they have frequented before. The historical data shows a preference for 2694 and 3403 during similar time slots, making them the top predictions."
+    },
+    "prediction": [
+        2694,
+        3403,
+        4124,
+        1601,
+        3403
+    ],
+    "reason": "The user has a strong pattern of visiting locations 2694 and 3403 on Saturdays, particularly in the morning and early afternoon. The target stay at 6 PM on Saturday suggests a continuation of weekend activities, likely at a place they have frequented before. The historical data shows a preference for 2694 and 3403 during similar time slots, making them the top predictions.",
+    "true": 461
+}

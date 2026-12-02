@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 1035], ['10 AM', 'Wednesday', 3872], ['6 PM', 'Wednesday', 826], ['8 PM', 'Wednesday', 73], ['8 AM', 'Friday', 3873], ['10 AM', 'Friday', 858], ['12 PM', 'Friday', 3874], ['10 AM', 'Saturday', 1879], ['12 PM', 'Saturday', 1264], ['2 PM', 'Saturday', 566], ['4 PM', 'Saturday', 1644], ['6 PM', 'Saturday', 2759]]\n                    <context_stays>: [['8 AM', 'Tuesday', 3873], ['11 AM', 'Tuesday', 1881], ['3 PM', 'Tuesday', 1879]]\n                    <target_stay>: ['4 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            3873,
+            1879,
+            1881,
+            3874,
+            1644
+        ],
+        "reason": "The user has a strong trend of visiting location 3873 at 8 AM on Tuesdays, and location 1879 at 10 AM on Saturdays. The target stay is at 4 PM on Tuesday, which suggests a preference for locations visited earlier in the day. Context stays indicate recent visits to 3873 and 1879, making them likely candidates. Additionally, location 1881 was visited at 11 AM on Tuesday, which aligns with the temporal context."
+    },
+    "prediction": [
+        3873,
+        1879,
+        1881,
+        3874,
+        1644
+    ],
+    "reason": "The user has a strong trend of visiting location 3873 at 8 AM on Tuesdays, and location 1879 at 10 AM on Saturdays. The target stay is at 4 PM on Tuesday, which suggests a preference for locations visited earlier in the day. Context stays indicate recent visits to 3873 and 1879, making them likely candidates. Additionally, location 1881 was visited at 11 AM on Tuesday, which aligns with the temporal context.",
+    "true": 1884
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 373], ['8 PM', 'Wednesday', 258], ['8 AM', 'Thursday', 258], ['8 PM', 'Thursday', 374], ['8 AM', 'Friday', 373], ['12 PM', 'Friday', 285], ['2 PM', 'Friday', 375], ['5 PM', 'Friday', 376], ['6 PM', 'Friday', 377], ['8 PM', 'Friday', 373]]\n                    <context_stays>: [['8 AM', 'Sunday', 258], ['12 PM', 'Sunday', 256], ['2 PM', 'Sunday', 379], ['4 PM', 'Sunday', 256], ['6 PM', 'Sunday', 379]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            258,
+            256,
+            379,
+            373,
+            375
+        ],
+        "reason": "The user has a strong pattern of visiting location 258 on Wednesdays and Thursdays at 8 PM, and it appears again in the context stays on Sunday at 8 AM. Additionally, location 256 is visited at 12 PM and 4 PM on Sunday, indicating potential interest. Location 379 is also visited at 2 PM and 6 PM on Sunday, suggesting it could be a preferred choice for evening activities. Locations 373 and 375 have been visited frequently on Fridays, indicating they might also be considered for Sunday evening."
+    },
+    "prediction": [
+        258,
+        256,
+        379,
+        373,
+        375
+    ],
+    "reason": "The user has a strong pattern of visiting location 258 on Wednesdays and Thursdays at 8 PM, and it appears again in the context stays on Sunday at 8 AM. Additionally, location 256 is visited at 12 PM and 4 PM on Sunday, indicating potential interest. Location 379 is also visited at 2 PM and 6 PM on Sunday, suggesting it could be a preferred choice for evening activities. Locations 373 and 375 have been visited frequently on Fridays, indicating they might also be considered for Sunday evening.",
+    "true": 374
+}

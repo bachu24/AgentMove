@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 3624], ['12 PM', 'Wednesday', 3071], ['6 PM', 'Wednesday', 743], ['8 PM', 'Wednesday', 3339], ['8 AM', 'Thursday', 3624], ['10 AM', 'Thursday', 248], ['2 PM', 'Thursday', 243], ['4 PM', 'Thursday', 254], ['6 PM', 'Thursday', 3625], ['8 PM', 'Thursday', 3269]]\n                    <context_stays>: [['8 AM', 'Tuesday', 3624], ['10 AM', 'Tuesday', 248], ['12 PM', 'Tuesday', 630], ['2 PM', 'Tuesday', 2830], ['7 PM', 'Tuesday', 3626]]\n                    <target_stay>: ['8 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            3624,
+            3269,
+            3626,
+            248,
+            2830
+        ],
+        "reason": "The user has a strong trend of visiting location 3624 at 8 AM on Wednesdays and Thursdays, indicating a preference for this place. The context stays show a visit to 3624 at 8 AM on Tuesday, suggesting a consistent pattern. Additionally, location 3269 is visited at 8 PM on Thursdays, which may indicate a similar preference for evening visits. The other locations (3626, 248, 2830) are also considered based on their recent context stays."
+    },
+    "prediction": [
+        3624,
+        3269,
+        3626,
+        248,
+        2830
+    ],
+    "reason": "The user has a strong trend of visiting location 3624 at 8 AM on Wednesdays and Thursdays, indicating a preference for this place. The context stays show a visit to 3624 at 8 AM on Tuesday, suggesting a consistent pattern. Additionally, location 3269 is visited at 8 PM on Thursdays, which may indicate a similar preference for evening visits. The other locations (3626, 248, 2830) are also considered based on their recent context stays.",
+    "true": 3627
+}

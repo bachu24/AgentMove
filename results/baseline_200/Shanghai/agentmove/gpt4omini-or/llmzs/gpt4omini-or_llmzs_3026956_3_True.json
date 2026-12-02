@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 1950], ['4 PM', 'Tuesday', 1951], ['8 AM', 'Wednesday', 1951], ['10 AM', 'Wednesday', 1950], ['2 PM', 'Wednesday', 1951], ['8 PM', 'Wednesday', 1952], ['8 AM', 'Thursday', 1953], ['12 PM', 'Thursday', 1950], ['2 PM', 'Thursday', 1951], ['4 PM', 'Thursday', 1954], ['6 PM', 'Thursday', 1955]]\n                    <context_stays>: [['8 AM', 'Friday', 1951], ['10 AM', 'Friday', 1950], ['12 PM', 'Friday', 1956], ['2 PM', 'Friday', 440], ['4 PM', 'Friday', 1957]]\n                    <target_stay>: ['6 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            1957,
+            440,
+            1956,
+            1951,
+            1950
+        ],
+        "reason": "The target stay is on a Friday evening (6 PM), which aligns with the user's recent context stays on Fridays. The most recent context stay at 4 PM on Friday (ID 1957) suggests a strong likelihood of continuing to a nearby location. Additionally, historical stays on Fridays are less frequent, but the IDs from the context stays indicate a preference for locations visited earlier in the day."
+    },
+    "prediction": [
+        1957,
+        440,
+        1956,
+        1951,
+        1950
+    ],
+    "reason": "The target stay is on a Friday evening (6 PM), which aligns with the user's recent context stays on Fridays. The most recent context stay at 4 PM on Friday (ID 1957) suggests a strong likelihood of continuing to a nearby location. Additionally, historical stays on Fridays are less frequent, but the IDs from the context stays indicate a preference for locations visited earlier in the day.",
+    "true": 1958
+}

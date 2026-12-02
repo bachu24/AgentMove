@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 3039], ['10 AM', 'Wednesday', 4648], ['12 PM', 'Wednesday', 5278], ['2 PM', 'Wednesday', 4648], ['5 PM', 'Wednesday', 4647], ['8 AM', 'Thursday', 3547], ['11 AM', 'Thursday', 5279], ['12 PM', 'Thursday', 4648], ['2 PM', 'Thursday', 5278], ['4 PM', 'Thursday', 5280], ['6 PM', 'Thursday', 3544]]\n                    <context_stays>: [['8 AM', 'Monday', 5279], ['12 PM', 'Monday', 5282], ['2 PM', 'Monday', 4878], ['4 PM', 'Monday', 5279]]\n                    <target_stay>: ['6 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            5279,
+            5282,
+            4878,
+            3544,
+            4648
+        ],
+        "reason": "The user has a strong pattern of visiting location 5279 on Mondays at 8 AM and 4 PM, indicating a preference for this place. Additionally, location 5282 was visited at 12 PM on Monday, suggesting it may also be relevant for evening activities. The other locations have been visited on Thursdays, which may not be as relevant for a Monday evening stay."
+    },
+    "prediction": [
+        5279,
+        5282,
+        4878,
+        3544,
+        4648
+    ],
+    "reason": "The user has a strong pattern of visiting location 5279 on Mondays at 8 AM and 4 PM, indicating a preference for this place. Additionally, location 5282 was visited at 12 PM on Monday, suggesting it may also be relevant for evening activities. The other locations have been visited on Thursdays, which may not be as relevant for a Monday evening stay.",
+    "true": 3544
+}

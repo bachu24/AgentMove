@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Wednesday', 3342], ['8 PM', 'Wednesday', 3341], ['9 AM', 'Thursday', 3346], ['11 AM', 'Thursday', 4735], ['12 PM', 'Thursday', 3342], ['2 PM', 'Thursday', 3374], ['4 PM', 'Thursday', 3776], ['8 PM', 'Thursday', 4736], ['8 AM', 'Friday', 3343], ['10 AM', 'Friday', 3341], ['12 PM', 'Friday', 3230], ['2 PM', 'Friday', 1459], ['4 PM', 'Friday', 459], ['6 PM', 'Friday', 3278], ['8 PM', 'Friday', 941]]\n                    <context_stays>: [['8 AM', 'Sunday', 3342], ['10 AM', 'Sunday', 3374], ['12 PM', 'Sunday', 3341], ['2 PM', 'Sunday', 3776]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            3341,
+            3374,
+            3342,
+            3776,
+            3343
+        ],
+        "reason": "The prediction is based on the user's historical stays, which show a preference for visiting locations 3341 and 3374 on Sundays around the evening. The context stays also indicate recent visits to locations 3341 and 3374 during the same day, suggesting a likelihood of returning to these places. Additionally, location 3342 has been visited frequently on Sundays, making it a strong candidate as well."
+    },
+    "prediction": [
+        3341,
+        3374,
+        3342,
+        3776,
+        3343
+    ],
+    "reason": "The prediction is based on the user's historical stays, which show a preference for visiting locations 3341 and 3374 on Sundays around the evening. The context stays also indicate recent visits to locations 3341 and 3374 during the same day, suggesting a likelihood of returning to these places. Additionally, location 3342 has been visited frequently on Sundays, making it a strong candidate as well.",
+    "true": 3343
+}

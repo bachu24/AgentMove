@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Wednesday', 4279], ['4 PM', 'Wednesday', 2019], ['6 PM', 'Wednesday', 962], ['8 PM', 'Wednesday', 3496], ['8 AM', 'Thursday', 3773], ['10 AM', 'Thursday', 2024], ['2 PM', 'Thursday', 2019], ['4 PM', 'Thursday', 2024], ['6 PM', 'Thursday', 1046], ['8 PM', 'Thursday', 3773], ['8 AM', 'Friday', 3773], ['2 PM', 'Friday', 1652], ['4 PM', 'Friday', 2946], ['6 PM', 'Friday', 1652], ['8 PM', 'Friday', 3773]]\n                    <context_stays>: [['8 AM', 'Monday', 942], ['10 AM', 'Monday', 2019], ['12 PM', 'Monday', 2024], ['2 PM', 'Monday', 2019], ['4 PM', 'Monday', 2024], ['6 PM', 'Monday', 942]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            2019,
+            2024,
+            942,
+            1652,
+            3773
+        ],
+        "reason": "The target stay is on a Monday evening (8 PM), which aligns with the user's historical activity patterns on Wednesdays and Thursdays at similar times. The most frequent places visited during those times include IDs 2019 and 2024. Additionally, context stays show activity at 4 PM and 6 PM on Monday, indicating a preference for these locations. The prediction considers both historical trends and current context."
+    },
+    "prediction": [
+        2019,
+        2024,
+        942,
+        1652,
+        3773
+    ],
+    "reason": "The target stay is on a Monday evening (8 PM), which aligns with the user's historical activity patterns on Wednesdays and Thursdays at similar times. The most frequent places visited during those times include IDs 2019 and 2024. Additionally, context stays show activity at 4 PM and 6 PM on Monday, indicating a preference for these locations. The prediction considers both historical trends and current context.",
+    "true": 3773
+}

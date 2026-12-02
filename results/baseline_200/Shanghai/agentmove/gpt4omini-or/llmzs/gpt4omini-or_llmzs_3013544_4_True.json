@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 167], ['8 AM', 'Wednesday', 167], ['2 PM', 'Wednesday', 1223], ['4 PM', 'Wednesday', 167], ['6 PM', 'Wednesday', 3433], ['10 AM', 'Thursday', 3991], ['12 PM', 'Thursday', 3992], ['2 PM', 'Thursday', 109], ['4 PM', 'Thursday', 3058], ['6 PM', 'Thursday', 2715]]\n                    <context_stays>: [['10 AM', 'Sunday', 167], ['2 PM', 'Sunday', 3993], ['4 PM', 'Sunday', 167]]\n                    <target_stay>: ['8 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            167,
+            3993,
+            3433,
+            3991,
+            2715
+        ],
+        "reason": "The user has a strong historical preference for location 167, visiting it multiple times on Wednesdays and Sundays. The target stay is on a Sunday evening, which aligns with their previous Sunday visits to location 167 and 3993. Additionally, locations 3433, 3991, and 2715 have been visited on Thursdays, suggesting they may also be relevant options for evening activities."
+    },
+    "prediction": [
+        167,
+        3993,
+        3433,
+        3991,
+        2715
+    ],
+    "reason": "The user has a strong historical preference for location 167, visiting it multiple times on Wednesdays and Sundays. The target stay is on a Sunday evening, which aligns with their previous Sunday visits to location 167 and 3993. Additionally, locations 3433, 3991, and 2715 have been visited on Thursdays, suggesting they may also be relevant options for evening activities.",
+    "true": 3438
+}

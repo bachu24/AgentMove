@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Friday', 1360], ['4 PM', 'Friday', 2613], ['6 PM', 'Friday', 4976], ['8 PM', 'Friday', 1201]]\n                    <context_stays>: [['8 AM', 'Saturday', 1195], ['10 AM', 'Saturday', 52], ['12 PM', 'Saturday', 1381], ['2 PM', 'Saturday', 2613]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2613,
+            4976,
+            1360,
+            1201,
+            1381
+        ],
+        "reason": "The user has a strong trend of visiting location 2613 on Fridays at 4 PM and 2 PM, and it is also visited at 2 PM on Saturday. The time of the target stay (8 PM on Saturday) suggests a continuation of evening activities, making 2613 the most probable choice. Other locations like 4976 and 1360 have been visited on Fridays, indicating a preference for evening outings, while 1381 was visited earlier on Saturday, suggesting it could also be a candidate."
+    },
+    "prediction": [
+        2613,
+        4976,
+        1360,
+        1201,
+        1381
+    ],
+    "reason": "The user has a strong trend of visiting location 2613 on Fridays at 4 PM and 2 PM, and it is also visited at 2 PM on Saturday. The time of the target stay (8 PM on Saturday) suggests a continuation of evening activities, making 2613 the most probable choice. Other locations like 4976 and 1360 have been visited on Fridays, indicating a preference for evening outings, while 1381 was visited earlier on Saturday, suggesting it could also be a candidate.",
+    "true": 1354
+}

@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(256, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (258, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (277, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (273, '\u533b\u7597\u4fdd\u5065:\u8bca\u6240'), (256, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (258, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (256, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (258, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (277, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (258, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (256, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1020, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (258, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1023, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1122, '\u8fd0\u52a8\u5065\u8eab:\u6e38\u6cf3\u9986')]\n<recent check-ins> [Format: (POIID, Category)]: [(692, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (256, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (425, '\u9152\u5e97\u5bbe\u9986:\u65c5\u9986\u62db\u5f85\u6240'), (4864, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(692, 4.527510882126643, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4867, 3.119212566684196, None), (2430, 4.533666628898158, '\u65c5\u6e38\u666f\u70b9:\u516c\u56ed'), (4013, 4.0535706715054545, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (2071, 3.228600275368219, None), (5205, 3.6491036437824755, None), (5206, 1.2742236326289822, None), (3615, 4.287162169922894, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (3894, 2.4960638887717628, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2585, 3.705700533083922, '\u6587\u5316\u573a\u9986:\u6587\u5316\u5bab'), (4864, 0.0, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5440, 4.065195606335118, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            4864,
+            3894,
+            692,
+            4013,
+            2585,
+            5440,
+            2430,
+            5206,
+            5205,
+            2071
+        ],
+        "reason": "The user has a strong preference for company-related POIs based on long-term check-ins, with multiple visits to companies and enterprises. The recent check-in at a company further supports this preference. The closest POI is 4864 (company), which is highly probable. Additionally, the user has checked in at a bus station (692), indicating a preference for transportation, and the nearby food option (4013) aligns with potential dining preferences. Other recommended POIs include cultural venues and residential areas, reflecting the user's diverse interests while considering proximity."
+    },
+    "prediction": [
+        4864,
+        3894,
+        692,
+        4013,
+        2585,
+        5440,
+        2430,
+        5206,
+        5205,
+        2071
+    ],
+    "reason": "The user has a strong preference for company-related POIs based on long-term check-ins, with multiple visits to companies and enterprises. The recent check-in at a company further supports this preference. The closest POI is 4864 (company), which is highly probable. Additionally, the user has checked in at a bus station (692), indicating a preference for transportation, and the nearby food option (4013) aligns with potential dining preferences. Other recommended POIs include cultural venues and residential areas, reflecting the user's diverse interests while considering proximity.",
+    "true": 4865
+}

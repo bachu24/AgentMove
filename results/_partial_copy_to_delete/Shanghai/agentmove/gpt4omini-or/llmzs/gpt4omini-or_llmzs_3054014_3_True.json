@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 5011], ['4 PM', 'Wednesday', 2744], ['6 PM', 'Wednesday', 4503], ['8 PM', 'Wednesday', 244], ['8 AM', 'Thursday', 2744], ['8 AM', 'Friday', 2744], ['4 PM', 'Friday', 111]]\n                    <context_stays>: [['8 AM', 'Saturday', 843], ['10 AM', 'Saturday', 2744], ['7 PM', 'Saturday', 5012]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2744,
+            5012,
+            843,
+            4503,
+            5011
+        ],
+        "reason": "The user has a strong trend of visiting location 2744 during morning hours on weekdays and has also visited it on Saturday at 10 AM. The evening stay at 8 PM on Saturday suggests a preference for social or dining locations, making 5012 a likely candidate as it was visited at 7 PM on Saturday. Other locations like 843 and 4503 have been visited earlier in the day or on weekdays, indicating potential interest, while 5011 has historical significance but less relevance for Saturday evenings."
+    },
+    "prediction": [
+        2744,
+        5012,
+        843,
+        4503,
+        5011
+    ],
+    "reason": "The user has a strong trend of visiting location 2744 during morning hours on weekdays and has also visited it on Saturday at 10 AM. The evening stay at 8 PM on Saturday suggests a preference for social or dining locations, making 5012 a likely candidate as it was visited at 7 PM on Saturday. Other locations like 843 and 4503 have been visited earlier in the day or on weekdays, indicating potential interest, while 5011 has historical significance but less relevance for Saturday evenings.",
+    "true": 5011
+}

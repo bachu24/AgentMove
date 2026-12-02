@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(938, '\u751f\u6d3b\u670d\u52a1:\u7f8e\u5bb9\u7f8e\u53d1:\u7f8e\u5bb9SPA'), (4195, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(1129, '\u623f\u4ea7\u5c0f\u533a:\u4ea7\u4e1a\u56ed\u533a'), (4827, '\u8d2d\u7269:\u5316\u5986\u54c1'), (1129, '\u623f\u4ea7\u5c0f\u533a:\u4ea7\u4e1a\u56ed\u533a'), (129, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(1129, 3.942514443088546, '\u623f\u4ea7\u5c0f\u533a:\u4ea7\u4e1a\u56ed\u533a'), (2501, 4.677331424245028, '\u6c7d\u8f66:\u8f66\u8f86\u7ba1\u7406\u673a\u6784'), (4510, 3.9497119430354495, None), (4390, 4.778730126304178, None), (2811, 3.7851290640607336, None), (1492, 4.9226323550542865, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3564, 3.724677053735491, None), (1493, 0.42516722012058683, None), (3597, 4.304553217843461, None), (5107, 2.6256590494549465, None), (147, 1.433381585734435, None), (3269, 4.841649549613736, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (5589, 3.4510901122815603, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u5176\u5b83\u4f4f\u5b85\u533a'), (3593, 2.579610469636988, '\u751f\u6d3b\u670d\u52a1:\u90ae\u5c40\u901f\u9012:\u7269\u6d41\u516c\u53f8'), (4827, 4.345107369173987, '\u8d2d\u7269:\u5316\u5986\u54c1'), (129, 0.0, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            129,
+            1129,
+            1492,
+            1493,
+            5107,
+            5589,
+            4827,
+            2501,
+            3564,
+            4390
+        ],
+        "reason": "The user has a strong long-term preference for company-related check-ins (POI 129) and has recently checked in at a company (POI 129) and an industrial park (POI 1129). The nearby POIs include another company (POI 1492) and a residential area (POI 5589), which aligns with their recent interest in cosmetics (POI 4827). The distances of these POIs are favorable, making them likely next stops."
+    },
+    "prediction": [
+        129,
+        1129,
+        1492,
+        1493,
+        5107,
+        5589,
+        4827,
+        2501,
+        3564,
+        4390
+    ],
+    "reason": "The user has a strong long-term preference for company-related check-ins (POI 129) and has recently checked in at a company (POI 129) and an industrial park (POI 1129). The nearby POIs include another company (POI 1492) and a residential area (POI 5589), which aligns with their recent interest in cosmetics (POI 4827). The distances of these POIs are favorable, making them likely next stops.",
+    "true": 3672
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 4260], ['4 PM', 'Tuesday', 2943], ['8 AM', 'Wednesday', 4260], ['10 AM', 'Wednesday', 2943], ['6 PM', 'Wednesday', 689], ['8 PM', 'Wednesday', 2943], ['8 AM', 'Thursday', 2943], ['12 PM', 'Thursday', 149], ['2 PM', 'Thursday', 2943], ['4 PM', 'Thursday', 4261], ['6 PM', 'Thursday', 259]]\n                    <context_stays>: [['8 AM', 'Friday', 1340], ['10 AM', 'Friday', 4262], ['12 PM', 'Friday', 2140], ['4 PM', 'Friday', 259]]\n                    <target_stay>: ['6 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2943,
+            4260,
+            4261,
+            1340,
+            2140
+        ],
+        "reason": "The user has a strong pattern of visiting location 2943 on Wednesdays and Thursdays around similar times (6 PM), indicating a preference for this place. Additionally, location 4260 has been visited at 2 PM on Tuesdays and 8 AM on Wednesdays, suggesting it may also be a candidate for evening visits. The context stays show activity at 8 AM and 10 AM on Friday, with 1340 and 2140 being potential options based on the user's recent activity. The prediction considers the day of the week and time, aligning with historical trends."
+    },
+    "prediction": [
+        2943,
+        4260,
+        4261,
+        1340,
+        2140
+    ],
+    "reason": "The user has a strong pattern of visiting location 2943 on Wednesdays and Thursdays around similar times (6 PM), indicating a preference for this place. Additionally, location 4260 has been visited at 2 PM on Tuesdays and 8 AM on Wednesdays, suggesting it may also be a candidate for evening visits. The context stays show activity at 8 AM and 10 AM on Friday, with 1340 and 2140 being potential options based on the user's recent activity. The prediction considers the day of the week and time, aligning with historical trends.",
+    "true": 3409
+}

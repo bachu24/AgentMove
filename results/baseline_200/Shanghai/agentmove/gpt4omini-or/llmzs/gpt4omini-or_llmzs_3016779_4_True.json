@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 2341], ['10 AM', 'Wednesday', 2339], ['12 PM', 'Wednesday', 668], ['2 PM', 'Wednesday', 2339], ['6 PM', 'Wednesday', 2342], ['8 PM', 'Wednesday', 2343], ['8 AM', 'Thursday', 2340], ['2 PM', 'Thursday', 1599], ['6 PM', 'Thursday', 2340], ['8 AM', 'Friday', 2344], ['10 AM', 'Friday', 2339], ['12 PM', 'Friday', 2345], ['2 PM', 'Friday', 2339], ['6 PM', 'Friday', 1028], ['8 PM', 'Friday', 2340]]\n                    <context_stays>: [['8 AM', 'Saturday', 2340], ['12 PM', 'Saturday', 2343], ['2 PM', 'Saturday', 2340]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2340,
+            2343,
+            2341,
+            2339,
+            2342
+        ],
+        "reason": "The user has a strong trend of visiting location 2340 during the morning and evening on Saturdays, as seen in the context stays. Additionally, location 2343 was visited at noon on Saturday, indicating it may also be a popular choice. The historical data shows consistent visits to 2340 and 2343 on Saturdays, making them the most probable next locations."
+    },
+    "prediction": [
+        2340,
+        2343,
+        2341,
+        2339,
+        2342
+    ],
+    "reason": "The user has a strong trend of visiting location 2340 during the morning and evening on Saturdays, as seen in the context stays. Additionally, location 2343 was visited at noon on Saturday, indicating it may also be a popular choice. The historical data shows consistent visits to 2340 and 2343 on Saturdays, making them the most probable next locations.",
+    "true": 937
+}

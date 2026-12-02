@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Wednesday', 461], ['12 PM', 'Wednesday', 462], ['2 PM', 'Wednesday', 461], ['6 PM', 'Wednesday', 3339], ['8 PM', 'Wednesday', 451], ['8 AM', 'Thursday', 2697], ['10 AM', 'Thursday', 461], ['6 PM', 'Thursday', 462], ['8 PM', 'Thursday', 461], ['8 AM', 'Friday', 2774], ['10 AM', 'Friday', 461], ['12 PM', 'Friday', 462], ['2 PM', 'Friday', 30], ['4 PM', 'Friday', 462], ['8 PM', 'Friday', 461]]\n                    <context_stays>: [['8 AM', 'Saturday', 2697], ['10 AM', 'Saturday', 461], ['2 PM', 'Saturday', 2774], ['4 PM', 'Saturday', 462]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            461,
+            462,
+            2697,
+            2774,
+            3339
+        ],
+        "reason": "Based on historical stays, the user frequently visits places 461 and 462 during the evening on weekdays. On Saturdays, the user has visited 461 and 462 earlier in the day, indicating a likelihood of returning to these locations in the evening. Additionally, places 2697 and 2774 were visited earlier on Saturday, suggesting they may also be considered. Place 3339 has been visited on Wednesday evenings, making it a potential option as well."
+    },
+    "prediction": [
+        461,
+        462,
+        2697,
+        2774,
+        3339
+    ],
+    "reason": "Based on historical stays, the user frequently visits places 461 and 462 during the evening on weekdays. On Saturdays, the user has visited 461 and 462 earlier in the day, indicating a likelihood of returning to these locations in the evening. Additionally, places 2697 and 2774 were visited earlier on Saturday, suggesting they may also be considered. Place 3339 has been visited on Wednesday evenings, making it a potential option as well.",
+    "true": 461
+}

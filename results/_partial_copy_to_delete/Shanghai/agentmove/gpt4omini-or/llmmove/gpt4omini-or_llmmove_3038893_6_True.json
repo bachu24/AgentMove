@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2768, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2146, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2146, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (2148, '\u6587\u5316\u573a\u9986:\u7f8e\u672f\u9986'), (2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2769, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2146, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (2148, '\u6587\u5316\u573a\u9986:\u7f8e\u672f\u9986'), (2495, '\u57fa\u7840\u8bbe\u65bd:\u9053\u8def\u9644\u5c5e:\u6536\u8d39\u7ad9'), (2690, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(2146, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (2769, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2152, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2146, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(2146, 0.0, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (2152, 0.4623170396669831, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (903, 3.153675327868781, None), (4659, 2.4868642697767984, None), (1531, 4.497625813590999, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (1532, 1.9126497404417346, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2148, 0.7938753636064906, '\u6587\u5316\u573a\u9986:\u7f8e\u672f\u9986'), (2149, 2.773598873097789, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2768, 1.0655580629661998, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (2769, 1.6387318419524268, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            2146,
+            2152,
+            2768,
+            2769,
+            2148,
+            1532,
+            903,
+            4659,
+            1531,
+            2149
+        ],
+        "reason": "The user has a strong long-term preference for residential areas (POI 2152) and administrative locations (POI 2146), as indicated by multiple check-ins. Recent check-ins also show a preference for administrative locations and companies (POI 2769). The nearby POIs include a mix of familiar residential areas and cultural venues (POI 2148), which align with the user's interests. The recommendation prioritizes proximity and the user's established preferences."
+    },
+    "prediction": [
+        2146,
+        2152,
+        2768,
+        2769,
+        2148,
+        1532,
+        903,
+        4659,
+        1531,
+        2149
+    ],
+    "reason": "The user has a strong long-term preference for residential areas (POI 2152) and administrative locations (POI 2146), as indicated by multiple check-ins. Recent check-ins also show a preference for administrative locations and companies (POI 2769). The nearby POIs include a mix of familiar residential areas and cultural venues (POI 2148), which align with the user's interests. The recommendation prioritizes proximity and the user's established preferences.",
+    "true": 2152
+}

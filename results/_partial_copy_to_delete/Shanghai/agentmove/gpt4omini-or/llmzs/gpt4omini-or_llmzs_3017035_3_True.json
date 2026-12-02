@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 792], ['4 PM', 'Tuesday', 791], ['8 AM', 'Wednesday', 802]]\n                    <context_stays>: [['8 AM', 'Monday', 1804], ['10 AM', 'Monday', 792], ['12 PM', 'Monday', 802], ['2 PM', 'Monday', 1804]]\n                    <target_stay>: ['6 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            792,
+            802,
+            1804,
+            791,
+            802
+        ],
+        "reason": "The user has a pattern of visiting places 792 and 802 on Tuesdays and has visited 1804 earlier on Monday. Given that the target stay is on a Monday at 6 PM, it is likely that the user will choose from these locations based on their previous activities and the time of day."
+    },
+    "prediction": [
+        792,
+        802,
+        1804,
+        791,
+        802
+    ],
+    "reason": "The user has a pattern of visiting places 792 and 802 on Tuesdays and has visited 1804 earlier on Monday. Given that the target stay is on a Monday at 6 PM, it is likely that the user will choose from these locations based on their previous activities and the time of day.",
+    "true": 792
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['9 AM', 'Wednesday', 2785], ['10 AM', 'Wednesday', 3749], ['6 PM', 'Wednesday', 3633], ['8 PM', 'Wednesday', 3750], ['8 AM', 'Thursday', 3750], ['10 AM', 'Thursday', 3749], ['8 PM', 'Thursday', 1027]]\n                    <context_stays>: [['8 AM', 'Monday', 3750], ['10 AM', 'Monday', 3751], ['12 PM', 'Monday', 3749], ['7 PM', 'Monday', 3752]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            3750,
+            3751,
+            3749,
+            3752,
+            1027
+        ],
+        "reason": "The target stay is at 8 PM on a Monday. Historical data shows that the user frequently visits location 3750 at 8 PM on Thursdays and has also visited it at 8 AM on Mondays. Context stays indicate that the user visited 3751 at 10 AM and 3749 at 12 PM on Monday, suggesting a preference for these locations during the day. Given the time and day, 3750 is the most probable choice, followed by 3751 and 3749, which are also relevant based on recent activity."
+    },
+    "prediction": [
+        3750,
+        3751,
+        3749,
+        3752,
+        1027
+    ],
+    "reason": "The target stay is at 8 PM on a Monday. Historical data shows that the user frequently visits location 3750 at 8 PM on Thursdays and has also visited it at 8 AM on Mondays. Context stays indicate that the user visited 3751 at 10 AM and 3749 at 12 PM on Monday, suggesting a preference for these locations during the day. Given the time and day, 3750 is the most probable choice, followed by 3751 and 3749, which are also relevant based on recent activity.",
+    "true": 3749
+}

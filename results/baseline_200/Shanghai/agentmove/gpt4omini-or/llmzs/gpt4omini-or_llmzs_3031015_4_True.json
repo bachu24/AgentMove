@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['7 PM', 'Tuesday', 3867], ['8 PM', 'Tuesday', 420], ['8 AM', 'Wednesday', 3081], ['3 PM', 'Wednesday', 3868], ['5 PM', 'Wednesday', 3867], ['6 PM', 'Wednesday', 1587], ['8 AM', 'Thursday', 3868], ['12 PM', 'Thursday', 3081], ['4 PM', 'Thursday', 3868], ['6 PM', 'Thursday', 3084], ['8 PM', 'Thursday', 1640], ['8 AM', 'Friday', 3869], ['10 AM', 'Friday', 1728], ['6 PM', 'Friday', 3870], ['8 PM', 'Friday', 3085]]\n                    <context_stays>: [['8 AM', 'Saturday', 1177], ['10 AM', 'Saturday', 3868], ['12 PM', 'Saturday', 3081]]\n                    <target_stay>: ['2 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3868,
+            3081,
+            1177,
+            3869,
+            3870
+        ],
+        "reason": "The user has a pattern of visiting places around 2 PM on weekdays, particularly on Wednesdays and Thursdays, where 3868 appears frequently. On Saturdays, the user has visited 3868 and 3081 around 10 AM and 12 PM, suggesting these places are likely candidates for a 2 PM visit. Additionally, 1177 was visited at 8 AM on Saturday, indicating it may also be a potential choice. The historical data supports a preference for these locations during similar times."
+    },
+    "prediction": [
+        3868,
+        3081,
+        1177,
+        3869,
+        3870
+    ],
+    "reason": "The user has a pattern of visiting places around 2 PM on weekdays, particularly on Wednesdays and Thursdays, where 3868 appears frequently. On Saturdays, the user has visited 3868 and 3081 around 10 AM and 12 PM, suggesting these places are likely candidates for a 2 PM visit. Additionally, 1177 was visited at 8 AM on Saturday, indicating it may also be a potential choice. The historical data supports a preference for these locations during similar times.",
+    "true": 3868
+}

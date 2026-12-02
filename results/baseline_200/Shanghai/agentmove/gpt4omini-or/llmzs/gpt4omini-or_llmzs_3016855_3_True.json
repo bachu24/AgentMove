@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Tuesday', 1985], ['10 AM', 'Thursday', 1985], ['12 PM', 'Thursday', 2137], ['3 PM', 'Thursday', 1982], ['6 PM', 'Thursday', 1985], ['8 PM', 'Thursday', 2137]]\n                    <context_stays>: [['11 AM', 'Saturday', 2141], ['12 PM', 'Saturday', 2142], ['6 PM', 'Saturday', 2143]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2143,
+            2142,
+            2141,
+            1985,
+            1982
+        ],
+        "reason": "The target stay is on a Saturday evening at 8 PM. The context stays show recent activity at 6 PM on Saturday, indicating a trend towards evening activities on this day. The historical stays suggest a preference for Thursday activities, but the specific time and day of the target stay align more closely with the context stays, particularly the 6 PM stay at 2143, which is likely to influence the choice for the 8 PM stay."
+    },
+    "prediction": [
+        2143,
+        2142,
+        2141,
+        1985,
+        1982
+    ],
+    "reason": "The target stay is on a Saturday evening at 8 PM. The context stays show recent activity at 6 PM on Saturday, indicating a trend towards evening activities on this day. The historical stays suggest a preference for Thursday activities, but the specific time and day of the target stay align more closely with the context stays, particularly the 6 PM stay at 2143, which is likely to influence the choice for the 8 PM stay.",
+    "true": 2144
+}

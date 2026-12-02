@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Wednesday', 161], ['6 PM', 'Wednesday', 83], ['8 PM', 'Wednesday', 2980], ['8 AM', 'Thursday', 2421], ['10 AM', 'Thursday', 1837], ['12 PM', 'Thursday', 4222], ['2 PM', 'Thursday', 1823], ['4 PM', 'Thursday', 4223], ['6 PM', 'Thursday', 161], ['8 PM', 'Thursday', 3820], ['8 AM', 'Friday', 217], ['10 AM', 'Friday', 1837], ['12 PM', 'Friday', 161], ['6 PM', 'Friday', 2980], ['8 PM', 'Friday', 3322]]\n                    <context_stays>: [['8 AM', 'Monday', 217], ['10 AM', 'Monday', 1837], ['12 PM', 'Monday', 4222], ['6 PM', 'Monday', 3275]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            3275,
+            217,
+            1837,
+            4222,
+            161
+        ],
+        "reason": "The target stay is at 8 PM on a Monday. Historical data shows that the user frequently visits location 3275 at 6 PM on Mondays, indicating a potential trend for evening activities. Additionally, locations 217, 1837, and 4222 have been visited earlier in the day on Mondays, suggesting they may also be relevant for evening visits. Location 161 has been visited on Fridays, but its presence in the historical data indicates it could still be a fallback option."
+    },
+    "prediction": [
+        3275,
+        217,
+        1837,
+        4222,
+        161
+    ],
+    "reason": "The target stay is at 8 PM on a Monday. Historical data shows that the user frequently visits location 3275 at 6 PM on Mondays, indicating a potential trend for evening activities. Additionally, locations 217, 1837, and 4222 have been visited earlier in the day on Mondays, suggesting they may also be relevant for evening visits. Location 161 has been visited on Fridays, but its presence in the historical data indicates it could still be a fallback option.",
+    "true": 2980
+}

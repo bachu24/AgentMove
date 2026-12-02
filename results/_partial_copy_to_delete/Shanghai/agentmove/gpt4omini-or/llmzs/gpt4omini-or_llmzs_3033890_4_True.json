@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 3414], ['12 PM', 'Wednesday', 896], ['2 PM', 'Wednesday', 3414], ['4 PM', 'Wednesday', 511], ['6 PM', 'Wednesday', 3119], ['8 AM', 'Thursday', 896], ['11 AM', 'Thursday', 859], ['12 PM', 'Thursday', 3414], ['5 PM', 'Thursday', 5432], ['6 PM', 'Thursday', 3119], ['8 PM', 'Thursday', 70], ['8 AM', 'Friday', 3414], ['12 PM', 'Friday', 4497], ['5 PM', 'Friday', 5041], ['8 PM', 'Friday', 3795]]\n                    <context_stays>: [['8 AM', 'Saturday', 3121], ['10 AM', 'Saturday', 70], ['12 PM', 'Saturday', 3119], ['2 PM', 'Saturday', 3500], ['4 PM', 'Saturday', 3121], ['6 PM', 'Saturday', 3140]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3121,
+            3119,
+            3500,
+            3140,
+            70
+        ],
+        "reason": "The user has a pattern of visiting certain places at specific times during the week. On Saturdays, they have visited places like 3121 and 3119 during the day. Given that the target stay is at 8 PM on Saturday, the prediction includes places they have frequented earlier in the day and those that align with their historical trends on similar days."
+    },
+    "prediction": [
+        3121,
+        3119,
+        3500,
+        3140,
+        70
+    ],
+    "reason": "The user has a pattern of visiting certain places at specific times during the week. On Saturdays, they have visited places like 3121 and 3119 during the day. Given that the target stay is at 8 PM on Saturday, the prediction includes places they have frequented earlier in the day and those that align with their historical trends on similar days.",
+    "true": 3535
+}

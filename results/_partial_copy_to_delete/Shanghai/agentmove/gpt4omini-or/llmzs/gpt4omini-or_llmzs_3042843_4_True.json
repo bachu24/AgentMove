@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 PM', 'Tuesday', 3558], ['8 AM', 'Wednesday', 3559], ['10 AM', 'Wednesday', 444], ['2 PM', 'Wednesday', 3560], ['4 PM', 'Wednesday', 444], ['8 PM', 'Wednesday', 3560], ['8 AM', 'Thursday', 3560], ['10 AM', 'Thursday', 444], ['2 PM', 'Thursday', 3560], ['4 PM', 'Thursday', 444], ['8 AM', 'Friday', 3560], ['10 AM', 'Friday', 444], ['2 PM', 'Friday', 3560], ['6 PM', 'Friday', 3559], ['8 PM', 'Friday', 444]]\n                    <context_stays>: [['8 AM', 'Saturday', 3560], ['10 AM', 'Saturday', 444], ['12 PM', 'Saturday', 3560], ['2 PM', 'Saturday', 444]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            3560,
+            444,
+            3559,
+            3558,
+            3561
+        ],
+        "reason": "The user has a strong trend of visiting place 3560 during various times on weekdays and weekends, particularly in the morning and afternoon. The context stays show continued activity at 3560, indicating a preference for this location. Place 444 is also frequently visited, especially in the morning and early afternoon. The target stay time of 6 PM on Saturday suggests a likelihood of returning to a familiar place, hence the prediction prioritizes 3560 and 444."
+    },
+    "prediction": [
+        3560,
+        444,
+        3559,
+        3558,
+        3561
+    ],
+    "reason": "The user has a strong trend of visiting place 3560 during various times on weekdays and weekends, particularly in the morning and afternoon. The context stays show continued activity at 3560, indicating a preference for this location. Place 444 is also frequently visited, especially in the morning and early afternoon. The target stay time of 6 PM on Saturday suggests a likelihood of returning to a familiar place, hence the prediction prioritizes 3560 and 444.",
+    "true": 3559
+}

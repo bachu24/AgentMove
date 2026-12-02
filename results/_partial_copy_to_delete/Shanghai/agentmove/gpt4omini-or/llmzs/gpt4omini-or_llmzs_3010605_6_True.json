@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['3 PM', 'Tuesday', 4677], ['6 PM', 'Tuesday', 1236], ['11 AM', 'Wednesday', 4677], ['2 PM', 'Wednesday', 4678], ['4 PM', 'Wednesday', 4677], ['6 PM', 'Wednesday', 1253], ['11 AM', 'Thursday', 3615], ['12 PM', 'Thursday', 4677], ['5 PM', 'Thursday', 946], ['7 PM', 'Thursday', 1236]]\n                    <context_stays>: [['8 AM', 'Tuesday', 946], ['11 AM', 'Tuesday', 4677], ['12 PM', 'Tuesday', 2353], ['2 PM', 'Tuesday', 493]]\n                    <target_stay>: ['5 PM', 'Tuesday']\n                   ",
+    "output": {
+        "prediction": [
+            4677,
+            1236,
+            946,
+            2353,
+            493
+        ],
+        "reason": "The user has a strong tendency to visit location 4677 on Tuesdays, particularly at 11 AM and 6 PM, indicating a preference for this place. Additionally, location 1236 has been visited at 6 PM on Tuesday, suggesting it may also be a candidate for the 5 PM slot. Location 946 has been visited at 8 AM on Tuesday, which could indicate a pattern of visiting this place earlier in the day. The context stays show a mix of locations, but 4677 remains the most probable due to its frequent visits."
+    },
+    "prediction": [
+        4677,
+        1236,
+        946,
+        2353,
+        493
+    ],
+    "reason": "The user has a strong tendency to visit location 4677 on Tuesdays, particularly at 11 AM and 6 PM, indicating a preference for this place. Additionally, location 1236 has been visited at 6 PM on Tuesday, suggesting it may also be a candidate for the 5 PM slot. Location 946 has been visited at 8 AM on Tuesday, which could indicate a pattern of visiting this place earlier in the day. The context stays show a mix of locations, but 4677 remains the most probable due to its frequent visits.",
+    "true": 20
+}

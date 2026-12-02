@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['12 PM', 'Wednesday', 1982], ['2 PM', 'Wednesday', 1980], ['4 PM', 'Wednesday', 1983], ['6 PM', 'Wednesday', 1984], ['8 AM', 'Thursday', 1980], ['12 PM', 'Thursday', 60], ['2 PM', 'Thursday', 1948], ['4 PM', 'Thursday', 1985], ['6 PM', 'Thursday', 1982], ['8 PM', 'Thursday', 1986], ['8 AM', 'Friday', 1980], ['12 PM', 'Friday', 699], ['2 PM', 'Friday', 1965], ['4 PM', 'Friday', 1987], ['6 PM', 'Friday', 698]]\n                    <context_stays>: [['8 AM', 'Saturday', 1977], ['10 AM', 'Saturday', 1982], ['2 PM', 'Saturday', 344], ['4 PM', 'Saturday', 1988], ['6 PM', 'Saturday', 1989]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            1989,
+            1988,
+            344,
+            1977,
+            1982
+        ],
+        "reason": "The target stay is on a Saturday evening (8 PM), which aligns with the user's historical trend of visiting places later in the day on Saturdays. The context stays indicate recent activity at 6 PM and 4 PM on Saturday, suggesting a preference for social or entertainment venues during this time. The predicted places are ranked based on their proximity to the user's recent activities and historical patterns."
+    },
+    "prediction": [
+        1989,
+        1988,
+        344,
+        1977,
+        1982
+    ],
+    "reason": "The target stay is on a Saturday evening (8 PM), which aligns with the user's historical trend of visiting places later in the day on Saturdays. The context stays indicate recent activity at 6 PM and 4 PM on Saturday, suggesting a preference for social or entertainment venues during this time. The predicted places are ranked based on their proximity to the user's recent activities and historical patterns.",
+    "true": 1990
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['4 PM', 'Wednesday', 634], ['6 PM', 'Wednesday', 1176], ['8 PM', 'Wednesday', 634], ['8 AM', 'Thursday', 5264], ['10 AM', 'Thursday', 1603], ['12 PM', 'Thursday', 685], ['4 PM', 'Thursday', 634], ['6 PM', 'Thursday', 1176], ['8 PM', 'Thursday', 634], ['9 AM', 'Friday', 685], ['10 AM', 'Friday', 1794], ['2 PM', 'Friday', 1351], ['4 PM', 'Friday', 2027], ['6 PM', 'Friday', 329], ['8 PM', 'Friday', 634]]\n                    <context_stays>: [['8 AM', 'Saturday', 2736], ['4 PM', 'Saturday', 639], ['6 PM', 'Saturday', 1034]]\n                    <target_stay>: ['8 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            634,
+            1176,
+            2736,
+            639,
+            1034
+        ],
+        "reason": "The user has a strong pattern of visiting location 634 during evening hours on weekdays, and context stays indicate activity at 2736 and 639 on Saturday. The target stay is also on Saturday evening, suggesting a likelihood of returning to familiar places or those visited recently."
+    },
+    "prediction": [
+        634,
+        1176,
+        2736,
+        639,
+        1034
+    ],
+    "reason": "The user has a strong pattern of visiting location 634 during evening hours on weekdays, and context stays indicate activity at 2736 and 639 on Saturday. The target stay is also on Saturday evening, suggesting a likelihood of returning to familiar places or those visited recently.",
+    "true": 2736
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['8 AM', 'Wednesday', 1002], ['8 AM', 'Thursday', 1002]]\n                    <context_stays>: [['8 AM', 'Friday', 1002], ['2 PM', 'Friday', 3679], ['4 PM', 'Friday', 285], ['6 PM', 'Friday', 1589]]\n                    <target_stay>: ['8 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            1002,
+            3679,
+            285,
+            1589,
+            2001
+        ],
+        "reason": "The user has a strong historical trend of staying at location 1002 in the morning on weekdays, which suggests a preference for this location. Given that the target stay is on a Friday evening, the context stays indicate that the user has already visited 1002 earlier in the day, making it a likely choice for the evening as well. Additionally, locations 3679 and 285 were visited later in the day, indicating they might also be considered for evening activities. The prediction includes a variety of places that align with the user's activity patterns and the temporal context."
+    },
+    "prediction": [
+        1002,
+        3679,
+        285,
+        1589,
+        2001
+    ],
+    "reason": "The user has a strong historical trend of staying at location 1002 in the morning on weekdays, which suggests a preference for this location. Given that the target stay is on a Friday evening, the context stays indicate that the user has already visited 1002 earlier in the day, making it a likely choice for the evening as well. Additionally, locations 3679 and 285 were visited later in the day, indicating they might also be considered for evening activities. The prediction includes a variety of places that align with the user's activity patterns and the temporal context.",
+    "true": 521
+}

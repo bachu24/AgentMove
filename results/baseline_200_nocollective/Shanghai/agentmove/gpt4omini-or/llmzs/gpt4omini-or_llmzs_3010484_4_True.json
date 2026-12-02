@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['6 PM', 'Tuesday', 2072], ['8 AM', 'Wednesday', 994], ['10 AM', 'Wednesday', 2072], ['10 AM', 'Thursday', 2073], ['12 PM', 'Thursday', 2074], ['2 PM', 'Thursday', 1947], ['4 PM', 'Thursday', 2075], ['6 PM', 'Thursday', 994], ['9 AM', 'Friday', 2076], ['12 PM', 'Friday', 2072], ['2 PM', 'Friday', 284], ['4 PM', 'Friday', 2077], ['7 PM', 'Friday', 2072], ['8 PM', 'Friday', 1506]]\n                    <context_stays>: [['10 AM', 'Saturday', 2072], ['12 PM', 'Saturday', 2078], ['2 PM', 'Saturday', 2079], ['4 PM', 'Saturday', 2080]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            2072,
+            2078,
+            2079,
+            2080,
+            994
+        ],
+        "reason": "The user has a strong historical preference for staying at location 2072 during the evening on weekdays, and it appears again at 10 AM on Saturday. The context stays indicate activity at 12 PM, 2 PM, and 4 PM on Saturday, suggesting a trend towards location 2078, 2079, and 2080. Given the time of the target stay (6 PM on Saturday), location 2072 is the most probable choice, followed by the other locations that have been visited earlier in the day."
+    },
+    "prediction": [
+        2072,
+        2078,
+        2079,
+        2080,
+        994
+    ],
+    "reason": "The user has a strong historical preference for staying at location 2072 during the evening on weekdays, and it appears again at 10 AM on Saturday. The context stays indicate activity at 12 PM, 2 PM, and 4 PM on Saturday, suggesting a trend towards location 2078, 2079, and 2080. Given the time of the target stay (6 PM on Saturday), location 2072 is the most probable choice, followed by the other locations that have been visited earlier in the day.",
+    "true": 817
+}

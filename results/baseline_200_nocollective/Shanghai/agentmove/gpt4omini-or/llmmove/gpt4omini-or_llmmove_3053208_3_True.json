@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(4600, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4600, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4600, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (523, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4602, '\u65c5\u6e38\u666f\u70b9:\u516c\u56ed'), (4600, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (2247, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<recent check-ins> [Format: (POIID, Category)]: [(4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4600, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4601, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(2648, 4.746714278138157, '\u5730\u540d\u5730\u5740:\u884c\u653f\u5730\u540d'), (2316, 4.88126821296775, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4328, 4.874658003553109, None), (4928, 4.681776458117071, None), (3013, 3.6657096065831696, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3011, 4.160545231860415, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (4383, 3.2617314789466505, None), (4382, 4.65332628669633, None), (362, 1.705191566740172, None), (371, 2.2220615075176937, None), (4539, 4.877388157013614, None), (4642, 2.9190114849520112, None), (4643, 3.707635746461219, None), (4641, 3.9351105172910277, None), (4807, 4.03741149032667, None), (3452, 4.86586344905188, None), (4137, 4.456984787089439, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4138, 4.690142536520089, '\u623f\u4ea7\u5c0f\u533a:\u4ea7\u4e1a\u56ed\u533a'), (2650, 4.928944301823682, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (3012, 4.620704354738154, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4600, 0.4653749064850537, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (4601, 0.0, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (4602, 1.4905212431918935, '\u65c5\u6e38\u666f\u70b9:\u516c\u56ed')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            4601,
+            4600,
+            3012,
+            3013,
+            4137,
+            4138,
+            2650,
+            4602,
+            2316,
+            2648
+        ],
+        "reason": "The user has a strong preference for company-related POIs (4601, 4600) based on long-term check-ins and recent check-ins. The nearby company POIs (3012, 3013, 4137, 4138, 2650) are also relevant due to their proximity and category alignment. Additionally, the user has shown interest in parks (4602) and administrative locations (2648), making them suitable options as well."
+    },
+    "prediction": [
+        4601,
+        4600,
+        3012,
+        3013,
+        4137,
+        4138,
+        2650,
+        4602,
+        2316,
+        2648
+    ],
+    "reason": "The user has a strong preference for company-related POIs (4601, 4600) based on long-term check-ins and recent check-ins. The nearby company POIs (3012, 3013, 4137, 4138, 2650) are also relevant due to their proximity and category alignment. Additionally, the user has shown interest in parks (4602) and administrative locations (2648), making them suitable options as well.",
+    "true": 523
+}

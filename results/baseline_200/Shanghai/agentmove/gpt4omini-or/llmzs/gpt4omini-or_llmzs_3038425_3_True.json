@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['4 PM', 'Tuesday', 2820], ['6 PM', 'Tuesday', 2222], ['8 PM', 'Tuesday', 493], ['8 AM', 'Wednesday', 1056]]\n                    <context_stays>: [['8 AM', 'Friday', 953], ['11 AM', 'Friday', 2820], ['12 PM', 'Friday', 1600], ['2 PM', 'Friday', 274]]\n                    <target_stay>: ['4 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2820,
+            1600,
+            953,
+            274,
+            2222
+        ],
+        "reason": "The user has a strong historical tendency to visit location 2820 at 4 PM on Tuesdays, and it was also visited at 11 AM on the same day in the context stays. The time of the target stay (4 PM) aligns with their historical pattern, suggesting a preference for this location. Additionally, location 1600 was visited at 12 PM on Friday, indicating potential interest in this area during the same day. Other locations like 953 and 274 were visited earlier on Friday, making them plausible options as well."
+    },
+    "prediction": [
+        2820,
+        1600,
+        953,
+        274,
+        2222
+    ],
+    "reason": "The user has a strong historical tendency to visit location 2820 at 4 PM on Tuesdays, and it was also visited at 11 AM on the same day in the context stays. The time of the target stay (4 PM) aligns with their historical pattern, suggesting a preference for this location. Additionally, location 1600 was visited at 12 PM on Friday, indicating potential interest in this area during the same day. Other locations like 953 and 274 were visited earlier on Friday, making them plausible options as well.",
+    "true": 1056
+}

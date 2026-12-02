@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['5 PM', 'Wednesday', 1860], ['8 PM', 'Wednesday', 986], ['8 AM', 'Thursday', 986], ['10 AM', 'Thursday', 1861], ['12 PM', 'Thursday', 296], ['2 PM', 'Thursday', 1862], ['4 PM', 'Thursday', 1566], ['6 PM', 'Thursday', 1863], ['8 AM', 'Friday', 986], ['10 AM', 'Friday', 1856], ['12 PM', 'Friday', 1864], ['2 PM', 'Friday', 1099], ['4 PM', 'Friday', 1865], ['6 PM', 'Friday', 1866], ['8 PM', 'Friday', 986]]\n                    <context_stays>: [['8 AM', 'Saturday', 1867], ['10 AM', 'Saturday', 1868], ['12 PM', 'Saturday', 1099], ['4 PM', 'Saturday', 1868]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            1868,
+            1099,
+            1867,
+            1866,
+            1865
+        ],
+        "reason": "The user has a pattern of visiting places at specific times during the week. On Saturdays, they have been active at 8 AM, 10 AM, and 12 PM, with a notable visit to place ID 1868 at 10 AM and 4 PM. Given the target stay is at 6 PM on Saturday, it is likely they will continue their trend by visiting a place they have frequented earlier in the day or a similar venue. Place ID 1868 is a strong candidate due to its recent visits, followed by 1099, which was visited at noon. The other IDs are included based on their proximity to the user's historical patterns."
+    },
+    "prediction": [
+        1868,
+        1099,
+        1867,
+        1866,
+        1865
+    ],
+    "reason": "The user has a pattern of visiting places at specific times during the week. On Saturdays, they have been active at 8 AM, 10 AM, and 12 PM, with a notable visit to place ID 1868 at 10 AM and 4 PM. Given the target stay is at 6 PM on Saturday, it is likely they will continue their trend by visiting a place they have frequented earlier in the day or a similar venue. Place ID 1868 is a strong candidate due to its recent visits, followed by 1099, which was visited at noon. The other IDs are included based on their proximity to the user's historical patterns.",
+    "true": 1396
+}

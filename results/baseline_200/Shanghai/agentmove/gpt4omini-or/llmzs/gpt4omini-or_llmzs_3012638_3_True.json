@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['2 PM', 'Tuesday', 4137], ['6 PM', 'Tuesday', 1428], ['8 PM', 'Tuesday', 2648], ['8 AM', 'Wednesday', 2648], ['10 AM', 'Wednesday', 4137], ['12 PM', 'Wednesday', 4138], ['2 PM', 'Wednesday', 4137], ['6 PM', 'Wednesday', 4139], ['8 AM', 'Thursday', 1428], ['10 AM', 'Thursday', 4137], ['6 PM', 'Thursday', 1428], ['8 PM', 'Thursday', 4137]]\n                    <context_stays>: [['8 AM', 'Friday', 1899], ['10 AM', 'Friday', 4137], ['12 PM', 'Friday', 2650], ['2 PM', 'Friday', 4137]]\n                    <target_stay>: ['6 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            4137,
+            1428,
+            2650,
+            4138,
+            4139
+        ],
+        "reason": "The user has a strong trend of visiting location 4137 at 10 AM and 2 PM on Fridays, and it has been visited multiple times on Wednesdays and Thursdays at similar times. Location 1428 has also been visited frequently on Tuesdays and Thursdays at 6 PM, making it a likely candidate. Location 2650 was visited at 12 PM on Friday, indicating potential interest. The other locations (4138 and 4139) have been visited on Wednesdays and Thursdays, suggesting they may also be relevant."
+    },
+    "prediction": [
+        4137,
+        1428,
+        2650,
+        4138,
+        4139
+    ],
+    "reason": "The user has a strong trend of visiting location 4137 at 10 AM and 2 PM on Fridays, and it has been visited multiple times on Wednesdays and Thursdays at similar times. Location 1428 has also been visited frequently on Tuesdays and Thursdays at 6 PM, making it a likely candidate. Location 2650 was visited at 12 PM on Friday, indicating potential interest. The other locations (4138 and 4139) have been visited on Wednesdays and Thursdays, suggesting they may also be relevant.",
+    "true": 370
+}

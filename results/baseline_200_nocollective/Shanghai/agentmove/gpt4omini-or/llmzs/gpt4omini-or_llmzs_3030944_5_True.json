@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['11 AM', 'Tuesday', 5473], ['8 AM', 'Wednesday', 4833], ['10 AM', 'Wednesday', 5473], ['6 PM', 'Wednesday', 4833], ['8 AM', 'Thursday', 4833], ['10 AM', 'Thursday', 586], ['12 PM', 'Thursday', 3443], ['2 PM', 'Thursday', 5473], ['6 PM', 'Thursday', 4833]]\n                    <context_stays>: [['9 AM', 'Monday', 359], ['12 PM', 'Monday', 2513], ['2 PM', 'Monday', 5473]]\n                    <target_stay>: ['6 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            5473,
+            4833,
+            2513,
+            359,
+            586
+        ],
+        "reason": "The user has a strong trend of visiting location 5473 during the late afternoon and evening on weekdays, particularly on Mondays. Historical data shows visits at 2 PM on Monday and 6 PM on Thursday, indicating a preference for this location. Location 4833 is also frequently visited on Thursdays and Wednesdays, suggesting it may be a secondary option. Context stays show a visit to 2513 at noon, which could indicate interest in this location as well. The other locations, 359 and 586, are less frequent but still possible based on the user's overall activity patterns."
+    },
+    "prediction": [
+        5473,
+        4833,
+        2513,
+        359,
+        586
+    ],
+    "reason": "The user has a strong trend of visiting location 5473 during the late afternoon and evening on weekdays, particularly on Mondays. Historical data shows visits at 2 PM on Monday and 6 PM on Thursday, indicating a preference for this location. Location 4833 is also frequently visited on Thursdays and Wednesdays, suggesting it may be a secondary option. Context stays show a visit to 2513 at noon, which could indicate interest in this location as well. The other locations, 359 and 586, are less frequent but still possible based on the user's overall activity patterns.",
+    "true": 4833
+}

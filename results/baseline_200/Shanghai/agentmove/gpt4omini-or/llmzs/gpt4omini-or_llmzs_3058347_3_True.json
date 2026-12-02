@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['10 AM', 'Wednesday', 1620], ['12 PM', 'Wednesday', 143], ['6 PM', 'Wednesday', 1621], ['8 AM', 'Thursday', 1622], ['1 PM', 'Thursday', 1623], ['2 PM', 'Thursday', 1624], ['4 PM', 'Thursday', 1625], ['11 AM', 'Friday', 1626], ['12 PM', 'Friday', 1298], ['2 PM', 'Friday', 1627], ['6 PM', 'Friday', 1621]]\n                    <context_stays>: [['11 AM', 'Sunday', 124], ['12 PM', 'Sunday', 1627], ['4 PM', 'Sunday', 1628]]\n                    <target_stay>: ['6 PM', 'Sunday']\n                   ",
+    "output": {
+        "prediction": [
+            1627,
+            1628,
+            124,
+            1621,
+            1626
+        ],
+        "reason": "The user has a pattern of visiting places at similar times on Sundays, with a notable recent visit to 1627 at 12 PM and 1628 at 4 PM. The target time of 6 PM suggests a continuation of evening activities, making 1627 and 1628 strong candidates. Additionally, historical stays indicate a preference for 1621 and 1626 on Fridays, which may influence choices on Sundays."
+    },
+    "prediction": [
+        1627,
+        1628,
+        124,
+        1621,
+        1626
+    ],
+    "reason": "The user has a pattern of visiting places at similar times on Sundays, with a notable recent visit to 1627 at 12 PM and 1628 at 4 PM. The target time of 6 PM suggests a continuation of evening activities, making 1627 and 1628 strong candidates. Additionally, historical stays indicate a preference for 1621 and 1626 on Fridays, which may influence choices on Sundays.",
+    "true": 1621
+}

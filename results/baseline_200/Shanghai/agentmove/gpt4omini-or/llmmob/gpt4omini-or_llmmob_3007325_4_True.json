@@ -1,0 +1,22 @@
+{
+    "input": "\n    Your task is to predict a user's next location based on his/her activity pattern.\n    You will be provided with <history> which is a list containing this user's historical stays, then <context> which provide contextual information \n    about where and when this user has been to recently. Stays in both <history> and <context> are in chronological order.\n    Each stay takes on such form as (start_time, day_of_week, duration, place_id). The detailed explanation of each element is as follows:\n    start_time: the start time of the stay in 12h clock format.\n    day_of_week: indicating the day of the week.\n    duration: an integer indicating the duration (in minute) of each stay. Note that this will be None in the <target_stay> introduced later.\n    place_id: an integer representing the unique place ID, which indicates where the stay is.\n\n    Then you need to do next location prediction on <target_stay> which is the prediction target with unknown place ID denoted as <next_place_id> and \n    unknown duration denoted as None, while temporal information is provided.      \n\n    Please infer what the <next_place_id> might be (please output the 10 most likely places which are ranked in descending order in terms of probability), considering the following aspects:\n    1. the activity pattern of this user that you learned from <history>, e.g., repeated visits to certain places during certain times;\n    2. the context stays in <context>, which provide more recent activities of this user; \n    3. the temporal information (i.e., start_time and day_of_week) of target stay, which is important because people's activity varies during different time (e.g., nighttime versus daytime)\n    and on different days (e.g., weekday versus weekend).\n\n    Please organize your answer in a JSON object containing following keys:\n    \"prediction\" (the ID of the five most probable places in descending order of probability) and \"reason\" (a concise explanation that supports your prediction). Do not include line breaks in your output.\n\n    The data are as follows:\n    <historical>: [['4 PM', 'Tuesday', 3018], ['6 PM', 'Tuesday', 2708], ['8 AM', 'Wednesday', 3018], ['4 PM', 'Wednesday', 515], ['6 PM', 'Wednesday', 3018], ['8 AM', 'Thursday', 613], ['10 AM', 'Thursday', 3018], ['2 PM', 'Thursday', 1009], ['4 PM', 'Thursday', 3018], ['6 PM', 'Thursday', 2985], ['8 AM', 'Friday', 613], ['10 AM', 'Friday', 1926], ['12 PM', 'Friday', 3018], ['6 PM', 'Friday', 624], ['8 PM', 'Friday', 2985]]\n    <context>: [['8 AM', 'Saturday', 1586], ['10 AM', 'Saturday', 544], ['12 PM', 'Saturday', 375], ['4 PM', 'Saturday', 2478], ['6 PM', 'Saturday', 287]]\n    <target_stay>: ['8 PM', 'Saturday']\n    ",
+    "output": {
+        "prediction": [
+            3018,
+            2985,
+            2708,
+            375,
+            287
+        ],
+        "reason": "The user has a strong pattern of visiting place ID 3018 during weekday evenings and has also visited it on Saturday afternoons. Place ID 2985 is frequently visited on Friday evenings, suggesting a preference for social or leisure activities during that time. The context shows recent visits to places at 8 AM and 10 AM on Saturday, but the target stay is at 8 PM, indicating a shift towards evening activities. The other places (2708, 375, 287) are less frequent but still relevant based on recent context and historical patterns."
+    },
+    "prediction": [
+        3018,
+        2985,
+        2708,
+        375,
+        287
+    ],
+    "reason": "The user has a strong pattern of visiting place ID 3018 during weekday evenings and has also visited it on Saturday afternoons. Place ID 2985 is frequently visited on Friday evenings, suggesting a preference for social or leisure activities during that time. The context shows recent visits to places at 8 AM and 10 AM on Saturday, but the target stay is at 8 PM, indicating a shift towards evening activities. The other places (2708, 375, 287) are less frequent but still relevant based on recent context and historical patterns.",
+    "true": 852
+}

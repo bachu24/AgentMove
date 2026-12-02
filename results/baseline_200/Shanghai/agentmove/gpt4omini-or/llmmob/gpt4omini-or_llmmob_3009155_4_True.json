@@ -1,0 +1,22 @@
+{
+    "input": "\n    Your task is to predict a user's next location based on his/her activity pattern.\n    You will be provided with <history> which is a list containing this user's historical stays, then <context> which provide contextual information \n    about where and when this user has been to recently. Stays in both <history> and <context> are in chronological order.\n    Each stay takes on such form as (start_time, day_of_week, duration, place_id). The detailed explanation of each element is as follows:\n    start_time: the start time of the stay in 12h clock format.\n    day_of_week: indicating the day of the week.\n    duration: an integer indicating the duration (in minute) of each stay. Note that this will be None in the <target_stay> introduced later.\n    place_id: an integer representing the unique place ID, which indicates where the stay is.\n\n    Then you need to do next location prediction on <target_stay> which is the prediction target with unknown place ID denoted as <next_place_id> and \n    unknown duration denoted as None, while temporal information is provided.      \n\n    Please infer what the <next_place_id> might be (please output the 10 most likely places which are ranked in descending order in terms of probability), considering the following aspects:\n    1. the activity pattern of this user that you learned from <history>, e.g., repeated visits to certain places during certain times;\n    2. the context stays in <context>, which provide more recent activities of this user; \n    3. the temporal information (i.e., start_time and day_of_week) of target stay, which is important because people's activity varies during different time (e.g., nighttime versus daytime)\n    and on different days (e.g., weekday versus weekend).\n\n    Please organize your answer in a JSON object containing following keys:\n    \"prediction\" (the ID of the five most probable places in descending order of probability) and \"reason\" (a concise explanation that supports your prediction). Do not include line breaks in your output.\n\n    The data are as follows:\n    <historical>: [['10 AM', 'Wednesday', 461], ['12 PM', 'Wednesday', 462], ['2 PM', 'Wednesday', 461], ['6 PM', 'Wednesday', 3339], ['8 PM', 'Wednesday', 451], ['8 AM', 'Thursday', 2697], ['10 AM', 'Thursday', 461], ['6 PM', 'Thursday', 462], ['8 PM', 'Thursday', 461], ['8 AM', 'Friday', 2774], ['10 AM', 'Friday', 461], ['12 PM', 'Friday', 462], ['2 PM', 'Friday', 30], ['4 PM', 'Friday', 462], ['8 PM', 'Friday', 461]]\n    <context>: [['8 AM', 'Saturday', 2697], ['10 AM', 'Saturday', 461], ['2 PM', 'Saturday', 2774], ['4 PM', 'Saturday', 462]]\n    <target_stay>: ['6 PM', 'Saturday']\n    ",
+    "output": {
+        "prediction": [
+            461,
+            462,
+            2774,
+            3339,
+            451
+        ],
+        "reason": "The user has a strong pattern of visiting place 461 at 10 AM and 2 PM on Wednesdays and Fridays, and also at 10 AM on Saturdays. Place 462 is frequently visited around lunchtime on weekdays and has recent context visits at 4 PM on Saturday. The user has also visited place 2774 at 2 PM on Saturday. Given that the target stay is at 6 PM on Saturday, places 461 and 462 are likely candidates due to their historical significance and recent context. Place 3339 is visited at 6 PM on Wednesdays, suggesting a potential evening activity. Place 451 is visited at 8 PM on Wednesdays and Fridays, indicating it might be a popular evening spot. Thus, these places are ranked based on the user's historical and contextual patterns."
+    },
+    "prediction": [
+        461,
+        462,
+        2774,
+        3339,
+        451
+    ],
+    "reason": "The user has a strong pattern of visiting place 461 at 10 AM and 2 PM on Wednesdays and Fridays, and also at 10 AM on Saturdays. Place 462 is frequently visited around lunchtime on weekdays and has recent context visits at 4 PM on Saturday. The user has also visited place 2774 at 2 PM on Saturday. Given that the target stay is at 6 PM on Saturday, places 461 and 462 are likely candidates due to their historical significance and recent context. Place 3339 is visited at 6 PM on Wednesdays, suggesting a potential evening activity. Place 451 is visited at 8 PM on Wednesdays and Fridays, indicating it might be a popular evening spot. Thus, these places are ranked based on the user's historical and contextual patterns.",
+    "true": 461
+}

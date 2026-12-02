@@ -1,0 +1,22 @@
+{
+    "input": "\n    Your task is to predict a user's next location based on his/her activity pattern.\n    You will be provided with <history> which is a list containing this user's historical stays, then <context> which provide contextual information \n    about where and when this user has been to recently. Stays in both <history> and <context> are in chronological order.\n    Each stay takes on such form as (start_time, day_of_week, duration, place_id). The detailed explanation of each element is as follows:\n    start_time: the start time of the stay in 12h clock format.\n    day_of_week: indicating the day of the week.\n    duration: an integer indicating the duration (in minute) of each stay. Note that this will be None in the <target_stay> introduced later.\n    place_id: an integer representing the unique place ID, which indicates where the stay is.\n\n    Then you need to do next location prediction on <target_stay> which is the prediction target with unknown place ID denoted as <next_place_id> and \n    unknown duration denoted as None, while temporal information is provided.      \n\n    Please infer what the <next_place_id> might be (please output the 10 most likely places which are ranked in descending order in terms of probability), considering the following aspects:\n    1. the activity pattern of this user that you learned from <history>, e.g., repeated visits to certain places during certain times;\n    2. the context stays in <context>, which provide more recent activities of this user; \n    3. the temporal information (i.e., start_time and day_of_week) of target stay, which is important because people's activity varies during different time (e.g., nighttime versus daytime)\n    and on different days (e.g., weekday versus weekend).\n\n    Please organize your answer in a JSON object containing following keys:\n    \"prediction\" (the ID of the five most probable places in descending order of probability) and \"reason\" (a concise explanation that supports your prediction). Do not include line breaks in your output.\n\n    The data are as follows:\n    <historical>: [['2 PM', 'Tuesday', 4352], ['4 PM', 'Tuesday', 1642], ['6 PM', 'Tuesday', 1377], ['8 AM', 'Wednesday', 4352], ['12 PM', 'Wednesday', 1468], ['2 PM', 'Wednesday', 4352], ['6 PM', 'Wednesday', 1377], ['8 AM', 'Thursday', 4352], ['8 PM', 'Thursday', 1377], ['8 AM', 'Friday', 4352], ['2 PM', 'Friday', 754], ['4 PM', 'Friday', 4352], ['6 PM', 'Friday', 1377]]\n    <context>: [['8 AM', 'Saturday', 952], ['12 PM', 'Saturday', 526], ['2 PM', 'Saturday', 1526]]\n    <target_stay>: ['4 PM', 'Saturday']\n    ",
+    "output": {
+        "prediction": [
+            4352,
+            1377,
+            1642,
+            526,
+            1526
+        ],
+        "reason": "The user has a strong pattern of visiting place ID 4352 frequently on Tuesdays, Wednesdays, and Fridays around similar times (2 PM, 4 PM, and 6 PM). The context shows recent visits on Saturday at 8 AM, 12 PM, and 2 PM, indicating that the user is active on Saturdays as well. The target stay is at 4 PM on Saturday, which aligns with the user's previous activity patterns. Place ID 1377 is also a common location visited in the evenings, making it a likely candidate. Other places like 1642, 526, and 1526 are included based on their recent context visits and potential relevance to the user's routine."
+    },
+    "prediction": [
+        4352,
+        1377,
+        1642,
+        526,
+        1526
+    ],
+    "reason": "The user has a strong pattern of visiting place ID 4352 frequently on Tuesdays, Wednesdays, and Fridays around similar times (2 PM, 4 PM, and 6 PM). The context shows recent visits on Saturday at 8 AM, 12 PM, and 2 PM, indicating that the user is active on Saturdays as well. The target stay is at 4 PM on Saturday, which aligns with the user's previous activity patterns. Place ID 1377 is also a common location visited in the evenings, making it a likely candidate. Other places like 1642, 526, and 1526 are included based on their recent context visits and potential relevance to the user's routine.",
+    "true": 1377
+}

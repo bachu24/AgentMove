@@ -1,0 +1,22 @@
+{
+    "input": "\n    Your task is to predict a user's next location based on his/her activity pattern.\n    You will be provided with <history> which is a list containing this user's historical stays, then <context> which provide contextual information \n    about where and when this user has been to recently. Stays in both <history> and <context> are in chronological order.\n    Each stay takes on such form as (start_time, day_of_week, duration, place_id). The detailed explanation of each element is as follows:\n    start_time: the start time of the stay in 12h clock format.\n    day_of_week: indicating the day of the week.\n    duration: an integer indicating the duration (in minute) of each stay. Note that this will be None in the <target_stay> introduced later.\n    place_id: an integer representing the unique place ID, which indicates where the stay is.\n\n    Then you need to do next location prediction on <target_stay> which is the prediction target with unknown place ID denoted as <next_place_id> and \n    unknown duration denoted as None, while temporal information is provided.      \n\n    Please infer what the <next_place_id> might be (please output the 10 most likely places which are ranked in descending order in terms of probability), considering the following aspects:\n    1. the activity pattern of this user that you learned from <history>, e.g., repeated visits to certain places during certain times;\n    2. the context stays in <context>, which provide more recent activities of this user; \n    3. the temporal information (i.e., start_time and day_of_week) of target stay, which is important because people's activity varies during different time (e.g., nighttime versus daytime)\n    and on different days (e.g., weekday versus weekend).\n\n    Please organize your answer in a JSON object containing following keys:\n    \"prediction\" (the ID of the five most probable places in descending order of probability) and \"reason\" (a concise explanation that supports your prediction). Do not include line breaks in your output.\n\n    The data are as follows:\n    <historical>: [['2 PM', 'Tuesday', 3207], ['4 PM', 'Tuesday', 5175], ['8 AM', 'Thursday', 5176], ['5 PM', 'Thursday', 1218], ['6 PM', 'Thursday', 1223], ['9 AM', 'Friday', 76], ['10 AM', 'Friday', 5177], ['12 PM', 'Friday', 73], ['2 PM', 'Friday', 253], ['4 PM', 'Friday', 4407]]\n    <context>: [['9 AM', 'Saturday', 2630], ['2 PM', 'Saturday', 3796], ['4 PM', 'Saturday', 5178], ['6 PM', 'Saturday', 900]]\n    <target_stay>: ['8 PM', 'Saturday']\n    ",
+    "output": {
+        "prediction": [
+            5178,
+            900,
+            2630,
+            3796,
+            5176
+        ],
+        "reason": "The user has a pattern of visiting places in the afternoon and evening on Saturdays, as seen in the context data. The most recent stays at 2 PM and 4 PM on Saturday suggest a preference for social or recreational activities during this time. The target stay at 8 PM on Saturday aligns with typical evening activities, making places visited earlier in the day likely candidates. Place ID 5178 was visited at 4 PM on Saturday, making it the most probable next location. Additionally, the user has previously visited place ID 5176 on Thursday mornings, indicating a potential interest in this location as well."
+    },
+    "prediction": [
+        5178,
+        900,
+        2630,
+        3796,
+        5176
+    ],
+    "reason": "The user has a pattern of visiting places in the afternoon and evening on Saturdays, as seen in the context data. The most recent stays at 2 PM and 4 PM on Saturday suggest a preference for social or recreational activities during this time. The target stay at 8 PM on Saturday aligns with typical evening activities, making places visited earlier in the day likely candidates. Place ID 5178 was visited at 4 PM on Saturday, making it the most probable next location. Additionally, the user has previously visited place ID 5176 on Thursday mornings, indicating a potential interest in this location as well.",
+    "true": 248
+}

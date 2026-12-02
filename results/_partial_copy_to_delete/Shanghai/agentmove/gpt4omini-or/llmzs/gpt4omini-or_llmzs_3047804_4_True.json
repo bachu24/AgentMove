@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['12 PM', 'Wednesday', 1594], ['2 PM', 'Wednesday', 5038], ['6 PM', 'Wednesday', 986], ['8 PM', 'Wednesday', 977], ['8 AM', 'Thursday', 977], ['10 AM', 'Thursday', 3705], ['12 PM', 'Thursday', 1328], ['2 PM', 'Thursday', 5038], ['6 PM', 'Thursday', 977], ['8 AM', 'Friday', 977], ['10 AM', 'Friday', 5038], ['12 PM', 'Friday', 1594], ['4 PM', 'Friday', 1779], ['6 PM', 'Friday', 1465], ['8 PM', 'Friday', 1858]]\n                    <context_stays>: [['8 AM', 'Saturday', 977], ['2 PM', 'Saturday', 986], ['4 PM', 'Saturday', 977]]\n                    <target_stay>: ['6 PM', 'Saturday']\n                   ",
+    "output": {
+        "prediction": [
+            977,
+            986,
+            1594,
+            5038,
+            1328
+        ],
+        "reason": "The user has a strong pattern of visiting location 977 during the morning and evening on weekdays, and it appears again in the context stays on Saturday. Location 986 is also visited in the afternoon on Saturday. The target stay is on Saturday at 6 PM, which aligns with the user's historical preference for evening visits, particularly to location 977."
+    },
+    "prediction": [
+        977,
+        986,
+        1594,
+        5038,
+        1328
+    ],
+    "reason": "The user has a strong pattern of visiting location 977 during the morning and evening on weekdays, and it appears again in the context stays on Saturday. Location 986 is also visited in the afternoon on Saturday. The target stay is on Saturday at 6 PM, which aligns with the user's historical preference for evening visits, particularly to location 977.",
+    "true": 986
+}

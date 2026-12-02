@@ -1,0 +1,22 @@
+{
+    "input": "\n    Your task is to predict a user's next location based on his/her activity pattern.\n    You will be provided with <history> which is a list containing this user's historical stays, then <context> which provide contextual information \n    about where and when this user has been to recently. Stays in both <history> and <context> are in chronological order.\n    Each stay takes on such form as (start_time, day_of_week, duration, place_id). The detailed explanation of each element is as follows:\n    start_time: the start time of the stay in 12h clock format.\n    day_of_week: indicating the day of the week.\n    duration: an integer indicating the duration (in minute) of each stay. Note that this will be None in the <target_stay> introduced later.\n    place_id: an integer representing the unique place ID, which indicates where the stay is.\n\n    Then you need to do next location prediction on <target_stay> which is the prediction target with unknown place ID denoted as <next_place_id> and \n    unknown duration denoted as None, while temporal information is provided.      \n\n    Please infer what the <next_place_id> might be (please output the 10 most likely places which are ranked in descending order in terms of probability), considering the following aspects:\n    1. the activity pattern of this user that you learned from <history>, e.g., repeated visits to certain places during certain times;\n    2. the context stays in <context>, which provide more recent activities of this user; \n    3. the temporal information (i.e., start_time and day_of_week) of target stay, which is important because people's activity varies during different time (e.g., nighttime versus daytime)\n    and on different days (e.g., weekday versus weekend).\n\n    Please organize your answer in a JSON object containing following keys:\n    \"prediction\" (the ID of the five most probable places in descending order of probability) and \"reason\" (a concise explanation that supports your prediction). Do not include line breaks in your output.\n\n    The data are as follows:\n    <historical>: [['2 PM', 'Tuesday', 719], ['6 PM', 'Tuesday', 512], ['8 AM', 'Wednesday', 512], ['12 PM', 'Wednesday', 716], ['2 PM', 'Wednesday', 512], ['4 PM', 'Wednesday', 464], ['6 PM', 'Wednesday', 719], ['8 AM', 'Thursday', 512], ['10 AM', 'Thursday', 719], ['4 PM', 'Thursday', 512], ['8 AM', 'Friday', 512], ['12 PM', 'Friday', 1703], ['2 PM', 'Friday', 512]]\n    <context>: [['8 AM', 'Saturday', 1702], ['10 AM', 'Saturday', 512], ['12 PM', 'Saturday', 1702], ['4 PM', 'Saturday', 512], ['6 PM', 'Saturday', 2007]]\n    <target_stay>: ['8 PM', 'Saturday']\n    ",
+    "output": {
+        "prediction": [
+            2007,
+            512,
+            1702,
+            719,
+            512
+        ],
+        "reason": "The user has a pattern of visiting places during the evening on Saturdays, as seen in the context where they stayed until 8 PM. The most recent context indicates a stay at place ID 2007 at 6 PM, suggesting it could be a popular evening spot. Additionally, place ID 512 has been visited multiple times during the week, indicating it might also be a likely choice. The user has shown a preference for longer stays on Saturdays, which aligns with the context of their recent activities."
+    },
+    "prediction": [
+        2007,
+        512,
+        1702,
+        719,
+        512
+    ],
+    "reason": "The user has a pattern of visiting places during the evening on Saturdays, as seen in the context where they stayed until 8 PM. The most recent context indicates a stay at place ID 2007 at 6 PM, suggesting it could be a popular evening spot. Additionally, place ID 512 has been visited multiple times during the week, indicating it might also be a likely choice. The user has shown a preference for longer stays on Saturdays, which aligns with the context of their recent activities.",
+    "true": 719
+}

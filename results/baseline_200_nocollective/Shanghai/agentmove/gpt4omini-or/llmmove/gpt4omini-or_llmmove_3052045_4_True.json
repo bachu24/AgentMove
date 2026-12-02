@@ -1,0 +1,32 @@
+{
+    "input": "<long-term check-ins> [Format: (POIID, Category)]: [(2329, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1279, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5524, '\u7f8e\u98df:\u5176\u5b83\u7f8e\u98df'), (1279, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (2329, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1279, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5524, '\u7f8e\u98df:\u5176\u5b83\u7f8e\u98df'), (5525, '\u5730\u540d\u5730\u5740:\u81ea\u7136\u5730\u540d:\u6cb3\u6d41'), (1279, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5524, '\u7f8e\u98df:\u5176\u5b83\u7f8e\u98df'), (2329, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1279, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5524, '\u7f8e\u98df:\u5176\u5b83\u7f8e\u98df'), (3316, '\u533b\u7597\u4fdd\u5065:\u533b\u7597\u4fdd\u5065\u9644\u5c5e:\u95e8\u8bca\u90e8'), (2329, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a')]\n<recent check-ins> [Format: (POIID, Category)]: [(2329, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (982, '\u8d2d\u7269:\u70df\u9152\u4e13\u5356'), (1234, '\u623f\u4ea7\u5c0f\u533a:\u5546\u52a1\u697c\u5b87')]\n<candidate set> [Format: (POIID, Distance, Category)]: [(593, 0.6287843454815892, '\u7f8e\u98df:\u5c0f\u5403\u5feb\u9910'), (2329, 1.3945904719415345, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a'), (1847, 4.372065855738304, '\u623f\u4ea7\u5c0f\u533a:\u5546\u52a1\u697c\u5b87'), (3313, 1.0877293234222127, '\u9152\u5e97\u5bbe\u9986:\u65c5\u9986\u62db\u5f85\u6240'), (600, 1.891783196139716, None), (3315, 1.3323132754676128, '\u673a\u6784\u56e2\u4f53:\u5176\u5b83\u673a\u6784\u56e2\u4f53'), (1280, 4.628416939418835, None), (595, 2.8623718719951694, None), (597, 2.693093452896134, None), (2209, 2.803818367466865, None), (5317, 0.3236531160951729, None), (1277, 4.347017228006112, None), (602, 4.301588907278001, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (982, 2.287317549482754, '\u8d2d\u7269:\u70df\u9152\u4e13\u5356'), (2208, 1.9244197747465628, None), (2165, 0.8429010394258497, None), (1226, 1.009616359635157, None), (2698, 4.266777568118674, '\u673a\u6784\u56e2\u4f53:\u79d1\u7814\u673a\u6784'), (1281, 3.762399132790882, None), (3819, 1.2570301435926454, None), (1286, 2.4761086888867676, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (1274, 4.306293680652324, None), (2164, 1.170237854159681, '\u6559\u80b2\u5b66\u6821:\u4e2d\u5b66'), (3461, 1.0075750236157828, None), (3437, 4.060545941518265, None), (980, 1.1961088596702465, None), (2212, 2.4689199146095193, None), (5141, 0.9354746685935238, None), (5236, 1.229058377423028, None), (1275, 2.8277212292211904, None), (1234, 0.0, '\u623f\u4ea7\u5c0f\u533a:\u5546\u52a1\u697c\u5b87'), (3316, 0.557550502431798, '\u533b\u7597\u4fdd\u5065:\u533b\u7597\u4fdd\u5065\u9644\u5c5e:\u95e8\u8bca\u90e8'), (1279, 3.126185612028493, '\u516c\u53f8\u4f01\u4e1a:\u4f01\u4e1a/\u5de5\u5382'), (5524, 2.4548590369518886, '\u7f8e\u98df:\u5176\u5b83\u7f8e\u98df'), (5525, 3.6646154483834863, '\u5730\u540d\u5730\u5740:\u81ea\u7136\u5730\u540d:\u6cb3\u6d41'), (3314, 0.2749943276302578, '\u57fa\u7840\u8bbe\u65bd:\u4ea4\u901a\u8bbe\u65bd:\u516c\u4ea4\u8f66\u7ad9'), (1228, 0.3826266368548516, '\u516c\u53f8\u4f01\u4e1a:\u516c\u53f8\u4f01\u4e1a'), (981, 0.9809989975483253, '\u623f\u4ea7\u5c0f\u533a:\u4f4f\u5b85\u533a:\u4f4f\u5b85\u5c0f\u533a')]\nYour task is to recommend a user's next point-of-interest (POI) from <candidate set> based on his/her trajectory information.\nThe trajectory information is made of a sequence of the user's <long-term check-ins> and a sequence of the user's <recent check-ins> in chronological order.\nNow I explain the elements in the format. \"POIID\" refers to the unique id of the POI, \"Distance\" indicates the distance (kilometers) between the user and the POI, and \"Category\" shows the semantic information of the POI.\nRequirements:\n1. Consider the long-term check-ins to extract users' long-term preferences since people tend to revisit their frequent visits.\n2. Consider the recent check-ins to extract users' current perferences.\n3. Consider the \"Distance\" since people tend to visit nearby pois.\n4. Consider which \"Category\" the user would go next for long-term check-ins indicates sequential transitions the user prefer.\nPlease organize your answer in a JSON object containing following keys:\n\"recommendation\" (10 distinct POIIDs of the ten most probable places in descending order of probability), and \"reason\" (a concise explanation that supports your recommendation according to the requirements). Do not include line breaks in your output.\n",
+    "output": {
+        "recommendation": [
+            3316,
+            593,
+            3313,
+            3315,
+            2164,
+            2165,
+            1226,
+            981,
+            602,
+            1279
+        ],
+        "reason": "The user has a strong preference for residential areas (POI 2329) and companies (POI 1279) based on long-term check-ins. Recent check-ins also show interest in a business building (POI 1234) and a liquor store (POI 982). The nearby medical facility (POI 3316) aligns with their recent check-in to a healthcare-related place, while the food options (POI 593) cater to their frequent visits to food places. The recommendation prioritizes nearby locations and categories that match their established preferences."
+    },
+    "prediction": [
+        3316,
+        593,
+        3313,
+        3315,
+        2164,
+        2165,
+        1226,
+        981,
+        602,
+        1279
+    ],
+    "reason": "The user has a strong preference for residential areas (POI 2329) and companies (POI 1279) based on long-term check-ins. Recent check-ins also show interest in a business building (POI 1234) and a liquor store (POI 982). The nearby medical facility (POI 3316) aligns with their recent check-in to a healthcare-related place, while the food options (POI 593) cater to their frequent visits to food places. The recommendation prioritizes nearby locations and categories that match their established preferences.",
+    "true": 2329
+}

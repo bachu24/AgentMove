@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['7 PM', 'Tuesday', 610], ['8 AM', 'Wednesday', 1025], ['10 AM', 'Wednesday', 1026], ['6 PM', 'Wednesday', 812], ['8 PM', 'Wednesday', 610], ['8 AM', 'Thursday', 693], ['10 AM', 'Thursday', 60], ['12 PM', 'Thursday', 767], ['2 PM', 'Thursday', 408], ['6 PM', 'Thursday', 402], ['8 PM', 'Thursday', 610], ['8 AM', 'Friday', 1027], ['10 AM', 'Friday', 1026], ['6 PM', 'Friday', 719], ['8 PM', 'Friday', 610]]\n                    <context_stays>: [['8 AM', 'Monday', 363], ['10 AM', 'Monday', 1026], ['12 PM', 'Monday', 1028], ['2 PM', 'Monday', 1026], ['6 PM', 'Monday', 1029]]\n                    <target_stay>: ['8 PM', 'Monday']\n                   ",
+    "output": {
+        "prediction": [
+            1026,
+            610,
+            1029,
+            1028,
+            363
+        ],
+        "reason": "The target stay is on a Monday evening at 8 PM. Historical data shows that the user frequently visits location 610 at 8 PM on Wednesdays, indicating a preference for this time slot. Additionally, location 1026 has been visited multiple times on Mondays at 10 AM and 2 PM, suggesting it may also be a candidate for evening visits. Context stays indicate activity at 10 AM and 12 PM on Monday, with location 1029 being visited at 6 PM, which aligns with the user's pattern of visiting places later in the day. Therefore, the predicted locations are ranked based on their relevance to the user's historical and contextual activity patterns."
+    },
+    "prediction": [
+        1026,
+        610,
+        1029,
+        1028,
+        363
+    ],
+    "reason": "The target stay is on a Monday evening at 8 PM. Historical data shows that the user frequently visits location 610 at 8 PM on Wednesdays, indicating a preference for this time slot. Additionally, location 1026 has been visited multiple times on Mondays at 10 AM and 2 PM, suggesting it may also be a candidate for evening visits. Context stays indicate activity at 10 AM and 12 PM on Monday, with location 1029 being visited at 6 PM, which aligns with the user's pattern of visiting places later in the day. Therefore, the predicted locations are ranked based on their relevance to the user's historical and contextual activity patterns.",
+    "true": 768
+}

@@ -1,0 +1,22 @@
+{
+    "input": "\n    \t\tYour task is to predict <next_place_id> in <target_stay>, a location with an unknown ID, while temporal data is available.\n\n                Predict <next_place_id> by considering:\n                1. The user's activity trends gleaned from <historical_stays> and the current activities from  <context_stays>.\n                2. Temporal details (start_time and day_of_week) of the target stay, crucial for understanding activity variations.\n\n                Present your answer in a JSON object with:\n                \"prediction\" (IDs of the five most probable places, ranked by probability) and \"reason\" (a concise justification for your prediction).\n                \n\t\tThe data:\n                    <historical_stays>: [['4 PM', 'Tuesday', 3927], ['6 PM', 'Tuesday', 295], ['1 PM', 'Wednesday', 234], ['2 PM', 'Wednesday', 1425], ['4 PM', 'Wednesday', 2638], ['8 AM', 'Thursday', 1601], ['4 PM', 'Thursday', 2958]]\n                    <context_stays>: [['1 PM', 'Friday', 243], ['3 PM', 'Friday', 1425], ['4 PM', 'Friday', 1914], ['6 PM', 'Friday', 2647]]\n                    <target_stay>: ['8 PM', 'Friday']\n                   ",
+    "output": {
+        "prediction": [
+            2647,
+            1914,
+            1425,
+            243,
+            295
+        ],
+        "reason": "The target stay is on a Friday evening at 8 PM. Historical data shows that the user has been active on Fridays around 1 PM, 3 PM, and 4 PM, with the most recent context stay at 6 PM indicating a trend towards later evening activities. The highest probability places are those visited on Fridays, particularly the one at 6 PM (2647), followed by other places frequented earlier in the day."
+    },
+    "prediction": [
+        2647,
+        1914,
+        1425,
+        243,
+        295
+    ],
+    "reason": "The target stay is on a Friday evening at 8 PM. Historical data shows that the user has been active on Fridays around 1 PM, 3 PM, and 4 PM, with the most recent context stay at 6 PM indicating a trend towards later evening activities. The highest probability places are those visited on Fridays, particularly the one at 6 PM (2647), followed by other places frequented earlier in the day.",
+    "true": 2638
+}
