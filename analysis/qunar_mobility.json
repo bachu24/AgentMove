@@ -1,0 +1,294 @@
+{
+ "trips_raw": 68531,
+ "trips_clean": 51978,
+ "stops_hist": {
+  "4": 5808,
+  "9": 2326,
+  "6": 3892,
+  "12": 1336,
+  "20": 3276,
+  "10": 1936,
+  "2": 8410,
+  "5": 4811,
+  "18": 534,
+  "7": 3327,
+  "11": 1598,
+  "3": 7208,
+  "8": 2746,
+  "15": 843,
+  "14": 987,
+  "19": 490,
+  "13": 1155,
+  "17": 598,
+  "16": 697
+ },
+ "step_km": {
+  "median": 6.7210596735519905,
+  "p75": 40.9957841993894,
+  "p90": 150.73398001235273,
+  "share_under_5km": 0.4474931268472942,
+  "share_over_100km": 0.15319605184320897
+ },
+ "step_km_bins": {
+  ">100": 53438,
+  "20-50": 38299,
+  "5-10": 38236,
+  "<1": 63635,
+  "2-5": 56082,
+  "10-20": 37310,
+  "1-2": 36378,
+  "50-100": 25443
+ },
+ "trip_km_median": 90.95941198597276,
+ "rog_km_median": 21.68348568044538,
+ "next_stop_same_city": 0.8209196120646406,
+ "trips_revisiting_a_poi": 0.1865404594251414,
+ "pois_visited": 22317,
+ "share_visits_top1pct_pois": 0.37725393526430956,
+ "share_visits_top10pct_pois": 0.8059027093380972,
+ "pois_visited_once": 0.41053905094770804,
+ "top10_pois": [
+  [
+   "Lijiang Ancient City",
+   "Lijiang City",
+   4084
+  ],
+  [
+   "Dali Ancient City",
+   "Dali Bai Autonomous Prefecture",
+   2684
+  ],
+  [
+   "Gulangyu",
+   "Xiamen City",
+   2388
+  ],
+  [
+   "Xiamen University",
+   "Xiamen City",
+   2056
+  ],
+  [
+   "Shuhe Ancient Town",
+   "Lijiang City",
+   2026
+  ],
+  [
+   "Erhai Lake",
+   "Dali Bai Autonomous Prefecture",
+   2019
+  ],
+  [
+   "Kuanzhai Alley",
+   "Chengdu City",
+   1820
+  ],
+  [
+   "Lugu Lake",
+   "Liangshan Yi Autonomous Prefecture",
+   1799
+  ],
+  [
+   "Yulong Snow Mountain",
+   "Lijiang City",
+   1650
+  ],
+  [
+   "Zeng Cuo An",
+   "Xiamen City",
+   1638
+  ]
+ ],
+ "markov_next_stop": {
+  "acc@1": 0.17189661637122947,
+  "acc@5": 0.4201285184179564,
+  "prev_stop_seen_in_train": 0.950338104288688,
+  "test_steps": 77343
+ },
+ "groups": {
+  "P:Family member(s)": {
+   "trips": 8211,
+   "mean_stops": 7.730970649129217,
+   "median_trip_km": 112.89694819112567,
+   "top_cats": [
+    [
+     "delicious food",
+     0.03
+    ],
+    [
+     "ancient buildings",
+     0.025
+    ],
+    [
+     "night scene",
+     0.024
+    ],
+    [
+     "museum",
+     0.019
+    ]
+   ]
+  },
+  "P:Friend(s)": {
+   "trips": 21009,
+   "mean_stops": 7.3236232091008615,
+   "median_trip_km": 101.90468177095251,
+   "top_cats": [
+    [
+     "delicious food",
+     0.036
+    ],
+    [
+     "night scene",
+     0.027
+    ],
+    [
+     "ancient buildings",
+     0.024
+    ],
+    [
+     "museum",
+     0.02
+    ]
+   ]
+  },
+  "P:Solo": {
+   "trips": 6255,
+   "mean_stops": 7.927418065547562,
+   "median_trip_km": 77.59103111419313,
+   "top_cats": [
+    [
+     "delicious food",
+     0.034
+    ],
+    [
+     "night scene",
+     0.028
+    ],
+    [
+     "ancient buildings",
+     0.028
+    ],
+    [
+     "museum",
+     0.024
+    ]
+   ]
+  },
+  "P:Unrecorded": {
+   "trips": 16503,
+   "mean_stops": 8.111979640065442,
+   "median_trip_km": 75.49898257558785,
+   "top_cats": [
+    [
+     "delicious food",
+     0.033
+    ],
+    [
+     "night scene",
+     0.028
+    ],
+    [
+     "ancient buildings",
+     0.027
+    ],
+    [
+     "museum",
+     0.022
+    ]
+   ]
+  },
+  "S:Autumn": {
+   "trips": 13811,
+   "mean_stops": 7.916588226775758,
+   "median_trip_km": 103.23756782292413,
+   "top_cats": [
+    [
+     "delicious food",
+     0.033
+    ],
+    [
+     "night scene",
+     0.027
+    ],
+    [
+     "ancient buildings",
+     0.026
+    ],
+    [
+     "museum",
+     0.021
+    ]
+   ]
+  },
+  "S:Spring": {
+   "trips": 13057,
+   "mean_stops": 7.3798728651298156,
+   "median_trip_km": 68.55207782447388,
+   "top_cats": [
+    [
+     "delicious food",
+     0.035
+    ],
+    [
+     "night scene",
+     0.028
+    ],
+    [
+     "ancient buildings",
+     0.026
+    ],
+    [
+     "museum",
+     0.022
+    ]
+   ]
+  },
+  "S:Summer": {
+   "trips": 15061,
+   "mean_stops": 7.726113803864285,
+   "median_trip_km": 112.22446386069042,
+   "top_cats": [
+    [
+     "delicious food",
+     0.031
+    ],
+    [
+     "night scene",
+     0.025
+    ],
+    [
+     "ancient buildings",
+     0.024
+    ],
+    [
+     "museum",
+     0.021
+    ]
+   ]
+  },
+  "S:Winter": {
+   "trips": 10049,
+   "mean_stops": 7.835705045278137,
+   "median_trip_km": 91.37206020532165,
+   "top_cats": [
+    [
+     "delicious food",
+     0.036
+    ],
+    [
+     "night scene",
+     0.03
+    ],
+    [
+     "ancient buildings",
+     0.027
+    ],
+    [
+     "museum",
+     0.021
+    ]
+   ]
+  }
+ }
+}

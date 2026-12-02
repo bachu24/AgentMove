@@ -1,0 +1,19 @@
+{
+ "users": 1752,
+ "visits": 46524,
+ "visits_per_user_median": 27,
+ "distinct_places_per_user": {
+  "median": 12,
+  "p90": 20
+ },
+ "days_per_user_median": 8,
+ "rog_km": {
+  "median": 5.944335391009424,
+  "p90": 14.509387780070817
+ },
+ "jump_km": {
+  "median": 1.7682524006042266,
+  "p90": 14.816123856269709
+ },
+ "share_visits_returning_to_known_place": 0.5208064654801823
+}
