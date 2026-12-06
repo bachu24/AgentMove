@@ -1,0 +1,58 @@
+{
+ "acc5": {
+  "Markov": 0.39,
+  "LLM re-ranker": 0.29,
+  "Markov top 4 + LLM 1": 0.405,
+  "Markov top 3 + LLM 2": 0.39
+ },
+ "seen": {
+  "Markov": 0.648,
+  "LLM re-ranker": 0.438,
+  "Markov top 4 + LLM 1": 0.638,
+  "Markov top 3 + LLM 2": 0.6
+ },
+ "unseen": {
+  "Markov": 0.105,
+  "LLM re-ranker": 0.126,
+  "Markov top 4 + LLM 1": 0.147,
+  "Markov top 3 + LLM 2": 0.158
+ },
+ "mcnemar_vs_markov": {
+  "LLM re-ranker | all": {
+   "only_A": 11,
+   "only_B": 31,
+   "p": 0.002887247974285856
+  },
+  "LLM re-ranker | unseen": {
+   "only_A": 7,
+   "only_B": 5,
+   "p": 0.7744140625
+  },
+  "Markov top 4 + LLM 1 | all": {
+   "only_A": 6,
+   "only_B": 3,
+   "p": 0.5078125
+  },
+  "Markov top 4 + LLM 1 | unseen": {
+   "only_A": 4,
+   "only_B": 0,
+   "p": 0.125
+  },
+  "Markov top 3 + LLM 2 | all": {
+   "only_A": 7,
+   "only_B": 7,
+   "p": 1.0
+  },
+  "Markov top 3 + LLM 2 | unseen": {
+   "only_A": 5,
+   "only_B": 0,
+   "p": 0.0625
+  }
+ },
+ "outside_city_top20": {
+  "Markov": 0.066,
+  "LLM re-ranker": 0.136,
+  "Markov top 4 + LLM 1": 0.094,
+  "Markov top 3 + LLM 2": 0.104
+ }
+}

@@ -106,7 +106,8 @@ with open(CACHE, "a") as f:
     for i, b in enumerate(built):
         if i in cache: continue
         text, tin, tout = ask(client, b["prompt"])
-        cache[i] = {"i": i, "text": text, "tin": tin, "tout": tout}
+        cache[i] = {"i": i, "text": text, "tin": tin, "tout": tout,
+                    "codes": {c: ids[j] for c, j in b["codes"].items()}, "target": ids[b["target"]]}   # exact replay later
         f.write(json.dumps(cache[i], ensure_ascii=False) + "\n"); f.flush()
         print(f"{i + 1}/{len(built)}", end="\r")
 

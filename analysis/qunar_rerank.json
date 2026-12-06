@@ -1,0 +1,42 @@
+{
+ "cases": 200,
+ "model": "openai/gpt-4o-mini",
+ "candidates": 20,
+ "fallback_answers": 0,
+ "acc5": {
+  "LLM re-ranker": 0.29,
+  "Markov": 0.39,
+  "In the 20 candidates": 0.525
+ },
+ "by_move": {
+  "seen": {
+   "n": 105,
+   "LLM re-ranker": 0.438,
+   "Markov": 0.648,
+   "In the 20 candidates": 0.81
+  },
+  "unseen": {
+   "n": 95,
+   "LLM re-ranker": 0.126,
+   "Markov": 0.105,
+   "In the 20 candidates": 0.211
+  }
+ },
+ "mcnemar_acc5": {
+  "LLM vs Markov": {
+   "only_A": 11,
+   "only_B": 31,
+   "p": 0.002887247974285856
+  }
+ },
+ "suggestions_outside_city_top20": {
+  "LLM re-ranker": 0.136,
+  "Markov": 0.066
+ },
+ "true_next_outside_city_top20": 0.35,
+ "tokens": {
+  "input": 197313,
+  "output": 11766
+ },
+ "cost_usd_estimate": 0.0367
+}
