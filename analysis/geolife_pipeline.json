@@ -1,0 +1,111 @@
+{
+ "users_in_data": 182,
+ "users_with_stays": 176,
+ "user_days": 7961,
+ "user_days_per_user": {
+  "median": 15
+ },
+ "stays_per_day": {
+  "median": 2,
+  "p90": 5
+ },
+ "places_per_day": {
+  "median": 2,
+  "p90": 4
+ },
+ "radius_of_gyration_km": {
+  "median": 0.2842586289386775,
+  "p75": 2.276755440328161,
+  "p90": 6.356869686478342
+ },
+ "entropy_bits": {
+  "shannon_median": 0.6096771451685914,
+  "random_median": 1.0
+ },
+ "share_of_time_at_top_place_median": 0.8603969426213179,
+ "home_known_share_of_users": 0.6193181818181818,
+ "trips": {
+  "total": 10338,
+  "per_day_median": 1,
+  "km_median": 1.698129597759936,
+  "km_p90": 14.998042122254624
+ },
+ "od_pairs_1km": {
+  "distinct": 5181
+ },
+ "params": {
+  "stay_m": 200,
+  "stay_min": 20,
+  "place_cell_m": 250,
+  "od_cell_m": 1000,
+  "unit": "user-day"
+ },
+ "tourist_stops": {
+  "attractions_in_register": 998,
+  "user_days_with_attraction_stop": 1241,
+  "share_of_user_days": 0.15588493907800527,
+  "users_with_any_attraction_stop": 122,
+  "top_attractions": [
+   [
+    "Meet Fresh(Wudaokou Store)",
+    121
+   ],
+   [
+    "Tsinghua University Taoli Garden Restaurant",
+    101
+   ],
+   [
+    "Din Tai Feng (Skp Store)",
+    78
+   ],
+   [
+    "Zhongguancun Square",
+    54
+   ],
+   [
+    "Renmin University of China",
+    50
+   ],
+   [
+    "Qinghuayuan Railway Station Site",
+    36
+   ],
+   [
+    "Berlin Temple",
+    33
+   ],
+   [
+    "Christian Haidian Church",
+    31
+   ],
+   [
+    "Haidian Theater",
+    26
+   ],
+   [
+    "Minzu University of China",
+    24
+   ],
+   [
+    "Tsinghua Park",
+    23
+   ],
+   [
+    "Sanlitun Soho",
+    17
+   ],
+   [
+    "Xidan Commercial Street",
+    16
+   ],
+   [
+    "Capital Gymnasium",
+    14
+   ],
+   [
+    "Chengxian Street",
+    13
+   ]
+  ]
+ }
+}
