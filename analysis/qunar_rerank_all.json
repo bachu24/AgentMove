@@ -1,0 +1,90 @@
+{
+ "cases": 4894,
+ "model": "openai/gpt-4o-mini",
+ "candidates": 20,
+ "fallback_answers": 0,
+ "acc5": {
+  "Markov": 0.357,
+  "LLM re-ranker": 0.267,
+  "Markov top 4 + LLM 1": 0.353,
+  "Markov top 3 + LLM 2": 0.342,
+  "In the 20 candidates": 0.524
+ },
+ "by_move": {
+  "seen": {
+   "n": 2365,
+   "Markov": 0.617,
+   "LLM re-ranker": 0.44,
+   "Markov top 4 + LLM 1": 0.6,
+   "Markov top 3 + LLM 2": 0.575,
+   "In the 20 candidates": 0.803
+  },
+  "unseen": {
+   "n": 2529,
+   "Markov": 0.113,
+   "LLM re-ranker": 0.104,
+   "Markov top 4 + LLM 1": 0.122,
+   "Markov top 3 + LLM 2": 0.123,
+   "In the 20 candidates": 0.262
+  }
+ },
+ "mcnemar_acc5_vs_markov": {
+  "LLM re-ranker | all": {
+   "only_A": 254,
+   "only_B": 695,
+   "p": 5.0629142049439413e-48
+  },
+  "LLM re-ranker | seen": {
+   "only_A": 122,
+   "only_B": 541,
+   "p": 7.906016503701708e-64
+  },
+  "LLM re-ranker | unseen": {
+   "only_A": 132,
+   "only_B": 154,
+   "p": 0.2142546655047967
+  },
+  "Markov top 4 + LLM 1 | all": {
+   "only_A": 98,
+   "only_B": 117,
+   "p": 0.21951120784183423
+  },
+  "Markov top 4 + LLM 1 | seen": {
+   "only_A": 44,
+   "only_B": 85,
+   "p": 0.0003871551339548363
+  },
+  "Markov top 4 + LLM 1 | unseen": {
+   "only_A": 54,
+   "only_B": 32,
+   "p": 0.022982591907157044
+  },
+  "Markov top 3 + LLM 2 | all": {
+   "only_A": 166,
+   "only_B": 239,
+   "p": 0.00033515162233347187
+  },
+  "Markov top 3 + LLM 2 | seen": {
+   "only_A": 77,
+   "only_B": 176,
+   "p": 4.3584447868035334e-10
+  },
+  "Markov top 3 + LLM 2 | unseen": {
+   "only_A": 89,
+   "only_B": 63,
+   "p": 0.04222919854197487
+  }
+ },
+ "suggestions_outside_city_top20": {
+  "Markov": 0.077,
+  "LLM re-ranker": 0.132,
+  "Markov top 4 + LLM 1": 0.097,
+  "Markov top 3 + LLM 2": 0.11
+ },
+ "true_next_outside_city_top20": 0.345,
+ "tokens": {
+  "input": 4889588,
+  "output": 285794
+ },
+ "cost_usd_estimate": 0.9049
+}

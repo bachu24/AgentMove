@@ -6,15 +6,19 @@ Stage 1 (cheap): 20 candidates = the 10 most frequent next stops from the curren
                  never seen in training (Markov + distance top-20: 50.3% and 18.6%).
 Stage 2 (LLM):   gpt-4o-mini re-ranks them using the trip so far, the travel party, categories,
                  distances and how often past tourists made each move.
-Test cases: the LAST stop of 200 randomly sampled 2019-2021 test trips (one independent case per trip).
+Test cases: the LAST stop of 200 randomly sampled 2019-2021 test trips (one independent case per trip),
+or with --all the last stop of every test trip (4,894).
 Compared with Markov (the best baseline) by exact McNemar test; seen and unseen moves reported
 separately; popularity bias measured as in qunar_robustness.py.
 
 Usage (from the AgentMove folder, conda env with openai installed, key in OpenRouter_API_KEY):
   python3 analysis/qunar_rerank.py ~/Desktop/Gard/Data/Qunar/00_Raw_Data --dry-run   # print one prompt, no API calls
-  python3 analysis/qunar_rerank.py ~/Desktop/Gard/Data/Qunar/00_Raw_Data             # run (about US$0.10)
-Answers are cached in analysis/qunar_rerank_cache.jsonl, so an interrupted run resumes where it stopped.
-Results: analysis/qunar_rerank.json
+  python3 analysis/qunar_rerank.py ~/Desktop/Gard/Data/Qunar/00_Raw_Data             # 200 trips (about US$0.04)
+  python3 analysis/qunar_rerank.py ~/Desktop/Gard/Data/Qunar/00_Raw_Data --all       # all 4,894 trips (about US$0.90)
+Options: --workers N  parallel API calls (default 8).
+Answers are cached (qunar_rerank_cache.jsonl, or qunar_rerank_all_cache.jsonl with --all), so an interrupted
+run resumes where it stopped. Results: qunar_rerank.json (or qunar_rerank_all.json), including the mixes
+'Markov top k + LLM' and McNemar tests for all cases and for unseen moves.
 """
 import collections, json, os, random, re, sys, time
 from math import comb
@@ -23,10 +27,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = sys.argv[1]
 DRY = "--dry-run" in sys.argv
+ALL = "--all" in sys.argv
+WORKERS = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 8
 N_TRIPS = 200; N_CAND = 20; SEED = 0
 MODEL = "openai/gpt-4o-mini"
-CACHE = os.path.join(HERE, "qunar_rerank_cache.jsonl")
-RESULT = os.path.join(HERE, "qunar_rerank.json")
+TAG = "_all" if ALL else ""
+CACHE = os.path.join(HERE, f"qunar_rerank{TAG}_cache.jsonl")
+RESULT = os.path.join(HERE, f"qunar_rerank{TAG}.json")
 
 sys.argv = ["x", DATA, "/dev/null"]
 exec(open(os.path.join(HERE, "qunar_benchmark.py")).read().split("# tune beta")[0])
@@ -40,7 +47,7 @@ top20 = np.zeros(N, dtype=bool)                          # each city's 20 most v
 for c, js in city_ids.items():
     for j in sorted(js, key=lambda j: -pop[j])[:20]: top20[j] = True
 
-cases = random.Random(SEED).sample(trips["test"], N_TRIPS)
+cases = list(trips["test"]) if ALL else random.Random(SEED).sample(trips["test"], N_TRIPS)
 
 
 def build(partner, s):
@@ -102,34 +109,51 @@ cache = {}
 if os.path.exists(CACHE):
     for line in open(CACHE):
         r = json.loads(line); cache[r["i"]] = r
-with open(CACHE, "a") as f:
-    for i, b in enumerate(built):
-        if i in cache: continue
-        text, tin, tout = ask(client, b["prompt"])
-        cache[i] = {"i": i, "text": text, "tin": tin, "tout": tout,
-                    "codes": {c: ids[j] for c, j in b["codes"].items()}, "target": ids[b["target"]]}   # exact replay later
-        f.write(json.dumps(cache[i], ensure_ascii=False) + "\n"); f.flush()
-        print(f"{i + 1}/{len(built)}", end="\r")
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
+lock = threading.Lock()
+todo = [i for i in range(len(built)) if i not in cache]
+print(f"{len(built)} cases, {len(todo)} still to ask the LLM ({WORKERS} in parallel)")
+
+def work(i):
+    b = built[i]
+    text, tin, tout = ask(client, b["prompt"])
+    return i, {"i": i, "text": text, "tin": tin, "tout": tout,
+               "codes": {c: ids[j] for c, j in b["codes"].items()}, "target": ids[b["target"]]}   # exact replay later
+
+with open(CACHE, "a") as f, ThreadPoolExecutor(WORKERS) as pool:
+    for n, fut in enumerate(as_completed([pool.submit(work, i) for i in todo]), 1):
+        i, rec = fut.result()
+        with lock:
+            cache[i] = rec; f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
+        print(f"{n}/{len(todo)}", end="\r", flush=True)
+print()
 
 hits = collections.defaultdict(list); fallback = 0; tail = collections.Counter(); groups = []
+NAMES = ["Markov", "LLM re-ranker", "Markov top 4 + LLM 1", "Markov top 3 + LLM 2"]
 for i, b in enumerate(built):
-    found = [c for c in re.findall(r"C\d\d", cache[i]["text"]) if c in b["codes"]]
-    llm = list(dict.fromkeys(b["codes"][c] for c in found))[:5]
+    codes = {c: idx[p] for c, p in cache[i]["codes"].items()} if "codes" in cache[i] else b["codes"]
+    found = [c for c in re.findall(r"C\d\d", cache[i]["text"]) if c in codes]
+    llm = list(dict.fromkeys(codes[c] for c in found))[:5]
     if len(llm) < 5:                                         # invalid or short answer: fill from stage-1 order
-        fallback += 1; llm += [j for j in b["cand"] if j not in llm][:5 - len(llm)]   # stage-1 order = Markov, then city popularity
-    tops = {"LLM re-ranker": llm, "Markov": b["markov_top5"]}
+        fallback += 1; llm += [j for j in b["cand"] if j not in llm][:5 - len(llm)]
+    mk = b["markov_top5"]
+    tops = {"Markov": mk, "LLM re-ranker": llm,
+            "Markov top 4 + LLM 1": mk[:4] + [j for j in llm if j not in mk[:4]][:1],
+            "Markov top 3 + LLM 2": mk[:3] + [j for j in llm if j not in mk[:3]][:2]}
     for k, top in tops.items():
         hits[k].append(b["target"] in top); tail[k] += sum(1 for j in top if not top20[j])
     hits["In the 20 candidates"].append(b["target"] in b["cand"])
     groups.append("seen" if b["seen_move"] else "unseen")
 
 acc = lambda xs: round(sum(xs) / len(xs), 3) if xs else None
+pick = lambda xs, g: [h for h, gg in zip(xs, groups) if g is None or gg == g]
 out = {"cases": len(built), "model": MODEL, "candidates": N_CAND, "fallback_answers": fallback,
        "acc5": {k: acc(v) for k, v in hits.items()},
-       "by_move": {g: {"n": groups.count(g), **{k: acc([h for h, gg in zip(v, groups) if gg == g]) for k, v in hits.items()}}
-                   for g in ("seen", "unseen")},
-       "mcnemar_acc5": {"LLM vs Markov": mcnemar(hits["LLM re-ranker"], hits["Markov"])},
-       "suggestions_outside_city_top20": {k: round(tail[k] / (5 * len(built)), 3) for k in ("LLM re-ranker", "Markov")},
+       "by_move": {g: {"n": groups.count(g), **{k: acc(pick(v, g)) for k, v in hits.items()}} for g in ("seen", "unseen")},
+       "mcnemar_acc5_vs_markov": {f"{k} | {scope}": mcnemar(pick(hits[k], g), pick(hits["Markov"], g))
+                                  for k in NAMES[1:] for scope, g in (("all", None), ("seen", "seen"), ("unseen", "unseen"))},
+       "suggestions_outside_city_top20": {k: round(tail[k] / (5 * len(built)), 3) for k in NAMES},
        "true_next_outside_city_top20": acc([not top20[b["target"]] for b in built]),
        "tokens": {"input": sum(c["tin"] for c in cache.values()), "output": sum(c["tout"] for c in cache.values())}}
 out["cost_usd_estimate"] = round(out["tokens"]["input"] * 0.15e-6 + out["tokens"]["output"] * 0.60e-6, 4)
